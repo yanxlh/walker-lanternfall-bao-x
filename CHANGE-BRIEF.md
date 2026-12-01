@@ -163,3 +163,10 @@ After the tryout, REPORT.md records each one as prediction, observation, whether
 
 - The card names. "Turret Kit", "Turret Mount" and "Turret damage A/B" are working names.
 - The A9 due date from Canvas.
+
+## Revision 1 — 1 December 2026 (Bao)
+
+Three points the rules above left open, decided by Bao before the first build step:
+- **R5, how a shot lands:** a shot hits on the tick it is fired, through `session.damage()`; a tracer line is drawn for a few frames. A shot cannot miss.
+- **P3, when the damage cards appear:** Turret damage A and B are offered only once deploying is unlocked, like Turret Mount. The Engineer has deploying from the start, so they can appear from its first level-up.
+- **E2, the Engineer and the dash:** the Engineer's card pool has no dash card. The dash rig is built from the courier's sheet, and A7's clips stay unchanged.
