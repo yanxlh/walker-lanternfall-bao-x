@@ -517,3 +517,15 @@ This work made me realise that passing tests does not mean an animation is clear
 - Trace: `32bcec6`, `9e2e958` film take kit · `42f0fc1` film · `0a73944`, `10736ea` my viewing of the film · `f866256` my reading of the r2 strip at each phase boundary.
 
 **Still to do:** the tag, push and Canvas submission.
+
+# Assignment 9 — teach one game-AI technique
+
+## 2026-11-30 (Mon) to 2026-12-01 (Tue) — the brief, the baseline and the context
+
+- Technique: the turret state machine planned in the A8 pitch. Learner: a student who has finished this course's first seven assignments. Both ways a turret enters the game: the Engineer, and the current courier after a level-up card, deploying with a key. On the turret rules drafted from the game's numbers: "Go with the draft."
+- Numbers I set: one tile is 24 px; the acquire range is 6 tiles; on the cap, "At most 3, and it needs upgrades." (one at the start); a deploy cooldown of 5 seconds; on how long a turret lasts, "It stays, and monsters can hit the turret." (6 HP); two turret damage cards, +20% and +30%, added together; the Engineer slower with more HP, at the game's scale (14 HP, 3 tiles per second).
+- I wrote the learning objectives O1–O5, the exercise plan X1–X5 and four predicted learner challenges. My first numbers (100 HP for the Engineer, a base damage of 10) were outside the game's scale, so I scaled them down: the base damage is 2, and X3 checks 2, 2.4, 2.6 and 3.
+- I first wrote O5 and X5 for a guard switching between Patrol and Chase with line of sight. The game has no guard and nothing blocks sight, so I moved the exercise to the turret's Idle and Track, without the sight condition. Its 8-tile give-up distance became the release range.
+- Baseline before any change: 23 runs, all exit 0, every count the same as A7's r2 run. The A9 wrapper, which takes the project path from `GODOT_PROJECT`, gave the same counts.
+- I reviewed the agent's CLAUDE.md draft (`344501c`): "Reviewed it, no problems."
+- Trace: `8b43477` brief · `c82e09b` baseline · `4f00293` wrapper · `344501c` CLAUDE.md draft.
