@@ -1,0 +1,128 @@
+{
+  "checks": 10,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "priority-order",
+      "observed": {
+        "STATES": [
+          "override",
+          "dash",
+          "hurt",
+          "cast",
+          "walk",
+          "idle"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "every-state-has-its-clip",
+      "observed": {
+        "missing": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "dash-transition-table",
+      "observed": {
+        "DASH_TRANSITIONS": {
+          "": [
+            "startup"
+          ],
+          "active": [
+            "recovery"
+          ],
+          "recovery": [
+            ""
+          ],
+          "startup": [
+            "active",
+            ""
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "tuning-phase-table",
+      "observed": {
+        "speed": 330.0,
+        "tuning": {
+          "DASH_ACTIVE_TICKS": 10,
+          "DASH_COOLDOWN_TICKS": 60,
+          "DASH_RECOVERY_TICKS": 6,
+          "DASH_STARTUP_TICKS": 4
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "clip-boundaries-match-tuning",
+      "observed": {
+        "boundary_ticks": [
+          0,
+          4,
+          14,
+          20
+        ],
+        "length_ticks": 20.0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "runtime-callback-mode-manual",
+      "observed": {
+        "mode": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "one-animation-driver",
+      "observed": {
+        "others": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "one-authority-in-source",
+      "observed": {
+        "offenders": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "clip-and-cell-follow-the-state",
+      "observed": {
+        "mismatches": [],
+        "states_seen": [
+          "cast",
+          "walk",
+          "hurt",
+          "idle",
+          "override"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "real-input-clip-and-cell-follow-the-state",
+      "observed": {
+        "mismatches": [],
+        "states_seen": [
+          "cast",
+          "walk",
+          "dash",
+          "hurt",
+          "idle",
+          "override"
+        ],
+        "steps": 160
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "courier_states",
+  "utc": "2026-12-01T18:50:51"
+}

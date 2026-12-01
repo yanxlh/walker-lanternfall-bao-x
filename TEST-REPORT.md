@@ -862,3 +862,17 @@ Agent mistakes caught while building (each by reading output, not a pass count):
 - A header edit failed inside a chained command and the commit went through without it; it was caught in the output and fixed in `6a340da`.
 - The session-check count in this report did not match its JSON; fixed in `ce8d1c6`.
 - Movie Maker printed "156 frames" for a capture that wrote 211 PNGs. Counting the files confirmed 211, one per log line.
+
+## Assignment 9 — teach one game-AI technique (1 December 2026)
+
+Godot 4.7.2.stable.official.ed1daf0bf, `gl_compatibility`, macOS (Apple M4 Pro). Brief committed first, at `8b43477`; `godot/` unchanged from `a8` (`57d19ec`).
+
+### Baseline, before any change
+
+| Check | Evidence | Result |
+|---|---|---|
+| Import from an empty cache | `evidence/assignment-9/baseline/import.log` | `--headless --path godot --import --quit`, exit 0, no `ERROR` lines |
+| Every earlier test at its pinned rate, A7 wrapper | `evidence/assignment-9/baseline/RUN.txt` (`scripts/run-all-a7.sh`) | 23 runs, all exit 0: 17 suites, 668 checks, 848 assertions counting `test_hurt_tint`, `test_courier_pin_input` and `test_dash_edges` at 30, 60 and 144 fps. Every count equals A7's r2 run |
+| Wrapper self-check | `scripts/check-run-test.sh` | the resource-load fixture exits 1, `test_courier_states.gd` exits 0 |
+
+The suites rewrite the tracked `evidence/*.json` files on every run. The rewritten copies are in `evidence/assignment-9/baseline/json/`. Against the committed files they differ only in the `utc` stamp, object IDs (`ShaderMaterial#…`, `m1`, `m2`) and `real_seconds`, so the committed files were restored.
