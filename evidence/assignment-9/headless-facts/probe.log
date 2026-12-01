@@ -1,0 +1,17 @@
+# Godot 4.7.2, headless, 2026-12-01: evidence/assignment-9/headless-facts/probe_angles.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+angle_difference(0, 3.5) = -2.78318530717959
+angle_difference(deg_to_rad(179), deg_to_rad(-179)) deg = 1.99999999999998
+wrapf(4.0, -PI, PI) = -2.28318530717959
+rotate_toward(0, 3, 0.1) = 0.1
+Vector2.distance_to = 144.0
+Vector2.angle = 1.57079637050629
+has Engine.get_physics_frames: true
+ClassDB AnimationNodeStateMachine: true StateMachine: false BehaviorTree: false
+
+# evidence/assignment-9/headless-facts/probe_godot3_name.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+SCRIPT ERROR: Parse Error: Function "deg2rad()" not found in base self. Did you mean to use "deg_to_rad()"?
+          at: GDScript::reload (res://probe3.gd:3)
+ERROR: Failed to load script "res://probe3.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
