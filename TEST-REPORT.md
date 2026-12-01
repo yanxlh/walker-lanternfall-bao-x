@@ -876,3 +876,13 @@ Godot 4.7.2.stable.official.ed1daf0bf, `gl_compatibility`, macOS (Apple M4 Pro).
 | Wrapper self-check | `scripts/check-run-test.sh` | the resource-load fixture exits 1, `test_courier_states.gd` exits 0 |
 
 The suites rewrite the tracked `evidence/*.json` files on every run. The rewritten copies are in `evidence/assignment-9/baseline/json/`. Against the committed files they differ only in the `utc` stamp, object IDs (`ShaderMaterial#…`, `m1`, `m2`) and `real_seconds`, so the committed files were restored.
+
+### The A9 wrapper
+
+`scripts/run-test.sh` takes the project path from `GODOT_PROJECT` (default `godot`), as the assignment's version does, so the same script runs the game, `teach/starter/` and `teach/solution/`. Everything the earlier wrapper did is kept: the macOS watchdog in place of `timeout`, the Godot.app fallback, and failing on `SCRIPT ERROR`, `SHADER ERROR` and resource-load errors. Logs are now named `logs/<project>_<test>_<rate>.log`, and `scripts/run-all-a7.sh` reads them under that name.
+
+| Check | Evidence | Result |
+|---|---|---|
+| A folder without `project.godot` | `GODOT_PROJECT=teach/nowhere ./scripts/run-test.sh test_logic.gd 60` | exit 2, "No project.godot in teach/nowhere" |
+| Every earlier test, A9 wrapper | `evidence/assignment-9/after-wrapper/RUN.txt` | 23 runs, all exit 0, every count equal to the baseline |
+| Wrapper self-check | `scripts/check-run-test.sh` | the resource-load fixture exits 1, `test_courier_states.gd` exits 0 |

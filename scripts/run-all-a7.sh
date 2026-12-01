@@ -15,7 +15,7 @@ for r in "${runs[@]}"; do
   ./scripts/run-test.sh "$file" "$mode" > /dev/null 2>&1; st=$?
   [ "$st" = 0 ] || failed=1
   tag=$([ "$mode" = realtime ] && echo realtime || echo "${mode}fps")
-  log="logs/$(basename "$file" .gd)_${tag}.log"
+  log="logs/godot_$(basename "$file" .gd)_${tag}.log"
   cp "$log" "$out/"
   summary=$(grep -E "^[a-z_0-9-]+: [0-9]+ checks, [0-9]+ failures" "$log" | tail -1 | sed 's/ -> .*//')
   echo "./scripts/run-test.sh $file $mode -> exit $st | $summary" | tee -a "$out/RUN.txt"

@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # scripts/run-test.sh <test-file.gd> <fps|realtime> [timeout-seconds]
+# Project path from GODOT_PROJECT (default: godot), relative to the repository root (Assignment 9).
 # Exit 1 on a failing suite, a hang (124), SHADER ERROR / SCRIPT ERROR, or a resource-load failure in the log.
 set -o pipefail
 cd "$(dirname "$0")/.." || exit 1
+project="${GODOT_PROJECT:-godot}"
+if [ ! -f "$project/project.godot" ]; then
+  echo "No project.godot in $project; set GODOT_PROJECT to a Godot project folder" >&2; exit 2
+fi
 if [ "$#" -lt 2 ] || [[ ! "$1" =~ ^[a-zA-Z0-9_]+\.gd$ ]]; then
   echo "Usage: $0 <test-file.gd> <fps|realtime> [timeout-seconds]" >&2
   exit 2
@@ -22,9 +27,9 @@ if [ ! -x "$godot_bin" ] && ! command -v "$godot_bin" >/dev/null 2>&1; then
   echo "Godot not found; set GODOT_BIN to its executable" >&2; exit 127
 fi
 mkdir -p logs
-log="logs/$(basename "$1" .gd)_${tag}.log"
+log="logs/$(basename "$project")_$(basename "$1" .gd)_${tag}.log"
 # Python's watchdog supplies timeout on macOS, where GNU timeout is not bundled.
-python3 - "${3:-120}" "$godot_bin" --headless "${fps_args[@]}" --path godot --log-file "$PWD/logs/engine_$(basename "$1" .gd)_${tag}.log" --script "res://tests/$1" <<'PY' 2>&1 | tee "$log"
+python3 - "${3:-120}" "$godot_bin" --headless "${fps_args[@]}" --path "$project" --log-file "$PWD/logs/engine_$(basename "$project")_$(basename "$1" .gd)_${tag}.log" --script "res://tests/$1" <<'PY' 2>&1 | tee "$log"
 import subprocess, sys
 try:
     status = subprocess.run(sys.argv[2:], timeout=float(sys.argv[1])).returncode
