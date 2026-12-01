@@ -1,0 +1,287 @@
+{
+  "mutations": [
+    {
+      "id": "acquire-excludes-the-6-tile-boundary",
+      "stands_for": "R1; Bao's prediction 2 (< 6)",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R1-acquires-at-exactly-6-tiles",
+            "R1-switches-on-the-first-tick-in-range"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-of4q2gdn/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "no-hysteresis-release-at-6-tiles",
+      "stands_for": "R2, F1",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": -6,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R2-keeps-target-at-7-and-exactly-8-tiles",
+            "R2-held-enemy-between-5.9-and-6.1-tiles-never-flips-to-idle"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-1fvvpuaq/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "release-on-the-8-tile-boundary",
+      "stands_for": "R2 boundary",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R2-keeps-target-at-7-and-exactly-8-tiles"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-7ho0rdk6/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "tie-goes-to-the-last-spawned",
+      "stands_for": "R3 tie",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R3-tie-goes-to-the-first-spawned"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-nc3np3ed/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "freed-target-read",
+      "stands_for": "R6, F2 (equivalent in 4.7)",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 0,
+          "failed_checks": [],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 0 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-rjq3pri8/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": false
+    },
+    {
+      "id": "dead-target-kept-until-freed",
+      "stands_for": "R6, F2: a target killed this frame is still in memory",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R6-idle-when-the-target-dies-and-none-is-left"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-3fncdmn7/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "aim-error-not-wrapped",
+      "stands_for": "R4, F3",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_timing.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R5-within-6-degrees-across-the-seam-fires-before-the-barrel-crosses-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-3dkl4tvw/godot/../evidence/turret_timing_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "turn-5-degrees-per-tick",
+      "stands_for": "R4",
+      "file": "godot/features/tuning.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_timing.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R4-turns-4-degrees-per-tick-at-60fps",
+            "R5-fires-when-within-6-degrees-at-60fps",
+            "R4-turns-the-short-way-at-60fps",
+            "R5-within-6-degrees-across-the-seam-fires-before-the-barrel-crosses-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-ssrmlqug/godot/../evidence/turret_timing_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "card-bonuses-multiplied",
+      "stands_for": "R5; Bao's prediction 4 (3.12)",
+      "file": "godot/features/turrets/turret_brain.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_timing.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R5-damage-2-2.4-2.6-3-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-qdgaqgyr/godot/../evidence/turret_timing_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "fire-cooldown-44-ticks",
+      "stands_for": "R5, F4",
+      "file": "godot/features/tuning.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_timing.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R5-45-ticks-between-shots-at-60fps",
+            "R5-cooldown-then-track-at-60fps",
+            "R5-damage-read-when-firing-at-60fps",
+            "R6-target-lost-in-cooldown-then-idle-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-06es1hd0/godot/../evidence/turret_timing_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "turrets-decide-outside-playing",
+      "stands_for": "R8, F6",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R8-paused-no-decision",
+            "R8-turning-resumes-where-it-stopped",
+            "R8-levelup-no-decision",
+            "R8-cooldown-resumes-after-the-card"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-lqlrti7i/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "enemies-walk-at-the-turret",
+      "stands_for": "R10 path, boundary: enemy movement",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R10-enemy-keeps-its-path-over-the-turret"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-qpco5ub5/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "no-turret-hit-gap",
+      "stands_for": "R10 gap",
+      "file": "godot/features/turrets/turret.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R10-moth-hits-for-1-every-48-ticks",
+            "R10-wraith-hits-for-2"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-rpies7jf/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "destroyed-turret-stays",
+      "stands_for": "R10 removal, F7",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_rules.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R10-removed-at-0-hp",
+            "R10-removed-turret-is-freed"
+          ],
+          "script_error": false,
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-j7as9270/godot/../evidence/turret_rules.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "debug-view-left-on-across-runs",
+      "stands_for": "D1",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_debug.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "D1-second-press-turns-it-off-and-a-new-run-starts-off"
+          ],
+          "script_error": false,
+          "count_line": "turret_debug: 5 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-ahw9jlt9/godot/../evidence/turret_debug.json"
+        }
+      ],
+      "caught": true
+    }
+  ],
+  "caught": 14,
+  "total": 15
+}

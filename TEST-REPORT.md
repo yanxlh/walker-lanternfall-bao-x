@@ -886,3 +886,43 @@ The suites rewrite the tracked `evidence/*.json` files on every run. The rewritt
 | A folder without `project.godot` | `GODOT_PROJECT=teach/nowhere ./scripts/run-test.sh test_logic.gd 60` | exit 2, "No project.godot in teach/nowhere" |
 | Every earlier test, A9 wrapper | `evidence/assignment-9/after-wrapper/RUN.txt` | 23 runs, all exit 0, every count equal to the baseline |
 | Wrapper self-check | `scripts/check-run-test.sh` | the resource-load fixture exits 1, `test_courier_states.gd` exits 0 |
+
+### Build step 1 — the turret, its debug view and the rule tests (agent, approved by Bao 1 December)
+
+Added: `godot/features/turrets/turret_brain.gd` (the state machine, pure logic, no session reference),
+`turret.gd` (HP, hit gap, greybox drawing), `turret_debug.gd` (F5); `session.gd` steps turrets once per tick between
+the courier's weapons and enemy movement, applies their shots through `damage()`, and applies enemy contact to them;
+`test_no_weapons` (tests only); turret numbers in `tuning.gd`; the two damage-card flags in `progression.gd` (the
+cards arrive with deploying). Turrets are placed with `session.place_turret()` in this step; the T press is not
+wired yet, so nothing changes in play.
+
+Tests drive the real main scene and its own physics loop (seeded run 7270, no spawns, the courier's weapons off,
+enemies placed and held still unless a case lets them walk); input through `Input.parse_input_event`; no test calls
+`decide()`.
+
+| Run | Evidence | Result |
+|---|---|---|
+| `test_turret_rules.gd 60` | `evidence/assignment-9/turret-step1/godot_test_turret_rules_60fps.log` | 27 checks, 0 failures: R1 (exactly 6 tiles acquired, 144.5 px not, the first tick in range), R2 (kept at 7 and exactly 8 tiles, released at 8.1 within one tick, no flicker over 120 ticks between 5.9 and 6.1, never acquired between 6.1 and 7.9), R3 (nearest, tie to the first spawned both ways), R6 (retarget the tick after a kill, Idle when none is left), R8 (no decision, turn or cooldown progress over 60 paused and 61 level-up steps), R9 (3 shots = 3 `weapon_hit`, HP lost = shot damage, nothing moved, no run-state change), R10 (moth 1, wraith 2, hits at ticks 1, 49 and 97, removal at 0 HP, path unchanged over the turret) |
+| `test_turret_timing.gd` 30, 60, 144 | `…/godot_test_turret_timing_{30,60,144}fps.log` | 12 checks, 0 failures at each rate: 4° per tick, the short way, fires within 6° (tick 21 for 90°), across the ±180° seam, a half turn by tick 44; shots at ticks 1, 46, 91 and 136 at every rate (22 or 23 rendered frames apart at 30 fps, 45 at 60, 108 at 144); damage 2, 2.4, 2.6 and 3, read when firing; a target lost in Cooldown leaves the turret cooling down, then Idle |
+| `test_turret_debug.gd 60` | `…/godot_test_turret_debug_60fps.log` | 5 checks, 0 failures: off at the start, F5 on and off, each tick's label equals the state and HP, the line ends on the held target and disappears after the kill, a new run starts off |
+| All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/turret-step1/RUN.txt` | 28 runs, all exit 0; the 23 earlier runs give the baseline counts; wrapper self-check passes |
+| Mutations, `scripts/mutation-a9.py` | `evidence/assignment-9/mutations/mutations.json` | 14 of 15 caught, all on failed assertions, none on a script error (below) |
+
+Mutations, each in a copy of the working tree with an import from an empty cache: the acquire boundary as `<`
+(Bao's prediction 2), release at 6 tiles (no hysteresis, F1), release on the 8-tile boundary, ties to the last
+spawned, a dead target kept until freed (F2), the aim error not wrapped (F3), 5° per tick, the card bonuses multiplied
+(Bao's prediction 4: 3.12), a 44-tick cooldown, turrets deciding outside PLAYING (F6), enemies walking at the turret,
+no hit gap, a destroyed turret kept (F7), and the debug view left on across runs: all caught. Not caught:
+removing `is_instance_valid()` from the lost-target test. In Godot 4.7 a freed reference compares equal to null
+(`evidence/assignment-9/headless-facts/probe_freed.log`), so `target != null` already drops a freed target; the
+mutation changes nothing, and F2's real risk is the dead target still in memory, which is caught.
+
+Found while making the checks fail: the first seam case passed with the aim error unwrapped, because the barrel turned
+across the seam within the same tick. A case with the barrel at 175° and the target at -179° (fire before crossing)
+was added, and the mutation is now caught. The first hit-gap mutation was caught only by a script error (an empty
+row read by index); the lookups now fail on the assertion.
+
+Interpretation to confirm: R6 says a turret that loses its target picks a new one or goes Idle. A target lost during
+Cooldown leaves the turret in Cooldown until it ends, then Idle; otherwise switching targets would skip the cooldown.
+
+Human checks for this step need a turret in play, which comes with the T press (build step 2).

@@ -78,3 +78,19 @@ const SPAWN_TABLE := [
 	{"until_s": 150, "interval_ticks": 24, "batch": 3, "wraith_chance": 0.3},
 	{"until_s": 9999, "interval_ticks": 20, "batch": 4, "wraith_chance": 0.35},
 ]
+
+## Turrets (Assignment 9, CHANGE-BRIEF R1-R10). One tile is 24 px; the brain measures in tiles.
+const TILE_PX := 24.0
+const TURRET_ACQUIRE_TILES := 6.0
+const TURRET_RELEASE_TILES := 8.0
+const TURRET_TURN_DEG := 4.0
+const TURRET_FIRE_ERROR_DEG := 6.0
+## Ticks from one shot to the next, the shot's own tick included: shots at t and t + 45 at the earliest.
+const TURRET_FIRE_COOLDOWN_TICKS := 45
+const TURRET_BASE_DAMAGE := 2.0
+const TURRET_CARD_A_BONUS := 0.2
+const TURRET_CARD_B_BONUS := 0.3
+const TURRET_HP := 6
+const TURRET_RADIUS := 8.0
+const TURRET_IFRAME_TICKS := 48
+const TURRET_TRACER_TICKS := 4

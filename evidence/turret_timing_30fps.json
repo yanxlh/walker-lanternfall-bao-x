@@ -1,0 +1,269 @@
+{
+  "checks": 12,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "R4-turns-4-degrees-per-tick-at-30fps",
+      "observed": {
+        "angles": [
+          4.0,
+          8.0,
+          12.0,
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0,
+          36.0,
+          40.0,
+          44.0,
+          48.0,
+          52.0,
+          56.0,
+          60.0,
+          64.0,
+          68.0,
+          72.0,
+          76.0,
+          80.0,
+          84.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-fires-when-within-6-degrees-at-30fps",
+      "observed": {
+        "angle_at_shot": 84.0,
+        "shots": [
+          [
+            21,
+            "A",
+            2.0
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R4-turns-the-short-way-at-30fps",
+      "observed": {
+        "tick1": {
+          "angle": -4.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "B"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-within-6-degrees-across-the-seam-fires-before-the-barrel-crosses-at-30fps",
+      "observed": {
+        "shots": [
+          [
+            1,
+            "C",
+            2.0
+          ]
+        ],
+        "tick1": {
+          "angle": 179.0,
+          "cooldown": 45,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Fire",
+          "target": "C"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R4-2-degrees-across-the-seam-fires-at-once-at-30fps",
+      "observed": {
+        "shots": [
+          [
+            1,
+            "A",
+            2.0
+          ]
+        ],
+        "tick1": {
+          "angle": -179.0,
+          "cooldown": 45,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Fire",
+          "target": "A"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R4-half-turn-fires-within-45-ticks-at-30fps",
+      "observed": {
+        "shots": [
+          [
+            44,
+            "B",
+            2.0
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-45-ticks-between-shots-at-30fps",
+      "observed": {
+        "rendered_frames_between": [
+          23,
+          22,
+          23
+        ],
+        "shot_ticks": [
+          1,
+          46,
+          91,
+          136
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-cooldown-then-track-at-30fps",
+      "observed": {
+        "tick2": {
+          "angle": 0.0,
+          "cooldown": 44,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "A"
+        },
+        "tick45": {
+          "angle": 0.0,
+          "cooldown": 1,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "A"
+        },
+        "tick46": {
+          "angle": 0.0,
+          "cooldown": 45,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Fire",
+          "target": "A"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "real-loop-one-tick-per-physics-step-at-30fps",
+      "observed": {
+        "rows": 140
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-damage-2-2.4-2.6-3-at-30fps",
+      "observed": {
+        "shot_and_hp_lost": [
+          [
+            2.0,
+            2.0
+          ],
+          [
+            2.4,
+            2.40000000000001
+          ],
+          [
+            2.6,
+            2.59999999999999
+          ],
+          [
+            3.0,
+            3.0
+          ]
+        ],
+        "want": [
+          2.0,
+          2.4,
+          2.6,
+          3.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R5-damage-read-when-firing-at-30fps",
+      "observed": {
+        "hp_lost": 4.40000000000001,
+        "shots": [
+          [
+            1,
+            "A",
+            2.0
+          ],
+          [
+            46,
+            "A",
+            2.4
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R6-target-lost-in-cooldown-then-idle-at-30fps",
+      "observed": {
+        "shots": [
+          [
+            1,
+            "A",
+            2.0
+          ]
+        ],
+        "tick10": {
+          "angle": 0.0,
+          "cooldown": 36,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": ""
+        },
+        "tick45": {
+          "angle": 0.0,
+          "cooldown": 1,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": ""
+        },
+        "tick46": {
+          "angle": 0.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Idle",
+          "target": ""
+        },
+        "tick9": {
+          "angle": 0.0,
+          "cooldown": 37,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "A"
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "turret_timing_30fps",
+  "utc": "2026-12-01T19:31:31"
+}

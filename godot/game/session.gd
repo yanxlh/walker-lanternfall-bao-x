@@ -16,6 +16,8 @@ const AudioBusScript = preload("res://audio/audio_bus.gd")
 const Hud = preload("res://ui/hud.gd")
 const ParticlePresentation = preload("res://effects/particle_presentation.gd")
 const HurtTintPresentation = preload("res://effects/hurt_tint_presentation.gd")
+const TurretScript = preload("res://features/turrets/turret.gd")
+const TurretDebug = preload("res://features/turrets/turret_debug.gd")
 
 signal run_started
 signal enemy_killed(pos: Vector2)
@@ -24,10 +26,13 @@ signal gem_collected(value: int)
 signal player_hurt(hp: int)
 signal leveled_up(level: int)
 signal evolved
+signal turret_fired(turret: Node2D, target: Node2D, amount: float)
 
 var test_mode := false
 var test_axis := Vector2.ZERO
 var test_no_spawn := false
+## Tests only: the courier's own weapons do not fire, so they cannot hit a turret test's enemies.
+var test_no_weapons := false
 
 var state = GameState.new()
 var prog
@@ -41,10 +46,13 @@ var camera
 var audio
 var hud
 var particles
+var turret_debug
 
 var enemies: Array = []
 var gems: Array = []
 var shots: Array = []
+## Deployed turrets, in deploy order (CHANGE-BRIEF R7-R10).
+var turrets: Array = []
 var offered: Array[String] = []
 var tick_count := 0
 var kills := 0
@@ -91,6 +99,9 @@ func _ready() -> void:
 	var hurt_tint = HurtTintPresentation.new()
 	add_child(hurt_tint)
 	hurt_tint.setup(self)
+	turret_debug = TurretDebug.new()
+	turret_debug.session = self
+	add_child(turret_debug)
 
 func start_run(seed_value: int = -1) -> void:
 	if seed_value < 0:
@@ -99,7 +110,8 @@ func start_run(seed_value: int = -1) -> void:
 		rng.seed = seed_value
 	for n in actors.get_children():
 		n.free()
-	enemies.clear(); gems.clear(); shots.clear(); offered.clear(); orbit_hit.clear()
+	enemies.clear(); gems.clear(); shots.clear(); offered.clear(); orbit_hit.clear(); turrets.clear()
+	turret_debug.visible = false
 	prog = Progression.new()
 	prog.leveled_up.connect(func(l): leveled_up.emit(l))
 	player.reset()
@@ -132,6 +144,7 @@ func tick() -> void:
 		last_dir = player.input_axis.normalized()
 	player.step()
 	_step_weapons()
+	_step_turrets()
 	_step_enemies()
 	if state.current != GameState.PLAYING:
 		return
@@ -262,6 +275,8 @@ func orbit_positions() -> Array[Vector2]:
 	return out
 
 func _step_weapons() -> void:
+	if test_no_weapons:
+		return
 	if prog.evolved_sunflare:
 		sunflare_timer -= 1
 		if sunflare_timer <= 0:
@@ -310,6 +325,25 @@ func _step_weapons() -> void:
 					damage(e, weapon_damage(Tuning.MOTH_DAMAGE))
 					break
 
+## Places a turret; it never moves, and every turret is removed when a run starts (CHANGE-BRIEF P2).
+func place_turret(at: Vector2) -> Node2D:
+	var t = TurretScript.new()
+	t.setup(at)
+	actors.add_child(t)
+	turrets.append(t)
+	return t
+
+## Each turret decides once per tick, after the courier's weapons and before enemies move (CHANGE-BRIEF R8, R9).
+func _step_turrets() -> void:
+	for t in turrets.duplicate():
+		t.on_tick()
+		var amount: float = t.brain.decide(enemies, prog.turret_damage_a, prog.turret_damage_b)
+		if amount > 0.0:
+			var target = t.brain.target
+			t.on_fired(target.position)
+			turret_fired.emit(t, target, amount)
+			damage(target, amount)
+
 func _step_enemies() -> void:
 	for e in enemies.duplicate():
 		if state.current != GameState.PLAYING:
@@ -319,6 +353,11 @@ func _step_enemies() -> void:
 		e.step(player.position)
 		if e.position.distance_to(player.position) < e.radius + Tuning.PLAYER_RADIUS:
 			player.take_hit(e.position, e.damage)
+		# R10: an enemy touching a turret hurts it and keeps its path.
+		for t in turrets.duplicate():
+			if e.position.distance_to(t.position) < e.radius + Tuning.TURRET_RADIUS and t.take_hit(e.damage) and t.hp <= 0:
+				turrets.erase(t)
+				t.queue_free()
 
 func _step_gems() -> void:
 	var magnet: float = Tuning.PICKUP_RADIUS + int(prog.passive["magnet"]) * Tuning.PICKUP_RADIUS_PER_LEVEL
@@ -390,6 +429,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		audio.toggle_bus("Music")
 	elif event.is_action_pressed("mute_sfx"):
 		audio.toggle_bus("SFX")
+	elif event.is_action_pressed("debug_ai"):
+		turret_debug.visible = not turret_debug.visible
 	elif event.is_action_pressed("debug_collision"):
 		player.show_collision = not player.show_collision
 		player.queue_redraw()
@@ -412,7 +453,7 @@ func _ensure_inputs() -> void:
 		"start": [KEY_ENTER, KEY_SPACE], "restart": [KEY_R], "pause": [KEY_ESCAPE, KEY_P],
 		"mute_all": [KEY_M], "mute_music": [KEY_9], "mute_sfx": [KEY_0],
 		"card_1": [KEY_1], "card_2": [KEY_2], "card_3": [KEY_3], "debug_collision": [KEY_F3],
-		"a3_room": [KEY_F4], "dash": [KEY_SHIFT, KEY_SPACE],
+		"a3_room": [KEY_F4], "dash": [KEY_SHIFT, KEY_SPACE], "debug_ai": [KEY_F5],
 	}
 	for action in keys:
 		if InputMap.has_action(action):

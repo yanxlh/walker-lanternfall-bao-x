@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Assignment 9 mutation check for the turret suites. For each mutation: a copy of the working tree's godot/ and
+scripts/ in a temporary folder, one text edit, an import from an empty cache, then the named suites through
+scripts/run-test.sh. A mutation is caught when a named suite exits 1 (a failed assertion, or a SCRIPT ERROR the
+wrapper fails the run on; the log says which).
+Usage: python3 -I scripts/mutation-a9.py <out.json>
+The working tree you run it from is never edited.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+GODOT = "/Applications/Godot.app/Contents/MacOS/Godot"
+BRAIN = "godot/features/turrets/turret_brain.gd"
+TURRET = "godot/features/turrets/turret.gd"
+TUNING = "godot/features/tuning.gd"
+SESSION = "godot/game/session.gd"
+RULES = "test_turret_rules.gd 60"
+TIMING = "test_turret_timing.gd 60"
+DEBUG = "test_turret_debug.gd 60"
+
+# (id, the failure it stands for, file, old text, new text, suites)
+MUTATIONS = [
+    ("acquire-excludes-the-6-tile-boundary", "R1; Bao's prediction 2 (< 6)", BRAIN,
+     "if d <= Tuning.TURRET_ACQUIRE_TILES and d < best_d:", "if d < Tuning.TURRET_ACQUIRE_TILES and d < best_d:", [RULES]),
+    ("no-hysteresis-release-at-6-tiles", "R2, F1", BRAIN,
+     "return distance > Tuning.TURRET_RELEASE_TILES", "return distance > Tuning.TURRET_ACQUIRE_TILES", [RULES]),
+    ("release-on-the-8-tile-boundary", "R2 boundary", BRAIN,
+     "return distance > Tuning.TURRET_RELEASE_TILES", "return distance >= Tuning.TURRET_RELEASE_TILES", [RULES]),
+    ("tie-goes-to-the-last-spawned", "R3 tie", BRAIN,
+     "if d <= Tuning.TURRET_ACQUIRE_TILES and d < best_d:", "if d <= Tuning.TURRET_ACQUIRE_TILES and d <= best_d:", [RULES]),
+    # Expected to survive: in Godot 4.7 a freed reference compares equal to null (headless-facts/probe_freed.log),
+    # so `target != null` already drops a freed target and is_instance_valid() adds nothing. Kept to show it.
+    ("freed-target-read", "R6, F2 (equivalent in 4.7)", BRAIN,
+     "if target != null and (not is_instance_valid(target) or target.dead):", "if target != null and target.dead:", [RULES]),
+    ("dead-target-kept-until-freed", "R6, F2: a target killed this frame is still in memory", BRAIN,
+     "if target != null and (not is_instance_valid(target) or target.dead):", "if target != null and not is_instance_valid(target):", [RULES]),
+    ("aim-error-not-wrapped", "R4, F3", BRAIN,
+     "return absf(angle_difference(angle, (target.position - position).angle()))",
+     "return absf((target.position - position).angle() - angle)", [TIMING]),
+    ("turn-5-degrees-per-tick", "R4", TUNING,
+     "const TURRET_TURN_DEG := 4.0", "const TURRET_TURN_DEG := 5.0", [TIMING]),
+    ("card-bonuses-multiplied", "R5; Bao's prediction 4 (3.12)", BRAIN,
+     "\t\tbonus += Tuning.TURRET_CARD_B_BONUS",
+     "\t\tbonus = (1.0 + bonus) * (1.0 + Tuning.TURRET_CARD_B_BONUS) - 1.0", [TIMING]),
+    ("fire-cooldown-44-ticks", "R5, F4", TUNING,
+     "const TURRET_FIRE_COOLDOWN_TICKS := 45", "const TURRET_FIRE_COOLDOWN_TICKS := 44", [TIMING]),
+    ("turrets-decide-outside-playing", "R8, F6", SESSION,
+     "func _physics_process(_d: float) -> void:\n\tif test_mode or state.current != GameState.PLAYING:",
+     "func _physics_process(_d: float) -> void:\n\tif state.current != GameState.PLAYING and prog != null:\n\t\t_step_turrets()\n"
+     "\tif test_mode or state.current != GameState.PLAYING:", [RULES]),
+    ("enemies-walk-at-the-turret", "R10 path, boundary: enemy movement", SESSION,
+     "\t\te.step(player.position)\n", "\t\te.step(turrets[0].position if not turrets.is_empty() else player.position)\n", [RULES]),
+    ("no-turret-hit-gap", "R10 gap", TURRET,
+     "\tiframes = Tuning.TURRET_IFRAME_TICKS\n", "\tiframes = 0\n", [RULES]),
+    ("destroyed-turret-stays", "R10 removal, F7", SESSION,
+     "\t\t\t\tturrets.erase(t)\n\t\t\t\tt.queue_free()\n", "\t\t\t\tpass\n", [RULES]),
+    ("debug-view-left-on-across-runs", "D1", SESSION,
+     "\tturret_debug.visible = false\n", "", [DEBUG]),
+]
+
+
+def run(cmd, cwd, timeout=600):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+
+
+def main() -> int:
+    out = Path(sys.argv[1]).resolve()
+    repo = Path(__file__).resolve().parent.parent
+    results = []
+    for mid, stands_for, rel, old, new, suites in MUTATIONS:
+        with tempfile.TemporaryDirectory(prefix="mut-a9-") as tmp:
+            work = Path(tmp)
+            shutil.copytree(repo / "godot", work / "godot", ignore=shutil.ignore_patterns(".godot"))
+            shutil.copytree(repo / "scripts", work / "scripts")
+            path = work / rel
+            text = path.read_text(encoding="utf-8")
+            if text.count(old) != 1:
+                results.append({"id": mid, "error": f"old text found {text.count(old)} times in {rel}"})
+                continue
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            imp = run([GODOT, "--headless", "--path", "godot", "--import", "--quit"], work)
+            runs = []
+            for suite in suites:
+                file, mode = suite.split()
+                r = run(["./scripts/run-test.sh", file, mode], work)
+                log = (work / "logs" / f"godot_{Path(file).stem}_{mode}fps.log").read_text(encoding="utf-8", errors="replace")
+                failed = [line.split(" ")[1] for line in log.splitlines() if line.startswith("FAIL ")]
+                runs.append({"suite": suite, "exit": r.returncode, "failed_checks": failed,
+                             "script_error": bool(re.search(r"SCRIPT ERROR", log)),
+                             "count_line": next((l for l in log.splitlines() if re.match(r"^[a-z_0-9-]+: \d+ checks", l)), "")})
+            caught = any(x["exit"] == 1 for x in runs)
+            results.append({"id": mid, "stands_for": stands_for, "file": rel, "import_exit": imp.returncode, "runs": runs, "caught": caught})
+            print(f"{mid}: {'caught' if caught else 'NOT CAUGHT'} {[(x['exit'], x['failed_checks'], x['script_error']) for x in runs]}", flush=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"mutations": results, "caught": sum(1 for r in results if r.get("caught")), "total": len(results)}, indent=2))
+    return 0 if all(r.get("caught") or "equivalent" in r.get("stands_for", "") for r in results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

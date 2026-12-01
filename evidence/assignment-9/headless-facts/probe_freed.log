@@ -1,0 +1,5 @@
+# Godot 4.7.2, headless, 2026-12-01: evidence/assignment-9/headless-facts/probe_freed.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+freed: held == null -> true, held != null -> false, is_instance_valid -> false
+queued, same frame: later != null -> true, is_instance_valid -> true
+queued, next frame: later != null -> false, is_instance_valid -> false

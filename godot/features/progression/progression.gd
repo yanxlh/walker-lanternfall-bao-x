@@ -35,6 +35,9 @@ var moth_radius: float = Tuning.MOTH_BASE_RADIUS
 var passive := {"damage": 0, "haste": 0, "speed": 0, "magnet": 0, "hp": 0}
 var evolved_sunflare := false
 var dash_unlocked := false
+## Turret damage cards (CHANGE-BRIEF P3); read by the turrets at the moment they fire.
+var turret_damage_a := false
+var turret_damage_b := false
 
 ## Every level needs more than the one before: the table, then each step one bigger than the last (46, 53, 61, ...).
 func xp_needed() -> int:
