@@ -1,0 +1,294 @@
+{
+  "budget_us_per_turret_per_tick": 100.0,
+  "conditions": {
+    "empty": [
+      {
+        "run": 1,
+        "frame_us": {
+          "median": 3.0,
+          "mean": 5.166666666666667,
+          "p95": 7,
+          "n": 300
+        },
+        "tick_us": null,
+        "enemies": 0,
+        "turrets": 0,
+        "ticks_run": 0,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      },
+      {
+        "run": 2,
+        "frame_us": {
+          "median": 3.0,
+          "mean": 4.24,
+          "p95": 10,
+          "n": 300
+        },
+        "tick_us": null,
+        "enemies": 0,
+        "turrets": 0,
+        "ticks_run": 0,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      },
+      {
+        "run": 3,
+        "frame_us": {
+          "median": 2.0,
+          "mean": 2.65,
+          "p95": 4,
+          "n": 300
+        },
+        "tick_us": null,
+        "enemies": 0,
+        "turrets": 0,
+        "ticks_run": 0,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      }
+    ],
+    "enemies": [
+      {
+        "run": 1,
+        "frame_us": {
+          "median": 234.0,
+          "mean": 316.25,
+          "p95": 723,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 138.0,
+          "mean": 178.37666666666667,
+          "p95": 374,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 0,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      },
+      {
+        "run": 2,
+        "frame_us": {
+          "median": 263.5,
+          "mean": 328.12666666666667,
+          "p95": 614,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 146.0,
+          "mean": 187.64333333333335,
+          "p95": 358,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 0,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      },
+      {
+        "run": 3,
+        "frame_us": {
+          "median": 236.0,
+          "mean": 254.1,
+          "p95": 323,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 139.0,
+          "mean": 148.78,
+          "p95": 195,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 0,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [],
+        "rev": "3a00955"
+      }
+    ],
+    "turrets-idle": [
+      {
+        "run": 1,
+        "frame_us": {
+          "median": 461.0,
+          "mean": 597.7333333333333,
+          "p95": 1093,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 351.0,
+          "mean": 462.19,
+          "p95": 831,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Idle",
+          "Idle",
+          "Idle"
+        ],
+        "rev": "3a00955"
+      },
+      {
+        "run": 2,
+        "frame_us": {
+          "median": 442.0,
+          "mean": 446.28,
+          "p95": 462,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 342.5,
+          "mean": 344.5733333333333,
+          "p95": 354,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Idle",
+          "Idle",
+          "Idle"
+        ],
+        "rev": "3a00955"
+      },
+      {
+        "run": 3,
+        "frame_us": {
+          "median": 449.0,
+          "mean": 454.8566666666667,
+          "p95": 491,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 348.0,
+          "mean": 351.22333333333336,
+          "p95": 367,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Idle",
+          "Idle",
+          "Idle"
+        ],
+        "rev": "3a00955"
+      }
+    ],
+    "turrets-engaged": [
+      {
+        "run": 1,
+        "frame_us": {
+          "median": 845.5,
+          "mean": 1265.3366666666666,
+          "p95": 1688,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 554.5,
+          "mean": 836.3866666666667,
+          "p95": 981,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Cooldown",
+          "Cooldown",
+          "Cooldown"
+        ],
+        "rev": "3a00955"
+      },
+      {
+        "run": 2,
+        "frame_us": {
+          "median": 343.0,
+          "mean": 348.38,
+          "p95": 376,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 242.0,
+          "mean": 245.18,
+          "p95": 255,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Cooldown",
+          "Cooldown",
+          "Cooldown"
+        ],
+        "rev": "3a00955"
+      },
+      {
+        "run": 3,
+        "frame_us": {
+          "median": 334.0,
+          "mean": 346.70666666666665,
+          "p95": 388,
+          "n": 300
+        },
+        "tick_us": {
+          "median": 234.0,
+          "mean": 242.03666666666666,
+          "p95": 263,
+          "n": 300
+        },
+        "enemies": 220,
+        "turrets": 3,
+        "ticks_run": 300,
+        "debug_view": false,
+        "turret_states": [
+          "Cooldown",
+          "Cooldown",
+          "Cooldown"
+        ],
+        "rev": "3a00955"
+      }
+    ]
+  },
+  "per_turret_us": {
+    "turrets-idle": {
+      "per_run": [
+        71.0,
+        65.5,
+        69.66666666666667
+      ],
+      "pooled_median": 69.33333333333333,
+      "within_budget": true
+    },
+    "turrets-engaged": {
+      "per_run": [
+        138.83333333333334,
+        32.0,
+        31.666666666666668
+      ],
+      "pooled_median": 34.333333333333336,
+      "within_budget": false
+    }
+  }
+}

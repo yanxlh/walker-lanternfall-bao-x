@@ -1,0 +1,15 @@
+condition         run  frame_us median/mean/p95      tick_us median/mean/p95      enemies turrets ticks states
+empty             r1       2.0     3.0     3.0            -       -       -          0     0     0 
+empty             r2       2.0     2.0     2.0            -       -       -          0     0     0 
+empty             r3       2.0     2.4     3.0            -       -       -          0     0     0 
+enemies           r1     221.0   221.3   226.0        130.0   129.5   134.0        220     0   300 
+enemies           r2     225.0   226.0   233.0        133.0   133.0   138.0        220     0   300 
+enemies           r3     226.0   227.2   235.0        133.0   133.3   138.0        220     0   300 
+turrets-idle      r1     437.0   438.2   447.0        340.0   340.7   348.0        220     3   300 Idle
+turrets-idle      r2     432.0   442.0   466.0        335.0   341.3   356.0        220     3   300 Idle
+turrets-idle      r3     431.0   437.4   474.0        335.0   339.1   365.0        220     3   300 Idle
+turrets-engaged   r1     323.0   324.6   335.0        226.0   227.2   234.0        220     3   300 Cooldown
+turrets-engaged   r2     333.0   334.4   345.0        236.0   236.7   243.0        220     3   300 Cooldown
+turrets-engaged   r3     325.0   326.2   336.0        226.0   227.0   232.0        220     3   300 Cooldown
+per turret per tick, turrets-idle: pooled 68.3 us; per run 70.0, 67.3, 67.3 us; budget 100 us -> within
+per turret per tick, turrets-engaged: pooled 32.0 us; per run 32.0, 34.3, 31.0 us; budget 100 us -> within

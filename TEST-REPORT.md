@@ -985,3 +985,38 @@ Fixture disclosed in `test_engineer.gd`: the menu's Enter starts an unseeded run
 
 Not yet checked by a person: the menu's courier choice and text at 1280 x 720, the Engineer's greybox in play and on
 the menu, deploying from tick 1 in play, and the Engineer's speed and HP in play.
+
+### Build step 4 — the turrets' CPU cost (agent; measured and committed 2 December)
+
+Method: Assignment 6's, in `godot/tests/cost_turrets.gd`, run by `scripts/cost-turrets.sh` and summarised by
+`scripts/cost_summary.py`. Each condition in its own fresh process, 60 warm-up frames, then 300 timed frames,
+headless at `--fixed-fps 60` (one tick per frame), the debug view off; four conditions, three processes each, run
+interleaved. Two clocks per frame: `frame_us`, the wall time between consecutive frames (headless runs unthrottled, so
+this is the CPU cost of the whole frame), and `tick_us`, the wall time from a node that runs before the session's
+physics step to one that runs after it. Code measured: `3a00955` (this step changes no game code). Machine: `sysctl`
+reports Apple M4; macOS 26.6.2; Godot 4.7.2.stable.official.ed1daf0bf.
+
+Conditions: `empty` (an empty scene tree); `enemies` (the main scene, a seeded run, 220 enemies, the cap, held still in
+a grid, no turret); `turrets-idle` (the same plus 3 turrets with every enemy beyond 6 tiles, so each turret scans all
+220 every tick and every enemy is checked against every turret: the most decision work the design allows);
+`turrets-engaged` (3 turrets with the 220 enemies between 2 and 5 tiles of them, so they hold targets, turn and fire;
+shots go through `damage()`, so hit effects and sounds are included). Disclosed fixtures: no spawns, the courier's
+weapons off, enemies at speed 0 with HP 1e9.
+
+Cost per turret per tick = (median `tick_us` with turrets − median `tick_us` of `enemies`) / 3. Budget (CHANGE-BRIEF):
+100 µs.
+
+| Run | Evidence | `turrets-idle`, per process; pooled | `turrets-engaged`, per process; pooled |
+|---|---|---|---|
+| 1 | `evidence/assignment-9/cost/SUMMARY.txt`, `summary.json` | 71.0, 65.5, 69.7 µs; 69.3 µs | 138.8, 32.0, 31.7 µs; 34.3 µs |
+| 2 | `evidence/assignment-9/cost-run2/SUMMARY.txt`, `summary.json` | 70.0, 67.3, 67.3 µs; 68.3 µs | 32.0, 34.3, 31.0 µs; 32.0 µs |
+
+The worst case, idle scanning, stays within the budget in every process of both runs: about 68–69 µs per turret per
+tick, about 0.2 ms for 3 turrets, about 1.2% of a 16.7 ms frame (the brief allowed 0.3 ms, about 2%). The engaged
+turrets cost about half as much, because a turret holding a target does not scan.
+
+In run 1, the first engaged process measured 138.8 µs per turret, over the budget; the first process of every
+condition in that run was noisy (the `enemies` p95 was 723 µs, against 226 µs in run 2). The cause was not found. The
+whole measurement was run again unchanged, and every process of run 2 was within the budget; both runs are kept.
+Frame medians agree with the tick clock: `enemies` 221–264 µs, `turrets-idle` 431–461 µs. The empty scene's frame is
+2–3 µs.
