@@ -5,7 +5,21 @@ import platform
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNTIME = f"local — {platform.machine()} macOS {platform.mac_ver()[0]} (Apple M4 Pro, 16 GB)"
+
+
+def _chip() -> str:
+    """The chip and memory as the system reports them (Assignment 9: the earlier fixed "Apple M4 Pro" did not match
+    this machine, which system_profiler reports as a MacBook Air with an Apple M4 and 16 GB)."""
+    import subprocess
+    try:
+        chip = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
+        gb = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) // 2 ** 30
+        return f"{chip}, {gb} GB"
+    except (OSError, ValueError):
+        return "unknown chip"
+
+
+RUNTIME = f"local — {platform.machine()} macOS {platform.mac_ver()[0]} ({_chip()})"
 
 
 def utc_now() -> str:

@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-02T17:34:57+00:00",
+  "runtime": "local \u2014 arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv)",
+  "decision": {
+    "verdict": "modify",
+    "reason": "Bao 2026-12-02, on the pose review sheet: \"All s23.\" No reason given.",
+    "edits": "keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline",
+    "final_paths": [
+      "godot/assets/art/engineer_sheet.png"
+    ],
+    "decided_by": "Bao Xing",
+    "decided_utc": "2026-12-02T18:04:10+00:00"
+  },
+  "asset_id": "ART-PC-02",
+  "run_id": "ART-PC-02-20261202T173413Z-s23-turn_front",
+  "model": "black-forest-labs/FLUX.1-schnell",
+  "model_version": "mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3",
+  "license": "Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction",
+  "prompt": "16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Front view, standing straight and facing the viewer, arms at the sides. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark",
+  "negative_prompt": "N/A \u2014 FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.",
+  "settings": {
+    "seed": 23,
+    "width": 512,
+    "height": 512,
+    "steps": 4,
+    "quantize": 4,
+    "seconds": 43.5,
+    "peak_gb": 12.75,
+    "pose": "turn_front"
+  },
+  "raw_outputs": [
+    "gen/raw/ART-PC-02/ART-PC-02-20261202T173413Z-s23-turn_front.png"
+  ],
+  "thumbnail": "gen/thumbs/ART-PC-02/ART-PC-02-20261202T173413Z-s23-turn_front.png",
+  "storyboard_panels": [],
+  "accepted_copies": [
+    "gen/accepted/ART-PC-02/ART-PC-02-20261202T173413Z-s23-turn_front.png"
+  ],
+  "processing": [
+    {
+      "utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)",
+      "tool": "gen/art_process.py",
+      "mapping": "gen/mappings/ART-PC-02.json",
+      "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."
+    },
+    {
+      "utc": "2026-12-02T18:05:02+00:00",
+      "tool": "gen/art_process.py",
+      "mapping": "gen/mappings/ART-PC-02.json",
+      "frame": "turn_front",
+      "out": "godot/assets/art/engineer_sheet.png",
+      "index": 0,
+      "mirror": false,
+      "recolor": null,
+      "trim_shadow": false,
+      "post_squash_y": null,
+      "box": null,
+      "lamp_px": null,
+      "frame_px": [
+        32,
+        32
+      ],
+      "palette": "engineer",
+      "supersample": 4,
+      "outline": true,
+      "scale": 0.19,
+      "scale_reference": "idle"
+    }
+  ]
+}

@@ -86,7 +86,11 @@ func reset(courier := "courier") -> void:
 	dash_cooldown = 0
 	dash_requested = false
 	position = Vector2.ZERO
-	sheet = Art.texture(Art.PC_SHEET) if kind == "courier" else null
+	sheet = Art.texture(Art.PC_SHEET if kind == "courier" else Art.ENGINEER_SHEET)
+	# The Engineer's sheet has the courier's cell layout, so the same clips play it. The texture is set here, once
+	# per run; the clips key only the cell (Body:frame) and the rig, which the Engineer never shows (no dash card).
+	if visual and sheet:
+		visual.get_node("Body").texture = sheet
 	pose = "idle"
 	_show()
 	queue_redraw()
@@ -262,7 +266,7 @@ func _draw_placeholder() -> void:
 	var tilt := {"hurt": -0.35, "defeat": 1.4}.get(pose, 0.0) as float
 	draw_set_transform(Vector2.ZERO, tilt, Vector2(facing, 1))
 	if kind == "engineer":
-		# Greybox Engineer until its art is chosen: orange-yellow suit, dark grey vest, tool bag, safety helmet.
+		# Greybox Engineer, drawn only if its art is missing: orange-yellow suit, dark grey vest, tool bag, helmet.
 		draw_rect(Rect2(-5, -6, 10, 12), Color("#E8A12B"))
 		draw_rect(Rect2(-4, -5, 8, 6), Color("#3A3D44"))
 		draw_rect(Rect2(-9, -2, 4, 5), Color("#5A4A3A"))

@@ -1,8 +1,16 @@
 {
-  "checks": 10,
+  "checks": 12,
   "engine": "4.7.2-stable (official)",
   "failures": 0,
   "results": [
+    {
+      "id": "A9-generated-assets-load",
+      "observed": {
+        "assets": 2,
+        "not_loaded": []
+      },
+      "status": "PASS"
+    },
     {
       "id": "E1-enter-alone-starts-the-current-courier",
       "observed": {
@@ -60,6 +68,14 @@
       "status": "PASS"
     },
     {
+      "id": "E2-engineer-plays-its-own-sheet-in-the-courier-cells",
+      "observed": {
+        "body_texture": "res://assets/art/engineer_sheet.png",
+        "sheet": "res://assets/art/engineer_sheet.png"
+      },
+      "status": "PASS"
+    },
+    {
       "id": "E1-restart-keeps-the-engineer",
       "observed": {
         "hp": 14,
@@ -103,5 +119,5 @@
     }
   ],
   "suite": "engineer",
-  "utc": "2026-12-02T17:09:45"
+  "utc": "2026-12-02T18:07:23"
 }

@@ -102,7 +102,7 @@ func levelup_particle_anchor() -> Vector2:
 	# Same torso origin used by the world sprite, mapped into the UI portrait.
 	return view.get_transform() * (LEVELUP_PORTRAIT_RECT.position + PlayerScript.SPRITE_ORIGIN * LEVELUP_PORTRAIT_RECT.size / 32.0)
 
-## The Engineer on the post office screen until its art is chosen: the same greybox shapes the courier draws.
+## The Engineer's greybox, drawn only if its art is missing: the same shapes the courier draws.
 func _engineer_greybox(rect: Rect2) -> void:
 	var u := rect.size.x / 32.0
 	var o := rect.position + Vector2(16, 23) * u
@@ -114,9 +114,15 @@ func _engineer_greybox(rect: Rect2) -> void:
 	view.draw_line(o + Vector2(-2, 6) * u, o + Vector2(-2, 11) * u, INK, 2.0 * u)
 	view.draw_line(o + Vector2(2, 6) * u, o + Vector2(2, 11) * u, INK, 2.0 * u)
 
-func _pose(p: String, rect: Rect2) -> void:
-	if session.player.kind != "courier" and session.state.current != GameState.MENU:
+## A pose cell from the courier in play (or `sheet`, for the post office screen).
+func _pose(p: String, rect: Rect2, sheet: Texture2D = null) -> void:
+	var tex: Texture2D = sheet if sheet else (session.player.sheet if session.player.sheet else null)
+	if tex == null and session.player.kind != "courier":
 		_engineer_greybox(rect)
+		return
+	if tex:
+		var i := PlayerScript.POSES.find(p)
+		view.draw_texture_rect_region(tex, rect, Rect2(i * 32, 0, 32, 32))
 		return
 	if portrait:
 		var i := PlayerScript.POSES.find(p)
@@ -128,10 +134,7 @@ func _draw_view() -> void:
 	_text(Vector2(0, 14), l[0], 9, MIST, HORIZONTAL_ALIGNMENT_RIGHT, W - 6)
 	if st == GameState.MENU:
 		view.draw_rect(Rect2(0, 0, W, H), Color(INK, 0.55))
-		if session.courier_kind == "courier":
-			_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96))
-		else:
-			_engineer_greybox(Rect2(W / 2 - 48, 70, 96, 96))
+		_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96), Art.texture(Art.PC_SHEET if session.courier_kind == "courier" else Art.ENGINEER_SHEET))
 		_text(Vector2(0, 200), l[1], 32, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
 		_text(Vector2(0, 222), l[2], 12, CREAM, HORIZONTAL_ALIGNMENT_CENTER, W)
 		_text(Vector2(0, 240), l[3], 10, MIST, HORIZONTAL_ALIGNMENT_CENTER, W)

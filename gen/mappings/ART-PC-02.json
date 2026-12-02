@@ -1,0 +1,77 @@
+{
+ "asset_id": "ART-PC-02",
+ "out": "godot/assets/art/engineer_sheet.png",
+ "preview": "design/character/engineer_sheet_x8.png",
+ "palette": "engineer",
+ "frame": [
+  32,
+  32
+ ],
+ "outline": true,
+ "scale_reference": "idle",
+ "scale_reference_px": 20,
+ "supersample": 4,
+ "bg_threshold": 235,
+ "frames": [
+  {
+   "name": "turn_front",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T173413Z-s23-turn_front.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T173413Z-s23-turn_front"
+  },
+  {
+   "name": "idle",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T173629Z-s23-idle.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T173629Z-s23-idle"
+  },
+  {
+   "name": "walk_contact",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T173858Z-s23-walk_contact.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T173858Z-s23-walk_contact"
+  },
+  {
+   "name": "walk_passing",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T174324Z-s23-walk_passing.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T174324Z-s23-walk_passing"
+  },
+  {
+   "name": "cast",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T174644Z-s23-cast.png",
+   "mirror": true,
+   "run": "ART-PC-02-20261202T174644Z-s23-cast"
+  },
+  {
+   "name": "hurt",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T174918Z-s23-hurt.png",
+   "mirror": true,
+   "run": "ART-PC-02-20261202T174918Z-s23-hurt"
+  },
+  {
+   "name": "levelup",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T175134Z-s23-levelup.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T175134Z-s23-levelup"
+  },
+  {
+   "name": "sunflare",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T175340Z-s23-sunflare.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T175340Z-s23-sunflare"
+  },
+  {
+   "name": "defeat",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T175558Z-s23-defeat.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T175558Z-s23-defeat"
+  },
+  {
+   "name": "victory",
+   "src": "gen/accepted/ART-PC-02/ART-PC-02-20261202T175836Z-s23-victory.png",
+   "mirror": false,
+   "run": "ART-PC-02-20261202T175836Z-s23-victory"
+  }
+ ]
+}

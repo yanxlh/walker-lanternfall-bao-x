@@ -1909,6 +1909,620 @@ N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt f
 N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
 ```
 
+## ART-PC-02
+
+![ART-PC-02 contact sheet](gen/rejected/ART-PC-02-contact.png)
+
+### ART-PC-02-20261202T173335Z-s11-turn_front
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:34:13+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 38.0, "peak_gb": 12.75, "pose": "turn_front"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:10+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173335Z-s11-turn_front.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Front view, standing straight and facing the viewer, arms at the sides. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173413Z-s23-turn_front
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:34:57+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 43.5, "peak_gb": 12.75, "pose": "turn_front"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:10+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173413Z-s23-turn_front.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "turn_front", "out": "godot/assets/art/engineer_sheet.png", "index": 0, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Front view, standing straight and facing the viewer, arms at the sides. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173457Z-s11-idle
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:36:29+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 92.3, "peak_gb": 12.75, "pose": "idle"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:10+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173457Z-s11-idle.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, standing relaxed, arms hanging at the sides. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173629Z-s23-idle
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:37:14+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 45.2, "peak_gb": 12.75, "pose": "idle"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173629Z-s23-idle.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "idle", "out": "godot/assets/art/engineer_sheet.png", "index": 1, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, standing relaxed, arms hanging at the sides. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173714Z-s11-walk_contact
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:38:58+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 103.8, "peak_gb": 12.76, "pose": "walk_contact"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173714Z-s11-walk_contact.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, walking mid-stride, front leg forward and back leg behind, legs wide apart. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173858Z-s23-walk_contact
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:39:53+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 54.5, "peak_gb": 12.76, "pose": "walk_contact"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173858Z-s23-walk_contact.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "walk_contact", "out": "godot/assets/art/engineer_sheet.png", "index": 2, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, walking mid-stride, front leg forward and back leg behind, legs wide apart. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T173953Z-s11-walk_passing
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:43:24+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 211.7, "peak_gb": 12.76, "pose": "walk_passing"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T173953Z-s11-walk_passing.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, walking, one knee raised, legs passing each other. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174324Z-s23-walk_passing
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:44:51+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 86.9, "peak_gb": 12.76, "pose": "walk_passing"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174324Z-s23-walk_passing.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "walk_passing", "out": "godot/assets/art/engineer_sheet.png", "index": 3, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, walking, one knee raised, legs passing each other. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174451Z-s11-cast
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:46:44+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 113.0, "peak_gb": 12.77, "pose": "cast"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174451Z-s11-cast.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, one arm stretched straight forward, pointing and casting light. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174644Z-s23-cast
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:47:21+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 37.1, "peak_gb": 12.77, "pose": "cast"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174644Z-s23-cast.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "cast", "out": "godot/assets/art/engineer_sheet.png", "index": 4, "mirror": true, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, one arm stretched straight forward, pointing and casting light. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174721Z-s11-hurt
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:49:18+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 116.1, "peak_gb": 12.77, "pose": "hurt"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174721Z-s11-hurt.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, recoiling backwards in pain, leaning back, one leg lifted. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174918Z-s23-hurt
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:49:55+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 37.5, "peak_gb": 12.77, "pose": "hurt"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174918Z-s23-hurt.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "hurt", "out": "godot/assets/art/engineer_sheet.png", "index": 5, "mirror": true, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, recoiling backwards in pain, leaning back, one leg lifted. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T174955Z-s11-levelup
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:51:34+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 98.7, "peak_gb": 12.78, "pose": "levelup"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T174955Z-s11-levelup.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, cheering with both arms raised high above the head. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175134Z-s23-levelup
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:52:11+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 36.9, "peak_gb": 12.78, "pose": "levelup"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:11+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175134Z-s23-levelup.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "levelup", "out": "godot/assets/art/engineer_sheet.png", "index": 6, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, cheering with both arms raised high above the head. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175211Z-s11-sunflare
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:53:40+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 88.9, "peak_gb": 12.78, "pose": "sunflare"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175211Z-s11-sunflare.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, arms spread wide to both sides, surrounded by bright rays of light. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175340Z-s23-sunflare
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:54:18+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 38.7, "peak_gb": 12.78, "pose": "sunflare"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. Asked about the sunflare pose: "Use the one from the chosen seed." |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175340Z-s23-sunflare.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "sunflare", "out": "godot/assets/art/engineer_sheet.png", "index": 7, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, arms spread wide to both sides, surrounded by bright rays of light. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175418Z-s11-defeat
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:55:58+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 99.3, "peak_gb": 12.78, "pose": "defeat"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175418Z-s11-defeat.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Collapsed, lying flat on the ground on its side, the helmet knocked askew. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175558Z-s23-defeat
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:56:47+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 49.2, "peak_gb": 12.78, "pose": "defeat"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175558Z-s23-defeat.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "defeat", "out": "godot/assets/art/engineer_sheet.png", "index": 8, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Collapsed, lying flat on the ground on its side, the helmet knocked askew. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175647Z-s11-victory
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:58:36+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 11, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 109.4, "peak_gb": 12.79, "pose": "victory"}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02 chose s23 for every pose: "All s23." |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175647Z-s11-victory.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, triumphant, one fist punched high into the air, feet planted wide. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-PC-02-20261202T175836Z-s23-victory
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:59:21+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 23, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 44.5, "peak_gb": 12.79, "pose": "victory"}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02, on the pose review sheet: "All s23." No reason given. |
+| Manual edits | keyed white bg + grey shadow; mirrored to face right where it faced left; every frame scaled by one factor so the idle figure is 20 px tall, the Lamp-Head's standing height (feet on the bottom); locked to the palette in Lab space (engineer); 1-px outline |
+| Project files | godot/assets/art/engineer_sheet.png |
+| Thumbnail | ![](gen/thumbs/ART-PC-02/ART-PC-02-20261202T175836Z-s23-victory.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04 (approximate; the step's own record was dropped when the first pass was cleared)", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "note": "first pass: every frame scaled by the idle frame's factor with the idle figure filling the 32 px cell (30 px tall, scale 0.2708). Side by side with pc_sheet.png the Engineer stood half again as tall as the Lamp-Head (19-20 px), so the pass was redone with scale_reference_px 20 (the next step); the first sheet was overwritten."}`
+2. `{"utc": "2026-12-02T18:05:02+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-PC-02.json", "frame": "victory", "out": "godot/assets/art/engineer_sheet.png", "index": 9, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [32, 32], "palette": "engineer", "supersample": 4, "outline": true, "scale": 0.19, "scale_reference": "idle"}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small original character: an engineer wearing an orange-yellow work jumpsuit, a dark grey armoured vest over the jumpsuit, a yellow safety helmet with dark goggles on the front, a small tool bag on the back, and a wrench in one hand. Side view facing right, triumphant, one fist punched high into the air, feet planted wide. Full body, one single character centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange-yellow, yellow, dark grey, cream and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
 ## ART-PK-01
 
 ![ART-PK-01 contact sheet](gen/rejected/ART-PK-01-contact.png)
@@ -1999,6 +2613,98 @@ a single small faceted golden oil drop gem with a cream highlight, seen from abo
 
 ```
 N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text) are written into the positive prompt.
+```
+
+## ART-TU-01
+
+![ART-TU-01 contact sheet](gen/rejected/ART-TU-01-contact.png)
+
+### ART-TU-01-20261202T172902Z-s3
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:31:24+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 3, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 142.4, "peak_gb": 12.75}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02 chose s7 of the three. |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-TU-01/ART-TU-01-20261202T172902Z-s3.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small deployable sentry turret seen from directly above, top-down view: a round dark grey armoured base with orange panels, a short thick grey gun barrel pointing to the right, and a small glowing blue indicator light on top. One single object centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange, dark grey, light grey, blue and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-TU-01-20261202T173124Z-s7
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:32:50+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 7, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 86.5, "peak_gb": 12.75}` |
+| Storyboard panels |  |
+| Decision | **modify** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02, on the turret review sheet: chose s7 of the three. No reason given. |
+| Manual edits | keyed white bg + grey shadow; fitted to 24 x 24, centred; locked to the palette in Lab space (turret); 1-px outline; the game turns the whole sprite to the barrel's angle |
+| Project files | godot/assets/art/turret.png |
+| Thumbnail | ![](gen/thumbs/ART-TU-01/ART-TU-01-20261202T173124Z-s7.png) |
+
+**Processing (every edit, in order)**
+
+1. `{"utc": "2026-12-02T18:04:22+00:00", "tool": "gen/art_process.py", "mapping": "gen/mappings/ART-TU-01.json", "frame": "turret", "out": "godot/assets/art/turret.png", "index": 0, "mirror": false, "recolor": null, "trim_shadow": false, "post_squash_y": null, "box": null, "lamp_px": null, "frame_px": [24, 24], "palette": "turret", "supersample": 4, "outline": true}`
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small deployable sentry turret seen from directly above, top-down view: a round dark grey armoured base with orange panels, a short thick grey gun barrel pointing to the right, and a small glowing blue indicator light on top. One single object centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange, dark grey, light grey, blue and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
+```
+
+### ART-TU-01-20261202T173250Z-s9
+
+| Field | Value |
+|---|---|
+| Created (UTC) | 2026-12-02T17:33:30+00:00 |
+| Model / version | black-forest-labs/FLUX.1-schnell / mflux 0.20.0 (Python API); 4-bit copy saved locally with mflux-save from FLUX.1-schnell @ 741f7c3 |
+| Runtime | local — arm64 macOS 26.6.2 (Apple M4, 16 GB; MacBook Air per system_profiler; Python 3.12.14 via uv) |
+| Licence / terms | Apache-2.0 (FLUX.1-schnell weights); outputs usable without restriction |
+| Settings | `{"seed": 9, "width": 512, "height": 512, "steps": 4, "quantize": 4, "seconds": 39.5, "peak_gb": 12.75}` |
+| Storyboard panels |  |
+| Decision | **reject** by Bao Xing at 2026-12-02T18:04:12+00:00 |
+| Reason | Bao 2026-12-02 chose s7 of the three. |
+| Manual edits | — |
+| Project files | — |
+| Thumbnail | ![](gen/thumbs/ART-TU-01/ART-TU-01-20261202T173250Z-s9.png) |
+
+**Prompt**
+
+```
+16-bit pixel art video game sprite of one small deployable sentry turret seen from directly above, top-down view: a round dark grey armoured base with orange panels, a short thick grey gun barrel pointing to the right, and a small glowing blue indicator light on top. One single object centered, plain flat white background, crisp hard-edged square pixels, flat 2D colours, limited palette of orange, dark grey, light grey, blue and near-black, 1-pixel dark outline, no 3D rendering, no shading, no gradients, no anti-aliasing, no text, no letters, no watermark
+```
+
+**Negative prompt**
+
+```
+N/A — FLUX.1-schnell is guidance-distilled; mflux accepts no negative prompt for it. Exclusions (3D shading, gradients, text, background) are written into the positive prompt.
 ```
 
 ## MUS-01

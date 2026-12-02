@@ -4,6 +4,7 @@ extends Node2D
 
 const Tuning = preload("res://features/tuning.gd")
 const Brain = preload("res://features/turrets/turret_brain.gd")
+const Art = preload("res://features/art.gd")
 
 const ORANGE := Color("#E8892B")
 const GREY := Color("#4A4E57")
@@ -14,6 +15,8 @@ var hp: int = Tuning.TURRET_HP
 var iframes := 0
 var tracer_ticks := 0
 var tracer_to := Vector2.ZERO
+## ART-TU-01, seen from above with the barrel to the right; null draws the greybox.
+var sprite: Texture2D = Art.texture(Art.TURRET)
 
 func setup(at: Vector2) -> void:
 	position = at
@@ -43,10 +46,16 @@ func on_fired(at: Vector2) -> void:
 
 func _draw() -> void:
 	var flashing := iframes > 0 and (iframes / 4) % 2 == 0
-	draw_rect(Rect2(-7, -7, 14, 14), GREY.lightened(0.3) if flashing else GREY)
-	draw_circle(Vector2.ZERO, 5.0, ORANGE)
-	draw_line(Vector2.ZERO, Vector2.from_angle(brain.angle) * 11.0, GREY.darkened(0.3), 3.0)
-	draw_circle(Vector2(0, -4), 1.5, LIGHT)
+	if sprite:
+		# The whole sprite turns to the barrel's angle.
+		draw_set_transform(Vector2.ZERO, brain.angle)
+		draw_texture(sprite, -sprite.get_size() / 2.0, Color(1.6, 1.6, 1.6) if flashing else Color.WHITE)
+		draw_set_transform(Vector2.ZERO)
+	else:
+		draw_rect(Rect2(-7, -7, 14, 14), GREY.lightened(0.3) if flashing else GREY)
+		draw_circle(Vector2.ZERO, 5.0, ORANGE)
+		draw_line(Vector2.ZERO, Vector2.from_angle(brain.angle) * 11.0, GREY.darkened(0.3), 3.0)
+		draw_circle(Vector2(0, -4), 1.5, LIGHT)
 	if tracer_ticks > 0:
 		draw_line(Vector2.from_angle(brain.angle) * 11.0, tracer_to - position, Color(LIGHT, 0.8), 1.0)
 	# HP bar under the base, so a worn-down turret reads as damaged without the debug view (R10, human check).

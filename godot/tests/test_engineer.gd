@@ -4,10 +4,18 @@ extends "res://tests/turret_fixture.gd"
 ## go through Input.parse_input_event. Fixtures as in turret_fixture.gd, plus: levels granted with add_xp(), and one
 ## enemy placed for the Beam case with the courier's weapons on, and the run's rng re-seeded to 7270 right after
 ## Enter (the menu starts an unseeded run). Whether the Engineer reads at 1280 x 720 is a human
-## check (it draws the greybox placeholder until its art is chosen).
+## check.
 
 func run() -> void:
 	suite = "engineer"
+	var manifest = JSON.parse_string(FileAccess.get_file_as_string("res://assets/manifest-a9.json"))
+	var missing := []
+	for asset_id in manifest:
+		for rel in manifest[asset_id]:
+			var res_path: String = "res://" + str(rel).trim_prefix("godot/")
+			if not ResourceLoader.exists(res_path) or load(res_path) == null:
+				missing.append(res_path)
+	check("A9-generated-assets-load", missing.is_empty() and manifest.size() == 2, {"assets": manifest.size(), "not_loaded": missing})
 	await setup_game()
 	await default_is_today()
 	await choose_on_the_menu()
@@ -91,8 +99,12 @@ func engineer_from_tick_1() -> void:
 	check("E2-engineer-deploys-on-tick-1", game.tick_count == 1 and game.turrets.size() == 1 and game.turrets[0].position == Vector2.ZERO,
 		{"tick": game.tick_count, "turrets": game.turrets.size()})
 	var dx: float = await walk_right(40)
-	check("E3-engineer-14-hp-and-72-px-per-second", p.hp == 14 and p.max_hp == 14 and is_equal_approx(dx, 48.0) and p.sheet == null,
+	check("E3-engineer-14-hp-and-72-px-per-second", p.hp == 14 and p.max_hp == 14 and is_equal_approx(dx, 48.0),
 		{"hp": p.hp, "max_hp": p.max_hp, "dx_in_40_ticks": dx})
+	var body = p.get_node_or_null("CourierVisual/Body")
+	check("E2-engineer-plays-its-own-sheet-in-the-courier-cells", p.sheet != null and p.sheet.resource_path == "res://assets/art/engineer_sheet.png"
+		and p.sheet.get_width() == 32 * p.POSES.size() and body != null and body.texture == p.sheet and body.visible,
+		{"sheet": p.sheet.resource_path if p.sheet else null, "body_texture": body.texture.resource_path if body and body.texture else null})
 	send_key(KEY_R)
 	await ticks(1)
 	check("E1-restart-keeps-the-engineer", game.player.kind == "engineer" and game.player.hp == 14 and game.prog.turret_unlocked and game.turrets.is_empty(),

@@ -177,6 +177,21 @@ def fit_normalized(im: Image.Image, fw: int, fh: int, lamp_px: float, pad: int) 
     return canvas, round(lamp_h * scale, 2)
 
 
+def fit_scaled(im: Image.Image, fw: int, fh: int, scale: float, anchor: str) -> tuple:
+    """Scale by one factor shared by every frame (Assignment 9: "scale_reference"), shrunk only if the figure would
+    not fit; feet on the bottom row, centred. Returns the frame and the factor actually used."""
+    bbox = im.getbbox()
+    if bbox is None:
+        raise SystemExit("empty frame after background keying")
+    im = im.crop(bbox)
+    s = min(scale, fw / im.width, fh / im.height)
+    im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    canvas = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
+    y = fh - im.height if anchor == "bottom" else (fh - im.height) // 2
+    canvas.alpha_composite(im, ((fw - im.width) // 2, y))
+    return canvas, s
+
+
 def recolor(im: Image.Image, mapping: dict) -> Image.Image:
     a = np.array(im)
     for src, dst in mapping.items():
@@ -191,6 +206,14 @@ def main():
     palette = [rgb(c) for c in palettes[spec["palette"]]]
     fw, fh = spec["frame"]
     frames, report = [], []
+    shared = None
+    for f in spec["frames"]:
+        if spec.get("scale_reference") and f.get("name") == spec["scale_reference"]:
+            ref = key_background(Image.open(ROOT / f["src"]).convert("RGBA"), spec.get("bg_threshold", 235))
+            k = spec.get("supersample", 4)
+            fill = spec.get("fill", 0.95) * (fw - 2) / fw if spec.get("outline") else spec.get("fill", 0.95)
+            target = spec["scale_reference_px"] * k if spec.get("scale_reference_px") else fill * fh * k
+            shared = target / (ref.getbbox()[3] - ref.getbbox()[1])
     for f in spec["frames"]:
         src = Image.open(ROOT / f["src"]).convert("RGBA")
         if "box" in f:
@@ -210,6 +233,9 @@ def main():
         if spec.get("normalize_lamp_px"):
             cell, lamp = fit_normalized(cell, fw * k, fh * k, spec["normalize_lamp_px"] * k, 2 * k)
             report.append({"name": f.get("name"), "lamp_px": round(lamp / k, 1)})
+        elif shared is not None:
+            cell, used = fit_scaled(cell, fw * k, fh * k, shared, spec.get("anchor", "bottom"))
+            report.append({"name": f.get("name"), "lamp_px": None, "scale": round(used, 4), "shared_scale": round(shared, 4)})
         else:
             fill = spec.get("fill", 0.95) * (fw - 2) / fw if spec.get("outline") else spec.get("fill", 0.95)
             cell = fit(cell, fw * k, fh * k, fill, spec.get("anchor", "bottom"))
@@ -228,7 +254,8 @@ def main():
                 "index": len(frames) - 1, "mirror": bool(f.get("mirror")), "recolor": f.get("recolor"),
                 "trim_shadow": bool(f.get("trim_shadow")), "post_squash_y": f.get("post_squash_y"), "box": f.get("box"),
                 "lamp_px": report[-1]["lamp_px"] if report else None, "frame_px": spec["frame"],
-                "palette": spec["palette"], "supersample": spec.get("supersample", 4), "outline": bool(spec.get("outline"))})
+                "palette": spec["palette"], "supersample": spec.get("supersample", 4), "outline": bool(spec.get("outline")),
+                **({"scale": report[-1]["scale"], "scale_reference": spec["scale_reference"]} if report and "scale" in report[-1] else {})})
     strip = Image.new("RGBA", (fw * len(frames), fh), (0, 0, 0, 0))
     for i, fr in enumerate(frames):
         strip.paste(fr, (i * fw, 0))

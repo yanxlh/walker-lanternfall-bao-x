@@ -1020,3 +1020,25 @@ condition in that run was noisy (the `enemies` p95 was 723 µs, against 226 µs 
 whole measurement was run again unchanged, and every process of run 2 was within the budget; both runs are kept.
 Frame medians agree with the tick clock: `enemies` 221–264 µs, `turrets-idle` 431–461 µs. The empty scene's frame is
 2–3 µs.
+
+### Build step 5 — the Engineer's and the turret's art (agent; Bao's picks; committed 2 December)
+
+Generated locally (FLUX.1-schnell, the Assignment 2 pipeline): turret seeds 3, 7 and 9; Engineer seeds 11 and 23 for
+each of the ten poses. Review sheets at game size: `gen/rejected/ART-TU-01-review.png` (24 × 24, turned to 0, 45, 135
+and 270°) and `gen/rejected/ART-PC-02-pose-review.png` (32 × 32). Bao's picks (2 December, on question cards): turret
+s7; Engineer "All s23"; for sunflare, "Use the one from the chosen seed." No reasons were given, and the log says so.
+Processing: `cast` and `hurt` mirrored to face right; every Engineer frame scaled by one factor so the idle figure is
+20 px tall, the Lamp-Head's standing height (a first pass at 30 px was redone; the run records say so); palettes
+`engineer` and `turret`. The Engineer's sheet uses the courier's cell layout, so its clips play unchanged; the turret's
+sprite turns whole to the barrel's angle. The new files are listed in `godot/assets/manifest-a9.json`, because
+`test_gameplay` asserts that the Assignment 2 manifest holds exactly 23 assets.
+
+| Run | Evidence | Result |
+|---|---|---|
+| `test_engineer.gd 60` | `evidence/assignment-9/art-step5/godot_test_engineer_60fps.log` | 12 checks, 0 failures; new: the two A9 assets load; the Engineer plays `engineer_sheet.png` in the courier's cells (Body texture, 320 px wide, visible) |
+| All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/art-step5/RUN.txt` | 32 runs, all exit 0; the 23 earlier runs give the baseline counts (the A7 sprite and clip suites and the courier pins included); wrapper self-check passes |
+| Mutations | `evidence/assignment-9/mutations/mutations.json` | 33 of 34 caught on the final code; not caught: the equivalent `is_instance_valid()` mutation |
+| Import | `engineer_sheet.png.import`, `turret.png.import` | Godot-generated, the same settings as `pc_sheet.png.import` |
+
+Not yet checked by a person: whether the Engineer reads at 1280 × 720 in play and on the menu, and how the turret
+looks as it turns.

@@ -1,0 +1,22 @@
+{
+ "asset_id": "ART-TU-01",
+ "out": "godot/assets/art/turret.png",
+ "preview": "design/turret_x8.png",
+ "palette": "turret",
+ "frame": [
+  24,
+  24
+ ],
+ "outline": true,
+ "anchor": "center",
+ "supersample": 4,
+ "bg_threshold": 235,
+ "frames": [
+  {
+   "name": "turret",
+   "src": "gen/accepted/ART-TU-01/ART-TU-01-20261202T173124Z-s7.png",
+   "mirror": false,
+   "run": "ART-TU-01-20261202T173124Z-s7"
+  }
+ ]
+}

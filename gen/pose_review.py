@@ -4,6 +4,7 @@ Each cell shows the raw thumbnail and the palette-locked 32 x 32 result (x4) on 
 so candidates are judged at the size the player sees.
 
     gen/.venv-art/bin/python gen/pose_review.py ART-PC-01   -> gen/rejected/ART-PC-01-pose-review.png
+    gen/.venv-art/bin/python gen/pose_review.py ART-PC-02 engineer   (palette by name; mirroring by lens is the courier's)
 """
 import json
 import sys
@@ -28,9 +29,9 @@ def faces_left(im: Image.Image) -> bool:
     return bool(np.nonzero(lens)[1].mean() < np.nonzero(body)[1].mean())
 
 
-def game_preview(src: Path, palette) -> tuple:
+def game_preview(src: Path, palette, auto_mirror: bool = True) -> tuple:
     im = key_background(Image.open(src).convert("RGBA"), 235)
-    flipped = faces_left(im)
+    flipped = auto_mirror and faces_left(im)
     if flipped:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     k = 4
@@ -40,7 +41,8 @@ def game_preview(src: Path, palette) -> tuple:
 
 def main() -> None:
     asset = sys.argv[1]
-    palette = [rgb(c) for c in json.loads((ROOT / "godot/assets/art/palettes.json").read_text())["character"]]
+    name = sys.argv[2] if len(sys.argv) > 2 else "character"
+    palette = [rgb(c) for c in json.loads((ROOT / "godot/assets/art/palettes.json").read_text())[name]]
     rows: dict = {}
     for side in sorted((ROOT / "gen" / "log" / asset).glob("*.json")):
         m = json.loads(side.read_text())
@@ -63,7 +65,7 @@ def main() -> None:
             raw = Image.open(ROOT / m["raw_outputs"][0]).convert("RGB")
             raw.thumbnail((140, 140))
             sheet.paste(raw, (x0 + 4, y0 + 5))
-            locked, flipped = game_preview(ROOT / m["raw_outputs"][0], palette)
+            locked, flipped = game_preview(ROOT / m["raw_outputs"][0], palette, name == "character")
             ground = Image.new("RGBA", (32, 32), "#1F2540")
             ground.alpha_composite(locked)
             sheet.paste(ground.convert("RGB").resize((128, 128), Image.NEAREST), (x0 + 150, y0 + 11))

@@ -1,0 +1,402 @@
+{
+  "checks": 27,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "R1-acquires-at-exactly-6-tiles",
+      "observed": {
+        "tick1": {
+          "angle": 0.0,
+          "cooldown": 45,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Fire",
+          "target": "A"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R1-idle-just-beyond-6-tiles",
+      "observed": {
+        "states": [
+          "Idle",
+          "Idle",
+          "Idle"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R1-switches-on-the-first-tick-in-range",
+      "observed": {
+        "tick3": {
+          "angle": 0.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Idle",
+          "target": ""
+        },
+        "tick4": {
+          "angle": 0.0,
+          "cooldown": 45,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Fire",
+          "target": "B"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R2-keeps-target-at-7-and-exactly-8-tiles",
+      "observed": {
+        "targets": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R2-releases-beyond-8-tiles-within-one-tick",
+      "observed": {
+        "tick4": {
+          "angle": 0.0,
+          "cooldown": 42,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R2-idle-once-the-fire-cooldown-ends",
+      "observed": {
+        "tick54": {
+          "angle": 0.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Idle",
+          "target": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R2-held-enemy-between-5.9-and-6.1-tiles-never-flips-to-idle",
+      "observed": {
+        "states_seen": [
+          "Fire",
+          "Cooldown"
+        ],
+        "targets_seen": [
+          "C"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R2-idle-enemy-between-6.1-and-7.9-tiles-never-acquired",
+      "observed": {
+        "states_seen": [
+          "Idle"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R3-nearest-in-range",
+      "observed": {
+        "tick1": {
+          "angle": 4.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "near"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R3-ignores-a-nearer-to-the-courier-but-out-of-range-enemy",
+      "observed": {
+        "tick1": {
+          "angle": -4.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "in"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R3-tie-goes-to-the-first-spawned",
+      "observed": {
+        "left-first": "left",
+        "right-first": "right"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R6-own-shot-kills-the-target",
+      "observed": {
+        "shots": [
+          [
+            1,
+            "A",
+            2.0
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R6-new-target-on-the-next-tick",
+      "observed": {
+        "tick2": {
+          "angle": 4.0,
+          "cooldown": 44,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "B"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R6-idle-when-the-target-dies-and-none-is-left",
+      "observed": {
+        "tick3": {
+          "angle": 12.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "C"
+        },
+        "tick4": {
+          "angle": 12.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Idle",
+          "target": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R6-freed-target-not-read",
+      "observed": {
+        "tick6": {
+          "angle": 12.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Idle",
+          "target": ""
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R9-every-hit-is-a-turret-shot-through-damage",
+      "observed": {
+        "hp_lost": 6.0,
+        "shots": [
+          [
+            1,
+            "H",
+            2.0
+          ],
+          [
+            46,
+            "H",
+            2.0
+          ],
+          [
+            91,
+            "H",
+            2.0
+          ]
+        ],
+        "weapon_hit": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R9-turret-moves-nothing",
+      "observed": {
+        "courier": "(0.0, 0.0)",
+        "enemy": "(-404.0, 0.0)",
+        "transitions": [],
+        "turret": "(-500.0, 0.0)"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R9-brain-holds-no-game-reference",
+      "observed": {
+        "lines": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R10-moth-hits-for-1-every-48-ticks",
+      "observed": {
+        "drops": [
+          [
+            1,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            97,
+            1
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R10-wraith-hits-for-2",
+      "observed": {
+        "t1": {
+          "angle": 0.0,
+          "cooldown": 45,
+          "hp": 4,
+          "iframes": 48,
+          "state": "Fire",
+          "target": "W"
+        },
+        "t49": {
+          "angle": 0.0,
+          "cooldown": 42,
+          "hp": 2,
+          "iframes": 48,
+          "state": "Cooldown",
+          "target": "W"
+        },
+        "t96": {
+          "angle": 0.0,
+          "cooldown": 40,
+          "hp": 2,
+          "iframes": 1,
+          "state": "Cooldown",
+          "target": "W"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R10-removed-at-0-hp",
+      "observed": {
+        "turrets": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R10-removed-turret-is-freed",
+      "observed": {},
+      "status": "PASS"
+    },
+    {
+      "id": "R10-enemy-keeps-its-path-over-the-turret",
+      "observed": {
+        "off_path": [],
+        "turret_hp": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R8-paused-no-decision",
+      "observed": {
+        "paused_rows": 60,
+        "tick10": {
+          "angle": 40.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "P"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R8-turning-resumes-where-it-stopped",
+      "observed": {
+        "tick10": {
+          "angle": 40.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "P"
+        },
+        "tick11": {
+          "angle": 44.0,
+          "cooldown": 0,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Track",
+          "target": "P"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R8-levelup-no-decision",
+      "observed": {
+        "levelup_rows": 61,
+        "tick21": {
+          "angle": 60.0,
+          "cooldown": 38,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "P"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R8-cooldown-resumes-after-the-card",
+      "observed": {
+        "tick21": {
+          "angle": 60.0,
+          "cooldown": 38,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "P"
+        },
+        "tick22": {
+          "angle": 60.0,
+          "cooldown": 37,
+          "hp": 6,
+          "iframes": 0,
+          "state": "Cooldown",
+          "target": "P"
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "turret_rules",
+  "utc": "2026-12-02T18:07:21"
+}
