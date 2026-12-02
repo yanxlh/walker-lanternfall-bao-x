@@ -50,6 +50,10 @@ func lines() -> PackedStringArray:
 	_lines.append("MUSIC %s  SFX %s  [M/9/0]" % ["off" if _muted("Music") or _muted("Master") else "on", "off" if _muted("SFX") or _muted("Master") else "on"])
 	if st == GameState.MENU:
 		_lines.append_array(["LANTERNFALL", "Survive the fog for 3:00", "Move: WASD / arrows / left stick", "Enter / A to start"])
+		# E1: the post office's courier choice, with the chosen courier's starting weapon and specialty.
+		var c: Dictionary = Tuning.COURIERS[session.courier_kind]
+		_lines.append("<  %s  >   left / right to choose" % c["name"])
+		_lines.append("%s · %s · %d HP" % [c["weapon"], c["specialty"], int(c["hp"])])
 		return _lines
 	var secs: int = session.tick_count / Tuning.TICK_HZ
 	_lines.append("%d:%02d" % [secs / 60, secs % 60])
@@ -98,7 +102,22 @@ func levelup_particle_anchor() -> Vector2:
 	# Same torso origin used by the world sprite, mapped into the UI portrait.
 	return view.get_transform() * (LEVELUP_PORTRAIT_RECT.position + PlayerScript.SPRITE_ORIGIN * LEVELUP_PORTRAIT_RECT.size / 32.0)
 
+## The Engineer on the post office screen until its art is chosen: the same greybox shapes the courier draws.
+func _engineer_greybox(rect: Rect2) -> void:
+	var u := rect.size.x / 32.0
+	var o := rect.position + Vector2(16, 23) * u
+	view.draw_rect(Rect2(o + Vector2(-5, -6) * u, Vector2(10, 12) * u), Color("#E8A12B"))
+	view.draw_rect(Rect2(o + Vector2(-4, -5) * u, Vector2(8, 6) * u), Color("#3A3D44"))
+	view.draw_rect(Rect2(o + Vector2(-9, -2) * u, Vector2(4, 5) * u), Color("#5A4A3A"))
+	view.draw_circle(o + Vector2(0, -12) * u, 6 * u, Color("#E0C9A6"))
+	view.draw_rect(Rect2(o + Vector2(-6, -19) * u, Vector2(12, 5) * u), Color("#F2C230"))
+	view.draw_line(o + Vector2(-2, 6) * u, o + Vector2(-2, 11) * u, INK, 2.0 * u)
+	view.draw_line(o + Vector2(2, 6) * u, o + Vector2(2, 11) * u, INK, 2.0 * u)
+
 func _pose(p: String, rect: Rect2) -> void:
+	if session.player.kind != "courier" and session.state.current != GameState.MENU:
+		_engineer_greybox(rect)
+		return
 	if portrait:
 		var i := PlayerScript.POSES.find(p)
 		view.draw_texture_rect_region(portrait, rect, Rect2(i * 32, 0, 32, 32))
@@ -109,11 +128,16 @@ func _draw_view() -> void:
 	_text(Vector2(0, 14), l[0], 9, MIST, HORIZONTAL_ALIGNMENT_RIGHT, W - 6)
 	if st == GameState.MENU:
 		view.draw_rect(Rect2(0, 0, W, H), Color(INK, 0.55))
-		_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96))
+		if session.courier_kind == "courier":
+			_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96))
+		else:
+			_engineer_greybox(Rect2(W / 2 - 48, 70, 96, 96))
 		_text(Vector2(0, 200), l[1], 32, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
-		_text(Vector2(0, 228), l[2], 12, CREAM, HORIZONTAL_ALIGNMENT_CENTER, W)
-		_text(Vector2(0, 250), l[3], 10, MIST, HORIZONTAL_ALIGNMENT_CENTER, W)
-		_text(Vector2(0, 300), l[4], 14, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
+		_text(Vector2(0, 222), l[2], 12, CREAM, HORIZONTAL_ALIGNMENT_CENTER, W)
+		_text(Vector2(0, 240), l[3], 10, MIST, HORIZONTAL_ALIGNMENT_CENTER, W)
+		_text(Vector2(0, 266), l[5], 13, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
+		_text(Vector2(0, 282), l[6], 10, CREAM, HORIZONTAL_ALIGNMENT_CENTER, W)
+		_text(Vector2(0, 314), l[4], 14, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
 		return
 	var p = session.player
 	if p.iframes > Tuning.IFRAME_TICKS - 10:

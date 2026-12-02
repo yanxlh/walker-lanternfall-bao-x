@@ -29,6 +29,9 @@ var anim: AnimationPlayer
 var hp: int = Tuning.PLAYER_MAX_HP
 var max_hp: int = Tuning.PLAYER_MAX_HP
 var speed: float = Tuning.PLAYER_SPEED
+## Which courier this run plays (Tuning.COURIERS) and its starting speed, which speed cards build on.
+var kind := "courier"
+var base_speed: float = Tuning.PLAYER_SPEED
 var facing := 1
 var iframes := 0
 var knock := Vector2.ZERO
@@ -61,10 +64,13 @@ func _ready() -> void:
 	anim = visual.get_node("AnimationPlayer")
 	_show()
 
-func reset() -> void:
-	hp = Tuning.PLAYER_MAX_HP
-	max_hp = Tuning.PLAYER_MAX_HP
-	speed = Tuning.PLAYER_SPEED
+func reset(courier := "courier") -> void:
+	kind = courier
+	var c: Dictionary = Tuning.COURIERS[courier]
+	hp = int(c["hp"])
+	max_hp = int(c["hp"])
+	speed = float(c["speed"])
+	base_speed = speed
 	facing = 1
 	iframes = 0
 	knock = Vector2.ZERO
@@ -80,7 +86,7 @@ func reset() -> void:
 	dash_cooldown = 0
 	dash_requested = false
 	position = Vector2.ZERO
-	sheet = Art.texture(Art.PC_SHEET)
+	sheet = Art.texture(Art.PC_SHEET) if kind == "courier" else null
 	pose = "idle"
 	_show()
 	queue_redraw()
@@ -255,6 +261,18 @@ func _draw_placeholder() -> void:
 	var ink := Color("#14121C")
 	var tilt := {"hurt": -0.35, "defeat": 1.4}.get(pose, 0.0) as float
 	draw_set_transform(Vector2.ZERO, tilt, Vector2(facing, 1))
+	if kind == "engineer":
+		# Greybox Engineer until its art is chosen: orange-yellow suit, dark grey vest, tool bag, safety helmet.
+		draw_rect(Rect2(-5, -6, 10, 12), Color("#E8A12B"))
+		draw_rect(Rect2(-4, -5, 8, 6), Color("#3A3D44"))
+		draw_rect(Rect2(-9, -2, 4, 5), Color("#5A4A3A"))
+		draw_circle(Vector2(0, -12), 6, Color("#E0C9A6"))
+		draw_rect(Rect2(-6, -19, 12, 5), Color("#F2C230"))
+		draw_arc(Vector2(0, -12), 6, 0, TAU, 16, ink, 1.0)
+		var leg := 2.0 if pose == "walk_contact" else (-2.0 if pose == "walk_passing" else 0.0)
+		draw_line(Vector2(-2, 6), Vector2(-2 - leg, 11), ink, 2.0)
+		draw_line(Vector2(2, 6), Vector2(2 + leg, 11), ink, 2.0)
+		return
 	draw_rect(Rect2(-5, -6, 10, 12), Color("#2E3A59"))
 	draw_rect(Rect2(-9, -2, 4, 5), Color("#8A5A3C"))
 	draw_circle(Vector2(0, -12), 6, Color("#F2B84B"))

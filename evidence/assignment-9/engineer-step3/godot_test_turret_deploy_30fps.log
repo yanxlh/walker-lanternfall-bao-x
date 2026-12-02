@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS P2-press-before-unlock-does-nothing-at-30fps {"turrets":0}
+PASS P3-turret-cards-not-offered-before-unlock-at-30fps {"level_ups":12,"offers_with_kit":2,"offers_with_other_turret_cards":0}
+PASS P1-kit-offered-until-taken-then-never-at-30fps {"later_offers":15,"level_ups_to_take":6}
+PASS P3-turret-cards-offered-after-unlock-at-30fps {"later_offers":[["moth_count","pass_speed","moth_radius"],["sunflare","pass_haste","turret_mount"],["pass_damage","pass_magnet","turret_dmg_b"],["pass_damage","pass_haste","turret_dmg_a"],["turret_dmg_b","pass_speed","pass_damage"],["turret_mount","pass_damage","pass_speed"],["pass_damage","turret_dmg_a","pass_haste"],["pass_haste","pass_speed","turret_mount"],["pass_speed","pass_damage","turret_mount"],["pass_haste","pass_magnet","turret_mount"],["turret_mount","pass_haste","turret_dmg_a"],["pass_haste","pass_damage","pass_speed"],["turret_dmg_a","pass_speed","pass_magnet"],["pass_magnet","pass_speed","pass_damage"],["pass_speed","pass_damage","heal"]]}
+PASS P2-deploys-where-the-courier-stands-on-the-next-tick-at-30fps {"courier":"(30.0, 0.0)","turret":"(30.0, 0.0)"}
+PASS R7-cap-1-at-the-start-at-30fps {"cap":1,"turrets":1}
+PASS P2-refused-press-is-not-kept-at-30fps {"cap":2,"turrets":1}
+PASS P3-mount-raises-the-cap-at-30fps {"turrets":2}
+PASS P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-30fps {"at_tick_d2_plus_299":2,"deploy_ticks":[31,341,641],"rendered_frames_since_pause":145}
+PASS R7-at-most-3-at-30fps {"cap":3,"later_offers":15,"turrets":3}
+PASS P2-restart-removes-turrets-and-locks-deploying-at-30fps {"turrets":0,"unlocked":false}
+PASS F7-destroyed-turret-frees-its-place-at-30fps {"first_destroyed":true,"turrets":1}
+PASS P3-damage-cards-read-by-the-turret-at-30fps {"shot_amounts":[2.0,2.4,3.0]}
+PASS P3-each-damage-card-once-at-30fps {"later_offers":12}
+PASS P2-press-in-paused-or-levelup-does-nothing-at-30fps {"after_levelup":0,"after_pause":0}
+PASS P2-no-deploy-once-the-courier-is-down-at-30fps {"run":"lost"}
+turret_deploy_30fps: 16 checks, 0 failures -> /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/godot/../evidence/turret_deploy_30fps.json
+WARNING: 58 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

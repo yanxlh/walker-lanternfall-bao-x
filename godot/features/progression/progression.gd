@@ -40,6 +40,8 @@ var moth_radius: float = Tuning.MOTH_BASE_RADIUS
 var passive := {"damage": 0, "haste": 0, "speed": 0, "magnet": 0, "hp": 0}
 var evolved_sunflare := false
 var dash_unlocked := false
+## False for the Engineer, whose pool has no dash card (CHANGE-BRIEF Revision 1, E2).
+var dash_offered := true
 ## Deploying turrets (CHANGE-BRIEF P1-P3, R7). The damage flags are read by the turrets at the moment they fire.
 var turret_unlocked := false
 var turret_mounts := 0
@@ -104,7 +106,7 @@ func eligible_cards() -> Array[String]:
 	for k in ["damage", "haste", "speed", "magnet", "hp"]:
 		if int(passive[k]) < int(PASSIVE_MAX[k]):
 			out.append("pass_" + k)
-	if not dash_unlocked:
+	if not dash_unlocked and dash_offered:
 		out.append("dash")
 	# P1: the kit until it is taken; P3: the turret cards only once deploying is unlocked.
 	if not turret_unlocked:

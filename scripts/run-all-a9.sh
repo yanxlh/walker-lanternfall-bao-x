@@ -11,7 +11,7 @@ runs=("test_audio.gd realtime" "test_logic.gd 60" "test_gameplay.gd 60" "test_de
   "test_courier_pin_input.gd 144" "test_courier_clips.gd 60" "test_courier_states.gd 60" "test_dash_edges.gd 30"
   "test_dash_edges.gd 60" "test_dash_edges.gd 144" "test_turret_rules.gd 60" "test_turret_debug.gd 60"
   "test_turret_timing.gd 30" "test_turret_timing.gd 60" "test_turret_timing.gd 144" "test_turret_deploy.gd 30"
-  "test_turret_deploy.gd 60" "test_turret_deploy.gd 144")
+  "test_turret_deploy.gd 60" "test_turret_deploy.gd 144" "test_engineer.gd 60")
 : > "$out/RUN.txt"; failed=0
 for r in "${runs[@]}"; do
   read -r file mode <<< "$r"

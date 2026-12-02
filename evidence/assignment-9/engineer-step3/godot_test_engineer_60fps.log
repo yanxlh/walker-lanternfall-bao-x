@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS E1-enter-alone-starts-the-current-courier {"dx_in_40_ticks":60.0,"hp":10,"kind":"courier","turret_unlocked":false}
+PASS E1-current-courier-cannot-deploy-at-the-start {"turrets":0}
+PASS E1-left-right-switch-and-show-weapon-and-specialty {"lines":["MUSIC on  SFX on  [M/9/0]","LANTERNFALL","Survive the fog for 3:00","Move: WASD / arrows / left stick","Enter / A to start","<  Engineer  >   left / right to choose","Beam · Deploys turrets from the start (T) · 14 HP"]}
+PASS E1-enter-starts-the-courier-shown {"kind":"engineer"}
+PASS E2-engineer-deploys-on-tick-1 {"tick":1,"turrets":1}
+PASS E3-engineer-14-hp-and-72-px-per-second {"dx_in_40_ticks":48.0000190734863,"hp":14,"max_hp":14}
+PASS E1-restart-keeps-the-engineer {"hp":14,"kind":"engineer"}
+PASS E2-no-kit-and-no-dash-for-the-engineer {"level_ups":20,"offers_with_kit_or_dash":[],"offers_with_turret_cards":12}
+PASS E2-engineer-keeps-the-beam {"enemy_hp_lost":4.0}
+PASS E3-speed-card-adds-to-each-couriers-own-speed {"kind_levelups_speed":[["courier",1,102.0],["engineer",1,84.0]]}
+engineer: 10 checks, 0 failures -> /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/godot/../evidence/engineer.json
+WARNING: 49 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -55,6 +55,8 @@ var shots: Array = []
 ## Deployed turrets, in deploy order (CHANGE-BRIEF R7-R10).
 var turrets: Array = []
 var deployer = TurretDeployer.new()
+## The courier chosen on the post office screen (CHANGE-BRIEF E1); kept for restarts.
+var courier_kind := "courier"
 var offered: Array[String] = []
 var tick_count := 0
 var kills := 0
@@ -117,7 +119,11 @@ func start_run(seed_value: int = -1) -> void:
 	deployer = TurretDeployer.new()
 	prog = Progression.new()
 	prog.leveled_up.connect(func(l): leveled_up.emit(l))
-	player.reset()
+	if courier_kind == "engineer":
+		# E2: deploying from tick 1, so the Turret Kit is never offered; no dash card in its pool.
+		prog.turret_unlocked = true
+		prog.dash_offered = false
+	player.reset(courier_kind)
 	tick_count = 0; kills = 0; beam_timer = 0; orbit_angle = 0.0
 	sunflare_timer = 0; sunflare_ring = 0; pose_override_ticks = 0; banner_ticks = 0
 	last_dir = Vector2.RIGHT
@@ -388,7 +394,7 @@ func choose_card(index: int) -> bool:
 		"heal":
 			player.hp = mini(player.max_hp, player.hp + Tuning.HEAL_AMOUNT)
 		"pass_speed":
-			player.speed = Tuning.PLAYER_SPEED + int(prog.passive["speed"]) * Tuning.SPEED_PER_LEVEL
+			player.speed = player.base_speed + int(prog.passive["speed"]) * Tuning.SPEED_PER_LEVEL
 		"pass_hp":
 			player.max_hp += Tuning.HP_PER_LEVEL
 			player.hp += Tuning.HP_PER_LEVEL
@@ -411,6 +417,11 @@ func _evolve() -> void:
 	banner_ticks = Tuning.BANNER_TICKS
 	evolved.emit()
 
+## E1: left and right step through the couriers on the post office screen.
+func choose_courier(delta: int) -> void:
+	var order: Array = Tuning.COURIER_ORDER
+	courier_kind = order[wrapi(order.find(courier_kind) + delta, 0, order.size())]
+
 func toggle_pause() -> void:
 	if state.current == GameState.PLAYING:
 		state.go(GameState.PAUSED)
@@ -426,6 +437,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://a3/lantern_gate_room.tscn")
 	elif event.is_action_pressed("start") and state.current == GameState.MENU:
 		start_run()
+	elif state.current == GameState.MENU and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")):
+		choose_courier(-1 if event.is_action_pressed("move_left") else 1)
 	elif event.is_action_pressed("dash") and state.current == GameState.PLAYING:
 		player.request_dash()
 	elif event.is_action_pressed("place_turret") and state.current == GameState.PLAYING:

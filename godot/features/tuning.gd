@@ -99,3 +99,13 @@ const TURRET_DEPLOY_COOLDOWN_TICKS := 300
 const TURRET_CAP_START := 1
 const TURRET_CAP_MAX := 3
 const TURRET_MOUNT_MAX := 2
+
+## Couriers on the post office screen (CHANGE-BRIEF E1-E3), in menu order; the first is the default. Names and
+## specialties from the GDD's roster. The Engineer has no art yet and draws the greybox placeholder.
+const COURIERS := {
+	"courier": {"name": "Lamp-Head", "hp": PLAYER_MAX_HP, "speed": PLAYER_SPEED, "weapon": "Beam",
+		"specialty": "Balanced light, weapon and oil upgrades"},
+	"engineer": {"name": "Engineer", "hp": 14, "speed": 72.0, "weapon": "Beam",
+		"specialty": "Deploys turrets from the start (T)"},
+}
+const COURIER_ORDER := ["courier", "engineer"]

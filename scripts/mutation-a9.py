@@ -25,6 +25,7 @@ DEBUG = "test_turret_debug.gd 60"
 DEPLOY = "test_turret_deploy.gd 60"
 DEPLOYER = "godot/features/turrets/turret_deployer.gd"
 PROG = "godot/features/progression/progression.gd"
+ENGINEER = "test_engineer.gd 60"
 
 # (id, the failure it stands for, file, old text, new text, suites)
 MUTATIONS = [
@@ -90,6 +91,24 @@ MUTATIONS = [
      '\t\tif not turret_damage_a:\n\t\t\tout.append("turret_dmg_a")\n', '\t\tout.append("turret_dmg_a")\n', [DEPLOY]),
     ("destroyed-turret-still-counts", "F7", SESSION,
      "\t\t\t\tturrets.erase(t)\n\t\t\t\tt.queue_free()\n", "\t\t\t\tt.visible = false\n", [DEPLOY]),
+    # Build step 3: the post office's courier choice and the Engineer.
+    ("engineer-is-the-default", "E1", SESSION,
+     'var courier_kind := "courier"', 'var courier_kind := "engineer"', [ENGINEER]),
+    ("menu-ignores-left-and-right", "E1", SESSION,
+     '\t\tchoose_courier(-1 if event.is_action_pressed("move_left") else 1)\n', "\t\tpass\n", [ENGINEER]),
+    ("restart-goes-back-to-the-courier", "E1", SESSION,
+     'elif event.is_action_pressed("restart") and state.current != GameState.MENU:\n\t\tstart_run()',
+     'elif event.is_action_pressed("restart") and state.current != GameState.MENU:\n\t\tcourier_kind = "courier"\n\t\tstart_run()', [ENGINEER]),
+    ("engineer-10-hp", "E3", TUNING,
+     '"engineer": {"name": "Engineer", "hp": 14,', '"engineer": {"name": "Engineer", "hp": 10,', [ENGINEER]),
+    ("engineer-at-courier-speed", "E3", TUNING,
+     '"hp": 14, "speed": 72.0,', '"hp": 14, "speed": 90.0,', [ENGINEER]),
+    ("engineer-locked-at-the-start", "E2", SESSION,
+     "\t\tprog.turret_unlocked = true\n", "", [ENGINEER]),
+    ("engineer-offered-the-dash", "E2, Revision 1", SESSION,
+     "\t\tprog.dash_offered = false\n", "", [ENGINEER]),
+    ("speed-card-from-the-couriers-speed", "E3", SESSION,
+     "player.speed = player.base_speed + int(", "player.speed = Tuning.PLAYER_SPEED + int(", [ENGINEER]),
 ]
 
 

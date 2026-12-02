@@ -958,3 +958,30 @@ their counts, but the observed values they record changed: `evidence/logic.json`
 
 Not yet checked by a person: deploying, turning and firing in play, the debug view over a dense wave, the HP bar, the
 HUD line, and that movement, the dash, pause, level-up and restart are unchanged. Bao runs `scripts/play-turrets.command`.
+
+### Build step 3 — the post office's courier choice and the Engineer (agent; started on Bao's approval and committed 2 December)
+
+Added: `Tuning.COURIERS` and `COURIER_ORDER` (Lamp-Head 10 HP, 90 px/s; Engineer 14 HP, 72 px/s; names and
+specialties from the GDD's roster); `player.reset(courier)` takes HP and speed from that table and keeps the courier's
+`base_speed`; the session keeps the chosen courier (`courier_kind`) across restarts, and on MENU left and right
+(`move_left`, `move_right`: arrows and A/D) step through the couriers; the Engineer starts with deploying unlocked and a
+card pool without the dash card (Revision 1), so the Turret Kit is never offered to it; Light Boots now adds to the
+courier's own speed instead of setting the Lamp-Head's. The menu shows the chosen courier's name, weapon, specialty and
+HP. The Engineer has no art yet: in play and on the menu it draws a greybox figure in its colours (orange-yellow suit,
+dark grey vest, safety helmet); the A7 sprite and clips are used only by the Lamp-Head.
+
+| Run | Evidence | Result |
+|---|---|---|
+| `test_engineer.gd 60` | `evidence/assignment-9/engineer-step3/godot_test_engineer_60fps.log` | 10 checks, 0 failures: Enter alone starts the Lamp-Head (10 HP, 60 px in 40 ticks, deploying locked, T does nothing); left and right switch and show the weapon and specialty, A/D too, and wrap; Enter starts the courier shown; the Engineer deploys on tick 1, has 14 HP and walks 48 px in 40 ticks; R keeps the Engineer; 20 Engineer level-ups offer no Turret Kit and no dash card, and offer turret cards in 12; the Engineer's Beam damages an enemy; Light Boots gives 102 px/s to the Lamp-Head and 84 to the Engineer |
+| All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/engineer-step3/RUN.txt` | 32 runs, all exit 0; the 23 earlier runs give the baseline counts; wrapper self-check passes |
+| Mutations, `scripts/mutation-a9.py` | `evidence/assignment-9/mutations/mutations.json` | 33 of 34 caught, all on failed assertions; every import exited 0; not caught: the equivalent `is_instance_valid()` mutation |
+
+Engineer mutations, all caught: the Engineer as the default, the menu ignoring left and right, a restart going back
+to the Lamp-Head, the Engineer at 10 HP, at the Lamp-Head's speed, locked at the start, offered the dash card, and
+Light Boots built on the Lamp-Head's speed.
+
+Fixture disclosed in `test_engineer.gd`: the menu's Enter starts an unseeded run, so the suite sets the run's rng to
+7270 right after Enter, before the first tick draws from it.
+
+Not yet checked by a person: the menu's courier choice and text at 1280 x 720, the Engineer's greybox in play and on
+the menu, deploying from tick 1 in play, and the Engineer's speed and HP in play.

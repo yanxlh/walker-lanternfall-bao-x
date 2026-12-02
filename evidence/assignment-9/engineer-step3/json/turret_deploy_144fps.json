@@ -1,0 +1,243 @@
+{
+  "checks": 16,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "P2-press-before-unlock-does-nothing-at-144fps",
+      "observed": {
+        "turrets": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P3-turret-cards-not-offered-before-unlock-at-144fps",
+      "observed": {
+        "level_ups": 12,
+        "offers_with_kit": 2,
+        "offers_with_other_turret_cards": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P1-kit-offered-until-taken-then-never-at-144fps",
+      "observed": {
+        "later_offers": 15,
+        "level_ups_to_take": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P3-turret-cards-offered-after-unlock-at-144fps",
+      "observed": {
+        "later_offers": [
+          [
+            "pass_damage",
+            "pass_haste",
+            "pass_speed"
+          ],
+          [
+            "pass_magnet",
+            "pass_speed",
+            "turret_mount"
+          ],
+          [
+            "pass_damage",
+            "pass_magnet",
+            "turret_mount"
+          ],
+          [
+            "pass_damage",
+            "pass_magnet",
+            "pass_haste"
+          ],
+          [
+            "pass_haste",
+            "turret_mount",
+            "pass_magnet"
+          ],
+          [
+            "pass_damage",
+            "pass_speed",
+            "pass_magnet"
+          ],
+          [
+            "pass_haste",
+            "pass_speed",
+            "pass_magnet"
+          ],
+          [
+            "turret_mount",
+            "pass_speed",
+            "pass_magnet"
+          ],
+          [
+            "pass_magnet",
+            "pass_speed",
+            "turret_mount"
+          ],
+          [
+            "pass_speed",
+            "turret_mount",
+            "heal"
+          ],
+          [
+            "pass_speed",
+            "turret_mount",
+            "heal"
+          ],
+          [
+            "turret_mount",
+            "pass_speed",
+            "heal"
+          ],
+          [
+            "beam_rate",
+            "beam_pierce",
+            "pass_speed"
+          ],
+          [
+            "pass_magnet",
+            "pass_hp",
+            "beam_pierce"
+          ],
+          [
+            "pass_magnet",
+            "beam_rate",
+            "beam_pierce"
+          ],
+          [
+            "pass_magnet",
+            "beam_rate",
+            "pass_hp"
+          ],
+          [
+            "pass_haste",
+            "moth_new",
+            "pass_damage"
+          ],
+          [
+            "pass_hp",
+            "pass_magnet",
+            "beam_rate"
+          ],
+          [
+            "pass_hp",
+            "pass_magnet",
+            "dash"
+          ],
+          [
+            "pass_magnet",
+            "turret_kit",
+            "beam_pierce"
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-deploys-where-the-courier-stands-on-the-next-tick-at-144fps",
+      "observed": {
+        "courier": "(30.0, 0.0)",
+        "turret": "(30.0, 0.0)"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R7-cap-1-at-the-start-at-144fps",
+      "observed": {
+        "cap": 1,
+        "turrets": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-refused-press-is-not-kept-at-144fps",
+      "observed": {
+        "cap": 2,
+        "turrets": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P3-mount-raises-the-cap-at-144fps",
+      "observed": {
+        "turrets": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-144fps",
+      "observed": {
+        "at_tick_d2_plus_299": 2,
+        "deploy_ticks": [
+          31,
+          341,
+          641
+        ],
+        "rendered_frames_since_pause": 696
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R7-at-most-3-at-144fps",
+      "observed": {
+        "cap": 3,
+        "later_offers": 15,
+        "turrets": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-restart-removes-turrets-and-locks-deploying-at-144fps",
+      "observed": {
+        "turrets": 0,
+        "unlocked": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "F7-destroyed-turret-frees-its-place-at-144fps",
+      "observed": {
+        "first_destroyed": true,
+        "turrets": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P3-damage-cards-read-by-the-turret-at-144fps",
+      "observed": {
+        "shot_amounts": [
+          2.0,
+          2.4,
+          3.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P3-each-damage-card-once-at-144fps",
+      "observed": {
+        "later_offers": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-press-in-paused-or-levelup-does-nothing-at-144fps",
+      "observed": {
+        "after_levelup": 0,
+        "after_pause": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "P2-no-deploy-once-the-courier-is-down-at-144fps",
+      "observed": {
+        "run": "lost"
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "turret_deploy_144fps",
+  "utc": "2026-12-02T17:09:45"
+}

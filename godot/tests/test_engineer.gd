@@ -1,0 +1,138 @@
+extends "res://tests/turret_fixture.gd"
+## Assignment 9: the post office's courier choice and the Engineer, E1-E3 (CHANGE-BRIEF, Revision 1), at
+## --fixed-fps 60. Every case starts from a new main scene on its MENU screen; left, right, Enter, T, R and movement
+## go through Input.parse_input_event. Fixtures as in turret_fixture.gd, plus: levels granted with add_xp(), and one
+## enemy placed for the Beam case with the courier's weapons on, and the run's rng re-seeded to 7270 right after
+## Enter (the menu starts an unseeded run). Whether the Engineer reads at 1280 x 720 is a human
+## check (it draws the greybox placeholder until its art is chosen).
+
+func run() -> void:
+	suite = "engineer"
+	await setup_game()
+	await default_is_today()
+	await choose_on_the_menu()
+	await engineer_from_tick_1()
+	await engineer_pool()
+	await engineer_keeps_the_beam()
+	await speed_card_builds_on_the_couriers_speed()
+	completed = true
+
+## A new main scene on its MENU screen, the same switches as setup_game().
+func menu_game(weapons := false) -> void:
+	game.queue_free()
+	await physics_frame
+	game = load(MAIN).instantiate()
+	game.test_no_spawn = true
+	game.test_no_weapons = not weapons
+	root.add_child(game)
+	game.turret_fired.connect(func(t, target, amount): shots.append({"tick": game.tick_count, "turret": game.turrets.find(t), "target": name_of(target), "amount": amount, "frame": Engine.get_process_frames()}))
+	rows.clear()
+	shots.clear()
+	await physics_frame
+
+## Enter on the menu, then the seed every suite uses, before the run's first tick draws from the rng.
+func enter_run() -> void:
+	send_key(KEY_ENTER)
+	game.rng.seed = SEED
+
+func walk_right(n: int) -> float:
+	var x0: float = game.player.position.x
+	send_action("move_right", true)
+	await ticks(n)
+	send_action("move_right", false)
+	return game.player.position.x - x0
+
+func menu_has(text: String) -> bool:
+	for l in game.hud.lines():
+		if text in l:
+			return true
+	return false
+
+## E1: Enter alone starts the same run as before: the current courier, 10 HP, 90 px/s, no turrets.
+func default_is_today() -> void:
+	await menu_game()
+	var shown := menu_has("Lamp-Head") and menu_has("Beam")
+	enter_run()
+	await ticks(1)
+	var p = game.player
+	var dx: float = await walk_right(40)
+	check("E1-enter-alone-starts-the-current-courier", shown and p.kind == "courier" and p.hp == 10 and p.max_hp == 10 and is_equal_approx(dx, 60.0) and not game.prog.turret_unlocked and p.sheet != null,
+		{"kind": p.kind, "hp": p.hp, "dx_in_40_ticks": dx, "turret_unlocked": game.prog.turret_unlocked})
+	send_key(KEY_T)
+	await ticks(2)
+	check("E1-current-courier-cannot-deploy-at-the-start", game.turrets.is_empty(), {"turrets": game.turrets.size()})
+
+## E1: left and right switch between the couriers and show each one's weapon and specialty; Enter starts the one shown.
+func choose_on_the_menu() -> void:
+	await menu_game()
+	send_key(KEY_RIGHT)
+	var right_shows := menu_has("Engineer") and menu_has("Deploys turrets") and menu_has("14 HP")
+	send_key(KEY_RIGHT)
+	var wraps := menu_has("Lamp-Head") and menu_has("10 HP")
+	send_key(KEY_LEFT)
+	var left_back := menu_has("Engineer")
+	send_key(KEY_A)
+	var a_key := menu_has("Lamp-Head")
+	send_key(KEY_D)
+	check("E1-left-right-switch-and-show-weapon-and-specialty", right_shows and wraps and left_back and a_key and menu_has("Engineer") and game.state.current == GS.MENU,
+		{"lines": Array(game.hud.lines())})
+	enter_run()
+	await ticks(1)
+	check("E1-enter-starts-the-courier-shown", game.player.kind == "engineer" and game.state.current == GS.PLAYING, {"kind": game.player.kind})
+
+## E2, E3: 14 HP, 72 px/s, T deploys from tick 1; R keeps the Engineer.
+func engineer_from_tick_1() -> void:
+	await menu_game()
+	send_key(KEY_RIGHT)
+	enter_run()
+	send_key(KEY_T)
+	await ticks(1)
+	var p = game.player
+	check("E2-engineer-deploys-on-tick-1", game.tick_count == 1 and game.turrets.size() == 1 and game.turrets[0].position == Vector2.ZERO,
+		{"tick": game.tick_count, "turrets": game.turrets.size()})
+	var dx: float = await walk_right(40)
+	check("E3-engineer-14-hp-and-72-px-per-second", p.hp == 14 and p.max_hp == 14 and is_equal_approx(dx, 48.0) and p.sheet == null,
+		{"hp": p.hp, "max_hp": p.max_hp, "dx_in_40_ticks": dx})
+	send_key(KEY_R)
+	await ticks(1)
+	check("E1-restart-keeps-the-engineer", game.player.kind == "engineer" and game.player.hp == 14 and game.prog.turret_unlocked and game.turrets.is_empty(),
+		{"kind": game.player.kind, "hp": game.player.hp})
+
+## E2 and Revision 1: the Engineer is never offered the Turret Kit or the dash card; its turret cards are.
+func engineer_pool() -> void:
+	await menu_game()
+	send_key(KEY_RIGHT)
+	enter_run()
+	await ticks(1)
+	offers.clear()
+	await take_card("", 20)
+	var bad := offers.filter(func(o): return "turret_kit" in o or "dash" in o)
+	var turret_cards := offers.filter(func(o): return "turret_mount" in o or "turret_dmg_a" in o or "turret_dmg_b" in o)
+	check("E2-no-kit-and-no-dash-for-the-engineer", offers.size() == 20 and bad.is_empty() and not turret_cards.is_empty() and not game.player.dash_unlocked,
+		{"level_ups": offers.size(), "offers_with_kit_or_dash": bad, "offers_with_turret_cards": turret_cards.size()})
+
+## E2: the Engineer keeps the Beam.
+func engineer_keeps_the_beam() -> void:
+	await menu_game(true)
+	send_key(KEY_RIGHT)
+	enter_run()
+	await ticks(1)
+	var e = game.spawn_enemy("wraith", Vector2(120, 0))
+	e.speed = 0.0
+	e.hp = 9999.0
+	await ticks(90)
+	check("E2-engineer-keeps-the-beam", game.player.kind == "engineer" and e.hp < 9999.0 and game.turrets.is_empty(), {"enemy_hp_lost": 9999.0 - e.hp})
+
+## E3: Light Boots adds 12 px/s to each courier's own speed.
+func speed_card_builds_on_the_couriers_speed() -> void:
+	var got := []
+	for right in [false, true]:
+		await menu_game()
+		if right:
+			send_key(KEY_RIGHT)
+		enter_run()
+		await ticks(1)
+		var took: int = await take_card("pass_speed")
+		got.append([game.player.kind, took, game.player.speed])
+	check("E3-speed-card-adds-to-each-couriers-own-speed", got[0][1] > 0 and got[1][1] > 0 and is_equal_approx(got[0][2], 102.0) and is_equal_approx(got[1][2], 84.0),
+		{"kind_levelups_speed": got})
