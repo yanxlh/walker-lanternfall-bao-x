@@ -18,6 +18,7 @@ const ParticlePresentation = preload("res://effects/particle_presentation.gd")
 const HurtTintPresentation = preload("res://effects/hurt_tint_presentation.gd")
 const TurretScript = preload("res://features/turrets/turret.gd")
 const TurretDebug = preload("res://features/turrets/turret_debug.gd")
+const TurretDeployer = preload("res://features/turrets/turret_deployer.gd")
 
 signal run_started
 signal enemy_killed(pos: Vector2)
@@ -53,6 +54,7 @@ var gems: Array = []
 var shots: Array = []
 ## Deployed turrets, in deploy order (CHANGE-BRIEF R7-R10).
 var turrets: Array = []
+var deployer = TurretDeployer.new()
 var offered: Array[String] = []
 var tick_count := 0
 var kills := 0
@@ -112,6 +114,7 @@ func start_run(seed_value: int = -1) -> void:
 		n.free()
 	enemies.clear(); gems.clear(); shots.clear(); offered.clear(); orbit_hit.clear(); turrets.clear()
 	turret_debug.visible = false
+	deployer = TurretDeployer.new()
 	prog = Progression.new()
 	prog.leveled_up.connect(func(l): leveled_up.emit(l))
 	player.reset()
@@ -142,6 +145,7 @@ func tick() -> void:
 		player.input_axis = test_axis
 	if player.input_axis.length() > 0.1:
 		last_dir = player.input_axis.normalized()
+	_step_deploy()
 	player.step()
 	_step_weapons()
 	_step_turrets()
@@ -333,6 +337,11 @@ func place_turret(at: Vector2) -> Node2D:
 	turrets.append(t)
 	return t
 
+## P2: a pending T press deploys at the courier's position, before the courier moves this tick.
+func _step_deploy() -> void:
+	if deployer.step(player.hp > 0, prog.turret_unlocked, turrets.size(), prog.turret_cap()):
+		place_turret(player.position)
+
 ## Each turret decides once per tick, after the courier's weapons and before enemies move (CHANGE-BRIEF R8, R9).
 func _step_turrets() -> void:
 	for t in turrets.duplicate():
@@ -419,6 +428,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_run()
 	elif event.is_action_pressed("dash") and state.current == GameState.PLAYING:
 		player.request_dash()
+	elif event.is_action_pressed("place_turret") and state.current == GameState.PLAYING:
+		deployer.requested = true
 	elif event.is_action_pressed("restart") and state.current != GameState.MENU:
 		start_run()
 	elif event.is_action_pressed("pause"):
@@ -454,6 +465,7 @@ func _ensure_inputs() -> void:
 		"mute_all": [KEY_M], "mute_music": [KEY_9], "mute_sfx": [KEY_0],
 		"card_1": [KEY_1], "card_2": [KEY_2], "card_3": [KEY_3], "debug_collision": [KEY_F3],
 		"a3_room": [KEY_F4], "dash": [KEY_SHIFT, KEY_SPACE], "debug_ai": [KEY_F5],
+		"place_turret": [KEY_T],
 	}
 	for action in keys:
 		if InputMap.has_action(action):

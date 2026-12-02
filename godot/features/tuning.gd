@@ -94,3 +94,8 @@ const TURRET_HP := 6
 const TURRET_RADIUS := 8.0
 const TURRET_IFRAME_TICKS := 48
 const TURRET_TRACER_TICKS := 4
+## Deploying (CHANGE-BRIEF P2, R7): ticks from one deploy to the next, the deploy's own tick included.
+const TURRET_DEPLOY_COOLDOWN_TICKS := 300
+const TURRET_CAP_START := 1
+const TURRET_CAP_MAX := 3
+const TURRET_MOUNT_MAX := 2

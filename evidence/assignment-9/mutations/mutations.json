@@ -14,7 +14,7 @@
             "R1-switches-on-the-first-tick-in-range"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-of4q2gdn/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-j2uiduzg/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -23,7 +23,7 @@
       "id": "no-hysteresis-release-at-6-tiles",
       "stands_for": "R2, F1",
       "file": "godot/features/turrets/turret_brain.gd",
-      "import_exit": -6,
+      "import_exit": 0,
       "runs": [
         {
           "suite": "test_turret_rules.gd 60",
@@ -33,7 +33,7 @@
             "R2-held-enemy-between-5.9-and-6.1-tiles-never-flips-to-idle"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-1fvvpuaq/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-526c3l_j/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -51,7 +51,7 @@
             "R2-keeps-target-at-7-and-exactly-8-tiles"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-7ho0rdk6/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-etb5zv5y/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -69,7 +69,7 @@
             "R3-tie-goes-to-the-first-spawned"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-nc3np3ed/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-31jwc4pm/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -85,7 +85,7 @@
           "exit": 0,
           "failed_checks": [],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 0 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-rjq3pri8/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 0 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-0c0j2bnr/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": false
@@ -103,7 +103,7 @@
             "R6-idle-when-the-target-dies-and-none-is-left"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-3fncdmn7/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-hztlba2_/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -121,7 +121,7 @@
             "R5-within-6-degrees-across-the-seam-fires-before-the-barrel-crosses-at-60fps"
           ],
           "script_error": false,
-          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-3dkl4tvw/godot/../evidence/turret_timing_60fps.json"
+          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-s08esc1u/godot/../evidence/turret_timing_60fps.json"
         }
       ],
       "caught": true
@@ -142,7 +142,7 @@
             "R5-within-6-degrees-across-the-seam-fires-before-the-barrel-crosses-at-60fps"
           ],
           "script_error": false,
-          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-ssrmlqug/godot/../evidence/turret_timing_60fps.json"
+          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-24h5om90/godot/../evidence/turret_timing_60fps.json"
         }
       ],
       "caught": true
@@ -160,7 +160,7 @@
             "R5-damage-2-2.4-2.6-3-at-60fps"
           ],
           "script_error": false,
-          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-qdgaqgyr/godot/../evidence/turret_timing_60fps.json"
+          "count_line": "turret_timing_60fps: 12 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-g0c8kfg9/godot/../evidence/turret_timing_60fps.json"
         }
       ],
       "caught": true
@@ -181,7 +181,7 @@
             "R6-target-lost-in-cooldown-then-idle-at-60fps"
           ],
           "script_error": false,
-          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-06es1hd0/godot/../evidence/turret_timing_60fps.json"
+          "count_line": "turret_timing_60fps: 12 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-qp1kbc58/godot/../evidence/turret_timing_60fps.json"
         }
       ],
       "caught": true
@@ -202,7 +202,7 @@
             "R8-cooldown-resumes-after-the-card"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-lqlrti7i/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-vx9el0ef/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -220,7 +220,7 @@
             "R10-enemy-keeps-its-path-over-the-turret"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-qpco5ub5/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-ynjjq582/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -239,7 +239,7 @@
             "R10-wraith-hits-for-2"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-rpies7jf/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-nsdtahkv/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -258,7 +258,7 @@
             "R10-removed-turret-is-freed"
           ],
           "script_error": false,
-          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-j7as9270/godot/../evidence/turret_rules.json"
+          "count_line": "turret_rules: 27 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-4m1e8tus/godot/../evidence/turret_rules.json"
         }
       ],
       "caught": true
@@ -276,12 +276,218 @@
             "D1-second-press-turns-it-off-and-a-new-run-starts-off"
           ],
           "script_error": false,
-          "count_line": "turret_debug: 5 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-ahw9jlt9/godot/../evidence/turret_debug.json"
+          "count_line": "turret_debug: 5 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-g623qmi3/godot/../evidence/turret_debug.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "deploy-condition-with-or",
+      "stands_for": "P2; Bao's prediction 1 (or)",
+      "file": "godot/features/turrets/turret_deployer.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R7-cap-1-at-the-start-at-60fps",
+            "P2-refused-press-is-not-kept-at-60fps",
+            "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-60fps",
+            "R7-at-most-3-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-e4rcft4y/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "deploy-cooldown-ignored",
+      "stands_for": "P2",
+      "file": "godot/features/turrets/turret_deployer.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-byqz2xvi/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "cap-ignored",
+      "stands_for": "R7",
+      "file": "godot/features/turrets/turret_deployer.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R7-cap-1-at-the-start-at-60fps",
+            "P2-refused-press-is-not-kept-at-60fps",
+            "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-60fps",
+            "R7-at-most-3-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 4 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-sv399q07/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "refused-press-kept",
+      "stands_for": "P2",
+      "file": "godot/features/turrets/turret_deployer.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P2-refused-press-is-not-kept-at-60fps",
+            "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-q5cgk9es/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "press-taken-outside-playing",
+      "stands_for": "P2",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P2-press-in-paused-or-levelup-does-nothing-at-60fps",
+            "P2-no-deploy-once-the-courier-is-down-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 2 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-isiaw86c/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "deploy-cooldown-runs-outside-playing",
+      "stands_for": "P2, F6",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P2-300-ticks-between-deploys-paused-and-level-up-not-counted-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-0dd7ri0c/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "kit-offered-after-it-is-taken",
+      "stands_for": "P1",
+      "file": "godot/features/progression/progression.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P1-kit-offered-until-taken-then-never-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-f41nwhcd/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "turret-cards-before-unlock",
+      "stands_for": "P3",
+      "file": "godot/features/progression/progression.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P3-turret-cards-not-offered-before-unlock-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-jpvqn0b_/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "mount-offered-a-third-time",
+      "stands_for": "R7, P3",
+      "file": "godot/features/progression/progression.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "R7-at-most-3-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-gns7gczx/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "damage-card-offered-again",
+      "stands_for": "P3",
+      "file": "godot/features/progression/progression.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "P3-each-damage-card-once-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-z5cbefr_/godot/../evidence/turret_deploy_60fps.json"
+        }
+      ],
+      "caught": true
+    },
+    {
+      "id": "destroyed-turret-still-counts",
+      "stands_for": "F7",
+      "file": "godot/game/session.gd",
+      "import_exit": 0,
+      "runs": [
+        {
+          "suite": "test_turret_deploy.gd 60",
+          "exit": 1,
+          "failed_checks": [
+            "F7-destroyed-turret-frees-its-place-at-60fps"
+          ],
+          "script_error": false,
+          "count_line": "turret_deploy_60fps: 16 checks, 1 failures -> /private/var/folders/_z/84jxl7t908v6zchqk31bw8xh0000gn/T/mut-a9-q2tvjtvm/godot/../evidence/turret_deploy_60fps.json"
         }
       ],
       "caught": true
     }
   ],
-  "caught": 14,
-  "total": 15
+  "caught": 25,
+  "total": 26
 }

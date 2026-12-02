@@ -926,3 +926,35 @@ Interpretation to confirm: R6 says a turret that loses its target picks a new on
 Cooldown leaves the turret in Cooldown until it ends, then Idle; otherwise switching targets would skip the cooldown.
 
 Human checks for this step need a turret in play, which comes with the T press (build step 2).
+
+### Build step 2 — the cards and deploying with T (agent; started on Bao's approval 1 December, committed 2 December)
+
+Added: `godot/features/turrets/turret_deployer.gd` (`can_deploy(alive, unlocked, active, cap)`, the 300-tick deploy
+cooldown, the T press as a request the next tick answers); the cards Turret Kit, Turret Mount, Turret damage A and B
+in `progression.gd` (working names), with `turret_cap()`; `session.gd` answers a pending press before the courier moves
+and deploys at the courier's position; T is bound to `place_turret`. Two additions the brief does not name: the HUD's
+Beam line ends with `Turrets n/cap · T ready` (or the seconds left, or `full`) once deploying is unlocked, and a turret
+draws an HP bar under its base. A playtest launcher, `scripts/play-turrets.command [mounts]`
+(`godot/tests/play_turrets.gd`), starts every run with the Turret Kit taken.
+
+| Run | Evidence | Result |
+|---|---|---|
+| `test_turret_deploy.gd` 30, 60, 144 | `evidence/assignment-9/deploy-step2/godot_test_turret_deploy_{30,60,144}fps.log` | 16 checks, 0 failures at each rate: T before the kit does nothing; only the kit is offered before unlocking (12 level-ups, the kit in 2 offers); the kit is offered until taken and never after; deploying at the courier's position on the next tick; cap 1, raised by Turret Mount, at most 3, Mount never a third time; a refused press is not kept; 300 ticks between deploys with a 90-step pause and a level-up in between (deploys at ticks 31, 341 and 641 at every rate; 145, 290 and 696 rendered frames in that span at 30, 60 and 144); a destroyed turret frees its place; damage 2.0, then 2.4 after A, 3.0 after B, each card once; T in PAUSED or LEVELUP does nothing; no deploy once the courier is down |
+| All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/deploy-step2/RUN.txt` | 31 runs, all exit 0; the 23 earlier runs give the baseline counts; wrapper self-check passes. Run again after the HP bar was added: the same counts |
+| Mutations, `scripts/mutation-a9.py` | `evidence/assignment-9/mutations/mutations.json` | 25 of 26 caught, all on failed assertions; not caught: the equivalent `is_instance_valid()` mutation from build step 1 |
+
+Deploy mutations, all caught: the condition with `or` (Bao's prediction 1), the deploy cooldown ignored, the cap
+ignored, a refused press kept, T taken outside PLAYING, the deploy cooldown running outside PLAYING (F6), the kit
+offered after it is taken, the turret cards offered before unlocking, Turret Mount offered a third time, a damage card
+offered again, and a destroyed turret still counting towards the cap (F7). In build step 1's mutation run, one
+mutation's import from an empty cache exited -6 and the suite still ran and failed on its assertions; in this run every
+import exited 0.
+
+F5, as the brief predicted: the new cards change the level-up offers for a seed. The earlier suites still pass with
+their counts, but the observed values they record changed: `evidence/logic.json`, `gameplay.json` and
+`dash_edges_*.json` list offers that now include `turret_kit`, and `test_audio`'s seeded run kills 66 enemies instead of
+68 (plays 66, `min_gap` 416 instead of 400). The committed copies of those files were restored; this run's copies are in
+`evidence/assignment-9/deploy-step2/json/`.
+
+Not yet checked by a person: deploying, turning and firing in play, the debug view over a dense wave, the HP bar, the
+HUD line, and that movement, the dash, pause, level-up and restart are unchanged. Bao runs `scripts/play-turrets.command`.

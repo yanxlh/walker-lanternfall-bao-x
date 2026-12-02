@@ -60,6 +60,8 @@ func lines() -> PackedStringArray:
 		_lines.append("Sunflare Lighthouse")
 	else:
 		_lines.append("Beam %d/3  Moths %d/3" % [session.prog.beam_level, session.prog.moth_level])
+	if session.prog.turret_unlocked:
+		_lines[-1] += "   " + turret_status()
 	if session.banner_ticks > 0 and st == GameState.PLAYING:
 		_lines.append("SUNFLARE LIGHTHOUSE")
 	match st:
@@ -76,6 +78,14 @@ func lines() -> PackedStringArray:
 			_lines.append("3:00 — The fog lifts")
 			_lines.append("R / Y to play again")
 	return _lines
+
+## Shown once deploying is unlocked: how many turrets are up, and whether T deploys now.
+func turret_status() -> String:
+	var d = session.deployer
+	var cap: int = session.prog.turret_cap()
+	var n: int = session.turrets.size()
+	var now := "T ready" if n < cap and d.cooldown == 0 else ("full" if n >= cap else "T in %.1fs" % (d.cooldown / float(Tuning.TICK_HZ)))
+	return "Turrets %d/%d · %s" % [n, cap, now]
 
 func _muted(bus: String) -> bool:
 	var i := AudioServer.get_bus_index(bus)

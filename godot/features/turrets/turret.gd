@@ -49,3 +49,6 @@ func _draw() -> void:
 	draw_circle(Vector2(0, -4), 1.5, LIGHT)
 	if tracer_ticks > 0:
 		draw_line(Vector2.from_angle(brain.angle) * 11.0, tracer_to - position, Color(LIGHT, 0.8), 1.0)
+	# HP bar under the base, so a worn-down turret reads as damaged without the debug view (R10, human check).
+	draw_rect(Rect2(-7, 9, 14, 2), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(-7, 9, 14.0 * hp / Tuning.TURRET_HP, 2), ORANGE)

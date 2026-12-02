@@ -22,6 +22,9 @@ SESSION = "godot/game/session.gd"
 RULES = "test_turret_rules.gd 60"
 TIMING = "test_turret_timing.gd 60"
 DEBUG = "test_turret_debug.gd 60"
+DEPLOY = "test_turret_deploy.gd 60"
+DEPLOYER = "godot/features/turrets/turret_deployer.gd"
+PROG = "godot/features/progression/progression.gd"
 
 # (id, the failure it stands for, file, old text, new text, suites)
 MUTATIONS = [
@@ -61,6 +64,32 @@ MUTATIONS = [
      "\t\t\t\tturrets.erase(t)\n\t\t\t\tt.queue_free()\n", "\t\t\t\tpass\n", [RULES]),
     ("debug-view-left-on-across-runs", "D1", SESSION,
      "\tturret_debug.visible = false\n", "", [DEBUG]),
+    # Build step 2: deploying.
+    ("deploy-condition-with-or", "P2; Bao's prediction 1 (or)", DEPLOYER,
+     "return alive and unlocked and cooldown == 0 and active < cap", "return alive and unlocked and (cooldown == 0 or active < cap)", [DEPLOY]),
+    ("deploy-cooldown-ignored", "P2", DEPLOYER,
+     "return alive and unlocked and cooldown == 0 and active < cap", "return alive and unlocked and active < cap", [DEPLOY]),
+    ("cap-ignored", "R7", DEPLOYER,
+     "return alive and unlocked and cooldown == 0 and active < cap", "return alive and unlocked and cooldown == 0", [DEPLOY]),
+    ("refused-press-kept", "P2", DEPLOYER,
+     "\trequested = false\n\tif not can_deploy(alive, unlocked, active, cap):\n\t\treturn false\n",
+     "\tif not can_deploy(alive, unlocked, active, cap):\n\t\treturn false\n\trequested = false\n", [DEPLOY]),
+    ("press-taken-outside-playing", "P2", SESSION,
+     'elif event.is_action_pressed("place_turret") and state.current == GameState.PLAYING:', 'elif event.is_action_pressed("place_turret"):', [DEPLOY]),
+    ("deploy-cooldown-runs-outside-playing", "P2, F6", SESSION,
+     "func _physics_process(_d: float) -> void:\n\tif test_mode or state.current != GameState.PLAYING:",
+     "func _physics_process(_d: float) -> void:\n\tif state.current != GameState.PLAYING and deployer.cooldown > 0:\n\t\tdeployer.cooldown -= 1\n"
+     "\tif test_mode or state.current != GameState.PLAYING:", [DEPLOY]),
+    ("kit-offered-after-it-is-taken", "P1", PROG,
+     '\tif not turret_unlocked:\n\t\tout.append("turret_kit")\n\telse:\n', '\tout.append("turret_kit")\n\tif turret_unlocked:\n', [DEPLOY]),
+    ("turret-cards-before-unlock", "P3", PROG,
+     '\tif not turret_unlocked:\n\t\tout.append("turret_kit")\n\telse:\n', '\tif not turret_unlocked:\n\t\tout.append("turret_kit")\n\tif true:\n', [DEPLOY]),
+    ("mount-offered-a-third-time", "R7, P3", PROG,
+     "if turret_mounts < Tuning.TURRET_MOUNT_MAX:", "if turret_mounts <= Tuning.TURRET_MOUNT_MAX:", [DEPLOY]),
+    ("damage-card-offered-again", "P3", PROG,
+     '\t\tif not turret_damage_a:\n\t\t\tout.append("turret_dmg_a")\n', '\t\tout.append("turret_dmg_a")\n', [DEPLOY]),
+    ("destroyed-turret-still-counts", "F7", SESSION,
+     "\t\t\t\tturrets.erase(t)\n\t\t\t\tt.queue_free()\n", "\t\t\t\tt.visible = false\n", [DEPLOY]),
 ]
 
 

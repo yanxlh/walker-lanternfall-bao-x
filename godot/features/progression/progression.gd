@@ -21,6 +21,11 @@ const CARD_TEXT := {
 	"heal": ["Trim the Wick", "Restore 3 HP"],
 	"sunflare": ["SUNFLARE LIGHTHOUSE", "Beam and moths fuse into a pulsing burst of light"],
 	"dash": ["Courier's Dash", "Shift / Space: a short dash. Not invincible; a pause between dashes"],
+	# Working names (CHANGE-BRIEF open items).
+	"turret_kit": ["Turret Kit", "T: deploy a turret where you stand"],
+	"turret_mount": ["Turret Mount", "One more turret at a time, up to 3"],
+	"turret_dmg_a": ["Turret damage A", "Turrets deal 20% more damage"],
+	"turret_dmg_b": ["Turret damage B", "Turrets deal 30% more damage"],
 }
 
 var xp := 0
@@ -35,7 +40,9 @@ var moth_radius: float = Tuning.MOTH_BASE_RADIUS
 var passive := {"damage": 0, "haste": 0, "speed": 0, "magnet": 0, "hp": 0}
 var evolved_sunflare := false
 var dash_unlocked := false
-## Turret damage cards (CHANGE-BRIEF P3); read by the turrets at the moment they fire.
+## Deploying turrets (CHANGE-BRIEF P1-P3, R7). The damage flags are read by the turrets at the moment they fire.
+var turret_unlocked := false
+var turret_mounts := 0
 var turret_damage_a := false
 var turret_damage_b := false
 
@@ -78,6 +85,10 @@ func card_title(card: String) -> String:
 		return "%s (%d/%d)" % [title, int(passive[k]) + 1, int(PASSIVE_MAX[k])]
 	return title
 
+## R7: one turret at a time at the start, one more per Turret Mount card, at most TURRET_CAP_MAX.
+func turret_cap() -> int:
+	return mini(Tuning.TURRET_CAP_START + turret_mounts, Tuning.TURRET_CAP_MAX)
+
 func evolution_ready() -> bool:
 	return beam_level >= WEAPON_MAX and moth_level >= WEAPON_MAX and not evolved_sunflare
 
@@ -95,6 +106,16 @@ func eligible_cards() -> Array[String]:
 			out.append("pass_" + k)
 	if not dash_unlocked:
 		out.append("dash")
+	# P1: the kit until it is taken; P3: the turret cards only once deploying is unlocked.
+	if not turret_unlocked:
+		out.append("turret_kit")
+	else:
+		if turret_mounts < Tuning.TURRET_MOUNT_MAX:
+			out.append("turret_mount")
+		if not turret_damage_a:
+			out.append("turret_dmg_a")
+		if not turret_damage_b:
+			out.append("turret_dmg_b")
 	return out
 
 func offer_cards(rng: RandomNumberGenerator) -> Array[String]:
@@ -139,5 +160,13 @@ func apply(card: String) -> void:
 			evolved_sunflare = true
 		"dash":
 			dash_unlocked = true
+		"turret_kit":
+			turret_unlocked = true
+		"turret_mount":
+			turret_mounts += 1
+		"turret_dmg_a":
+			turret_damage_a = true
+		"turret_dmg_b":
+			turret_damage_b = true
 		"heal":
 			pass

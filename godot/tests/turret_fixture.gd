@@ -97,3 +97,41 @@ func send_key(code: Key) -> void:
 		ev.pressed = pressed
 		Input.parse_input_event(ev)
 	Input.flush_buffered_events()
+
+func send_action(action: String, pressed: bool) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = pressed
+	ev.strength = 1.0 if pressed else 0.0
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+
+## Waits until tick k has run; the coroutine is then at the start of the step whose tick is k + 1.
+func until_tick(k: int) -> void:
+	var guard := 0
+	while game.tick_count < k and guard < 5000:
+		await physics_frame
+		guard += 1
+
+## Level-ups through the real level-up screen until `card` is offered, taking it with its number key; any other
+## offer is answered with the first card not in `avoid`. Disclosed fixture: each level is granted with add_xp().
+## Returns how many level-ups it took, or -1 if the card was not offered within `limit`. Every offer is kept in
+## `offers` for the pool checks.
+var offers: Array = []
+func take_card(card: String, limit := 40, avoid: Array = []) -> int:
+	for i in limit:
+		game.prog.add_xp(game.prog.xp_needed())
+		await ticks(1)
+		if game.state.current != GS.LEVELUP:
+			return -1
+		var offered: Array = Array(game.offered)
+		offers.append(offered)
+		var at := offered.find(card)
+		if at < 0:
+			at = 0
+			while at < offered.size() - 1 and offered[at] in avoid:
+				at += 1
+		send_key([KEY_1, KEY_2, KEY_3][at])
+		if offered[at] == card:
+			return i + 1
+	return -1
