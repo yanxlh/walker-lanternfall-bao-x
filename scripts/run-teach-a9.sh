@@ -3,7 +3,7 @@
 # exit 1 on assertions, with no SCRIPT ERROR), through scripts/run-test.sh at 60 fps (Assignment 9). Imports each
 # project first if it has no cache. Writes <out-dir>/RUN.txt (one line per run) and copies each log.
 cd "$(dirname "$0")/.." || exit 1
-out="${1:-evidence/assignment-9/teach/run}"; mkdir -p "$out"
+out="${1:-logs/teach-run}"; mkdir -p "$out"
 godot_bin="${GODOT_BIN:-godot}"
 command -v "$godot_bin" >/dev/null 2>&1 || godot_bin=/Applications/Godot.app/Contents/MacOS/Godot
 : > "$out/RUN.txt"; bad=0
