@@ -1042,3 +1042,47 @@ sprite turns whole to the barrel's angle. The new files are listed in `godot/ass
 
 Not yet checked by a person: whether the Engineer reads at 1280 × 720 in play and on the menu, and how the turret
 looks as it turns.
+
+### Assignment Step 3 — the starter, the solution and the exercise checks (agent; committed 2 December)
+
+`teach/solution/` and `teach/starter/` are two standalone Godot 4.7 projects (greybox shapes only, no game art; MIT
+licence in `teach/LICENSE`, Bao's choice). Each has a menu scene and four scenario scenes (`deploy`, `target`, `damage`,
+`release`) run by `sandbox/sandbox.gd` on one decision tick per physics step. The solution's
+`features/turrets/turret_brain.gd` and `turret_deployer.gd` are the game's files, byte for byte, and its `tuning.gd`
+carries the game's turret lines. The starter is the solution with the four functions the exercise plan names replaced
+by stubs: `can_deploy()` returns `false`, `select_target()` returns `null`, `calculate_damage()` returns `0.0`,
+`should_release_target()` returns `false`. The `damage` and `release` scenarios start with the turret locked on, so
+X3 and X5 do not depend on X2.
+
+Each check opens its scenario, lets it run on its own physics loop at the pinned rate, sends keys with
+`Input.parse_input_event`, and asserts what happens in the scene (a turret appears, which enemy a turret holds, how much
+HP is lost); none calls the learner's function. Setups the scene cannot make by itself are set directly and named in
+each check's header. The checks print Bao's failure message from the exercise plan where it applies, and a short
+description of what happened for the other assertions.
+
+| Run (`scripts/run-teach-a9.sh`, `evidence/assignment-9/teach/run/`) | solution | starter |
+|---|---|---|
+| `check_deploy.gd 60` (X1) | exit 0, 8 checks, 0 failures | exit 1, 8 checks, 1 failure, no script error |
+| `check_target.gd 60` (X2) | exit 0, 5 checks, 0 failures | exit 1, 5 checks, 3 failures, no script error |
+| `check_damage.gd 60` (X3) | exit 0, 5 checks, 0 failures | exit 1, 5 checks, 5 failures, no script error |
+| `check_release.gd 60` (X5) | exit 0, 5 checks, 0 failures | exit 1, 5 checks, 1 failure, no script error |
+
+The starter's failures and their hints: X1 "No turret appeared although the Engineer is alive, the deploy cooldown is
+over and no turret is active."; X2 includes Bao's "An enemy exactly on the range boundary was not chosen. Check the
+boundary comparison and the distance unit."; X3 includes Bao's "With both cards on, the damage is not what was
+expected. …"; X5 is Bao's "The enemy is past the give-up distance, but the turret is still tracking it. Check whether the
+release test returns the right result."
+
+Wrong answers (`scripts/exercise-mutations-a9.py`, `evidence/assignment-9/teach/wrong-answers.json`): ten typical
+wrong answers, each written into a copy of the solution, are all caught on the expected assertion with the expected
+hint and no script error. They are Bao's four predictions (`or` in the deploy condition; `< 6`; nearest first, then
+alive; the bonuses multiplied, 3.12) and six more: the active turret forgotten, pixels for tiles, the base damage
+changed, a bonus kept between shots, giving up at the acquire range, the release including the 8-tile boundary. These
+were made up to test the checks; they are not observations of a learner.
+
+| Run | Evidence | Result |
+|---|---|---|
+| `test_teach_sync.gd 60` (game) | `evidence/assignment-9/teach-step/godot_test_teach_sync_60fps.log` | 7 checks, 0 failures: the solution's brain and deployer are the game's; its tuning carries the game's turret lines; the starter differs only in its project name and the four learner functions, each a stub; scenes, sandbox and checks identical in both projects |
+| All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/teach-step/RUN.txt` | 33 runs, all exit 0; the 23 earlier runs give the baseline counts |
+| Mutations, `scripts/mutation-a9.py` | `evidence/assignment-9/mutations/mutations.json` | 37 of 38 caught on assertions; new: solution code put in the starter, a given starter function changed, the game's brain changed without the solution, a check that differs between the projects; not caught: the equivalent `is_instance_valid()` mutation |
+| Every teach scene, headless, 90 frames | — | no script errors in either project; the scenes have not yet been looked at in a window |

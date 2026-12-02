@@ -26,6 +26,8 @@ DEPLOY = "test_turret_deploy.gd 60"
 DEPLOYER = "godot/features/turrets/turret_deployer.gd"
 PROG = "godot/features/progression/progression.gd"
 ENGINEER = "test_engineer.gd 60"
+SYNC = "test_teach_sync.gd 60"
+STARTER_BRAIN = "teach/starter/features/turrets/turret_brain.gd"
 
 # (id, the failure it stands for, file, old text, new text, suites)
 MUTATIONS = [
@@ -109,6 +111,16 @@ MUTATIONS = [
      "\t\tprog.dash_offered = false\n", "", [ENGINEER]),
     ("speed-card-from-the-couriers-speed", "E3", SESSION,
      "player.speed = player.base_speed + int(", "player.speed = Tuning.PLAYER_SPEED + int(", [ENGINEER]),
+    # Step 3 of the assignment: the teaching projects.
+    ("starter-carries-solution-code", "no solution code in the starter", STARTER_BRAIN,
+     "func select_target(enemies: Array):\n\treturn null\n",
+     "func select_target(enemies: Array):\n\tfor e in enemies:\n\t\tif not e.dead and tile_distance(position, e.position) <= Tuning.TURRET_ACQUIRE_TILES:\n\t\t\treturn e\n\treturn null\n", [SYNC]),
+    ("starter-given-code-changed", "the starter's given parts are the solution's", STARTER_BRAIN,
+     "\treturn absf(angle_difference(angle, (target.position - position).angle()))", "\treturn absf((target.position - position).angle() - angle)", [SYNC]),
+    ("game-brain-changed-without-teach", "teach/solution is the game's technique", BRAIN,
+     "deg_to_rad(Tuning.TURRET_FIRE_ERROR_DEG) + 1e-6", "deg_to_rad(Tuning.TURRET_FIRE_ERROR_DEG) + 1e-5", [SYNC]),
+    ("check-differs-between-projects", "the same check in both projects", "teach/starter/tests/check_target.gd",
+     "An enemy 6.1 tiles away was chosen; the range is 6 tiles.", "An enemy beyond 6 tiles was chosen.", [SYNC]),
 ]
 
 
@@ -125,6 +137,7 @@ def main() -> int:
             work = Path(tmp)
             shutil.copytree(repo / "godot", work / "godot", ignore=shutil.ignore_patterns(".godot"))
             shutil.copytree(repo / "scripts", work / "scripts")
+            shutil.copytree(repo / "teach", work / "teach", ignore=shutil.ignore_patterns(".godot"))
             path = work / rel
             text = path.read_text(encoding="utf-8")
             if text.count(old) != 1:

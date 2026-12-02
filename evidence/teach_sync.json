@@ -1,0 +1,76 @@
+{
+  "checks": 7,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "solution-turret_brain.gd-is-the-games",
+      "observed": {
+        "game_bytes": 3193,
+        "solution_bytes": 3193
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "solution-turret_deployer.gd-is-the-games",
+      "observed": {
+        "game_bytes": 1159,
+        "solution_bytes": 1159
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "solution-tuning-carries-the-games-turret-lines",
+      "observed": {
+        "block_lines": 20
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "starter-differs-only-in-the-learners-functions",
+      "observed": {
+        "found": {
+          "calculate_damage": "return 0.0",
+          "can_deploy": "return false",
+          "select_target": "return null",
+          "should_release_target": "return false"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "starter-learner-functions-are-stubs",
+      "observed": {
+        "bodies": {
+          "calculate_damage": "return 0.0",
+          "can_deploy": "return false",
+          "select_target": "return null",
+          "should_release_target": "return false"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "starter-scenes-and-sandbox-are-the-solutions",
+      "observed": {
+        "differing": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "exercise-checks-identical-in-both-projects",
+      "observed": {
+        "checks": [
+          "check_base.gd",
+          "check_deploy.gd",
+          "check_target.gd",
+          "check_damage.gd",
+          "check_release.gd"
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "teach_sync",
+  "utc": "2026-12-02T18:21:29"
+}

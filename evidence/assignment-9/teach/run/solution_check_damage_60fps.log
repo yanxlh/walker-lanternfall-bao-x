@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS damage-no-card {"expected":2.0,"hp_lost":2.0}
+PASS damage-card-A-only {"expected":2.4,"hp_lost":2.40000000000001}
+PASS damage-card-B-only {"expected":2.6,"hp_lost":2.59999999999999}
+PASS damage-both-cards {"expected":3.0,"hp_lost":3.0}
+PASS damage-repeated-shots-do-not-accumulate {"hp_lost":6.0,"shots":[3.0,3.0]}
+check_damage: 5 checks, 0 failures

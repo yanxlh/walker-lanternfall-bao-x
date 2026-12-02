@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS release-tracks-at-5-tiles {"held":"enemy","state":"Fire"}
+PASS release-keeps-tracking-at-7-tiles {"held":"enemy","state":"Cooldown"}
+PASS release-keeps-tracking-at-exactly-8-tiles {"held":"enemy","state":"Cooldown"}
+FAIL release-lets-go-beyond-8-tiles-within-one-tick {"held":"enemy","state":"Cooldown"}
+  hint: The enemy is past the give-up distance, but the turret is still tracking it. Check whether the release test returns the right result.
+PASS release-no-switching-between-5.9-and-6.1-tiles {"ticks_held":120,"ticks_idle":0}
+check_release: 5 checks, 1 failures

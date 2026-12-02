@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL damage-no-card {"expected":2.0,"hp_lost":0.0}
+  hint: Expected 2.0 damage with no card, got 0.0.
+FAIL damage-card-A-only {"expected":2.4,"hp_lost":0.0}
+  hint: Expected 2.4 damage with card A only, got 0.0.
+FAIL damage-card-B-only {"expected":2.6,"hp_lost":0.0}
+  hint: Expected 2.6 damage with card B only, got 0.0.
+FAIL damage-both-cards {"expected":3.0,"hp_lost":0.0}
+  hint: With both cards on, the damage is not what was expected. Check how the bonuses combine, and whether the base damage was changed.
+FAIL damage-repeated-shots-do-not-accumulate {"hp_lost":0.0,"shots":[]}
+  hint: Two shots with both cards should each deal 3, 6 in all.
+check_damage: 5 checks, 5 failures

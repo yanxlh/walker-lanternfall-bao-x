@@ -1,0 +1,160 @@
+{
+  "wrong_answers": [
+    {
+      "id": "x1-condition-with-or",
+      "stands_for": "Bao's prediction 1",
+      "file": "features/turrets/turret_deployer.gd",
+      "check": "check_deploy.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "deploy-alive-cooldown-over-turret-active",
+        "deploy-alive-cooldown-running-no-turret",
+        "deploy-alive-cooldown-running-turret-active",
+        "deploy-down-cooldown-over-no-turret",
+        "deploy-down-cooldown-over-turret-active",
+        "deploy-down-cooldown-running-no-turret"
+      ],
+      "hint_on_expected": "A second turret appeared after the cooldown ended. Check whether the deploy condition misses the existing turret.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x1-existing-turret-forgotten",
+      "stands_for": "the X1 failure message",
+      "file": "features/turrets/turret_deployer.gd",
+      "check": "check_deploy.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "deploy-alive-cooldown-over-turret-active"
+      ],
+      "hint_on_expected": "A second turret appeared after the cooldown ended. Check whether the deploy condition misses the existing turret.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x2-boundary-left-out",
+      "stands_for": "Bao's prediction 2 (< 6)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_target.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "target-exactly-6-tiles-can-be-chosen"
+      ],
+      "hint_on_expected": "An enemy exactly on the range boundary was not chosen. Check the boundary comparison and the distance unit.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x2-pixels-for-tiles",
+      "stands_for": "the X2 failure message (distance unit)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_target.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "target-nearest-living-enemy-in-range",
+        "target-exactly-6-tiles-can-be-chosen",
+        "target-dead-enemy-cannot-be-chosen"
+      ],
+      "hint_on_expected": "An enemy exactly on the range boundary was not chosen. Check the boundary comparison and the distance unit.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x2-nearest-first-then-alive",
+      "stands_for": "Bao's prediction 3",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_target.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "target-dead-enemy-cannot-be-chosen"
+      ],
+      "hint_on_expected": "With a dead enemy nearer and a living one farther, the turret did not choose the living one.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x3-bonuses-multiplied",
+      "stands_for": "Bao's prediction 4 (3.12)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_damage.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "damage-both-cards",
+        "damage-repeated-shots-do-not-accumulate"
+      ],
+      "hint_on_expected": "With both cards on, the damage is not what was expected. Check how the bonuses combine, and whether the base damage was changed.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x3-base-damage-changed",
+      "stands_for": "the X3 failure message (base damage)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_damage.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "damage-no-card",
+        "damage-card-A-only",
+        "damage-card-B-only",
+        "damage-both-cards",
+        "damage-repeated-shots-do-not-accumulate"
+      ],
+      "hint_on_expected": "With both cards on, the damage is not what was expected. Check how the bonuses combine, and whether the base damage was changed.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x3-bonus-kept-between-shots",
+      "stands_for": "the X3 check: repeated shots",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_damage.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "damage-repeated-shots-do-not-accumulate"
+      ],
+      "hint_on_expected": "Two shots with both cards should each deal 3, 6 in all.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x5-same-threshold-as-acquiring",
+      "stands_for": "the X5 failure message (giving up too early)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_release.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "release-keeps-tracking-at-7-tiles",
+        "release-keeps-tracking-at-exactly-8-tiles",
+        "release-no-switching-between-5.9-and-6.1-tiles"
+      ],
+      "hint_on_expected": "The turret stopped tracking when the enemy moved to 7 tiles. Check whether starting and giving up use different thresholds.",
+      "caught_with_the_expected_hint": true
+    },
+    {
+      "id": "x5-boundary-included-in-release",
+      "stands_for": "the X5 failure message (the boundary)",
+      "file": "features/turrets/turret_brain.gd",
+      "check": "check_release.gd",
+      "import_exit": 0,
+      "exit": 1,
+      "script_error": false,
+      "failed": [
+        "release-keeps-tracking-at-exactly-8-tiles"
+      ],
+      "hint_on_expected": "The turret stopped tracking when the enemy was exactly 8 tiles away. Check whether the rule includes the boundary.",
+      "caught_with_the_expected_hint": true
+    }
+  ],
+  "caught": 10,
+  "total": 10
+}
