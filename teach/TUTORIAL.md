@@ -1,20 +1,16 @@
 # Turret AI: a finite state machine for a character the player does not control
 
-<!--
-SKELETON (Claude Code, 2 December 2026). The headings, the file table, the commands, the short factual lines about
-the tools and the two draft diagrams are Claude Code's; every explanation in this tutorial is Bao's to write. Each
-"BAO:" comment marks what goes there.
-Replace the comments with your text, and keep, change or delete the diagrams (if you keep one, it is recorded in
-SOURCES.md as Claude Code's). The learning objectives below are copied from CHANGE-BRIEF.md, where they are yours.
--->
+## 1. Who this is for
 
-## Who this is for
+This tutorial is for learners who have finished A7, can run a Godot project and change a GDScript function, and have
+worked with a player state machine.
 
-<!-- BAO: the learner (CHANGE-BRIEF "The learner"), what they already know, what they will learn here. -->
+After the tutorial, learners can implement the Engineer's deploy condition, the turret's target selection, the card
+damage calculation and the target release condition, and verify the results with the automatic checks and by trying
+them out. Learners also need to explain why, once the deploy cooldown is over, the Engineer may still be unable to
+deploy a turret.
 
-## What you will be able to do
-
-After this tutorial, you can:
+The learning objectives, in full:
 
 1. implement the Engineer's deploy condition: a turret may be deployed only when the Engineer is alive, the deploy cooldown is over and no turret is active (at the starting cap of one); the check passes for every combination of the conditions. (Exercise X1)
 2. implement the turret's target selection: choose the nearest living enemy no more than 6 tiles away; return nothing when no enemy qualifies. (X2)
@@ -22,7 +18,7 @@ After this tutorial, you can:
 4. explain in your own words why "the cooldown is over" does not always mean "a turret can be deployed again", and give an example where the cooldown is over but a turret is still active; the explanation must say why several conditions are checked together. (X4)
 5. implement the turret's hysteresis between Idle and Track: the turret starts tracking when an enemy comes within 6 tiles (boundary included); once tracking, it gives up only when the enemy is more than 8 tiles away, so it does not switch back and forth around 6 tiles. (X5)
 
-## Setting up
+## 2. What you see when the starter opens
 
 Run everything from the repository's root folder. Each project needs one import after you clone it:
 
@@ -34,16 +30,53 @@ Run everything from the repository's root folder. Each project needs one import 
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path teach/solution --import --quit
 ```
 
-To play the scenarios, open `teach/starter/project.godot` in the Godot 4.7 editor and press F5. Press 1 to 4 for a
-scenario, and Esc to come back to the menu.
+Open `teach/starter/project.godot` in the Godot 4.7 editor and press F5.
 
-<!-- BAO: what the learner should see when the starter opens; the keys in each scenario (deploy: T, K; damage: A, B; release: left and right arrows). -->
+When the starter opens, it shows a menu. Press 1–4 to enter the four exercise scenes, and Esc to return to the menu.
 
-## The idea: a state machine that decides for a turret
+| Key | Scene | What to do |
+|---|---|---|
+| 1 | deploy | Use T and K to test deploying; watch the deploy result and the status display |
+| 2 | target | Watch which target the turret chooses |
+| 3 | damage | Use A and B to switch the two cards; watch the damage change |
+| 4 | release | Use the left and right arrow keys to change the distance; watch when the turret keeps or gives up its target |
 
-<!-- BAO: the theoretical foundation at the learner's level: states, transitions, a decision clock, why games use it, and how it differs from the Assignment 7 player state machine. Any claim about a commercial game needs a source (a talk, a postmortem, an interview), or must say it is your own reading of the game. -->
+The automatic checks run in a terminal. Each exercise's check command is in that exercise's section below.
 
-Draft diagram 1, the turret's states (rule numbers from CHANGE-BRIEF.md):
+## 3. The turret's state machine
+
+A state machine divides behaviour into a finite number of states and decides by rules when to switch between them.
+The turret in this project has four states:
+
+- **Idle:** no target, waiting to acquire one.
+- **Track:** following the target and turning towards it.
+- **Fire:** firing.
+- **Cooldown:** waiting for the attack cooldown to end.
+
+Switching is decided by conditions such as whether the target is valid, the distance, the turning and the attack
+cooldown. This project has no line-of-sight condition.
+
+The turret makes one decision per physics step, that is, 60 times per second. The turret itself does not move; the
+per-tick loop updates the target, the turning, firing, the cooldown and the state.
+
+A state machine makes the conditions for these behaviours explicit, and makes it easier to check "why is it not
+firing right now?" or "why did it give up its target?".
+
+The A7 player state machine mainly responds to the player's input and the character's movement; the turret state
+machine here decides by itself from game data such as targets and cooldowns. Both organise behaviour with states and
+switching rules, but they read different information and control different actions.
+
+## 4. The two diagrams
+
+This tutorial uses two diagrams:
+
+1. **The turret's state diagram:** Idle, Track, Fire and Cooldown, with the switching conditions of the actual project,
+   to help you map the state shown on screen to the code.
+2. **Target distance and hysteresis:** the distance boundaries for acquiring and for releasing a target, and why the
+   turret should not keep acquiring and releasing the same target as it moves near a boundary.
+
+The states, thresholds and conditions in the diagrams are the project's rules; there are no guards, patrols or
+line-of-sight checks.
 
 ```mermaid
 stateDiagram-v2
@@ -56,101 +89,200 @@ stateDiagram-v2
     Track --> Idle: target dead or beyond 8 tiles, and no other within 6 (R2, R6)
 ```
 
-Draft diagram 2, why two ranges (hysteresis):
-
 ```mermaid
 flowchart LR
     A["0 to 6 tiles: an idle turret starts tracking"] --- B["6 to 8 tiles: a tracking turret keeps its target; an idle one stays idle"] --- C["beyond 8 tiles: a tracking turret lets go"]
 ```
 
-<!-- BAO: what the two diagrams show, in your words. -->
+## 5. What the starter provides
 
-## Your starting point
+The starter already provides:
 
-The files you work in (the same paths in `teach/starter/` and `teach/solution/`):
+- the menu and the four scenes deploy, target, damage and release;
+- the per-tick update loop;
+- the distance function `tile_distance()`;
+- the turret's turning, firing and cooldown;
+- the on-screen status display;
+- the automatic checks and their failure hints.
+
+Do the exercises in this order:
+
+| Exercise | What you write |
+|---|---|
+| X1 | `can_deploy()` |
+| X2 | `select_target()` |
+| X3 | `calculate_damage()` |
+| X4 | a 2–3 sentence explanation of the deploy condition |
+| X5 | `should_release_target()` |
+
+Change only the function the current exercise names. The default implementations run; behaviour you have not written
+yet should make assertions fail, not cause script errors.
+
+The files (the same paths in `teach/starter/` and `teach/solution/`):
 
 | File | What it holds |
 |---|---|
-| `features/turrets/turret_brain.gd` | the turret's state machine; you write `select_target()` (X2), `calculate_damage()` (X3) and `should_release_target()` (X5) |
-| `features/turrets/turret_deployer.gd` | deploying; you write `can_deploy()` (X1) |
+| `features/turrets/turret_brain.gd` | the turret's state machine, with `select_target()` (X2), `calculate_damage()` (X3) and `should_release_target()` (X5) |
+| `features/turrets/turret_deployer.gd` | deploying, with `can_deploy()` (X1) |
 | `features/tuning.gd` | the numbers, the same as the game's |
-| `sandbox/sandbox.gd` | the scenarios' tick: it calls the deployer and each turret's brain, as the game does |
+| `sandbox/sandbox.gd` | the scenes' tick: it calls the deployer and each turret's brain, as the game does |
 | `tests/check_*.gd` | the checks |
 
-Every check prints one PASS or FAIL line per assertion, and a hint under each FAIL. On the starter, every check fails
-until you write its function.
+Every check prints one PASS or FAIL line per assertion, and a hint under each FAIL.
 
-<!-- BAO: what is already given, what the learner writes, and the order to work in. -->
+## 6. X1: deciding whether the Engineer can deploy
 
-## Exercise X1 — the deploy condition
+The Engineer can deploy only when all of these hold at once:
 
-Objective 1. File: `teach/starter/features/turrets/turret_deployer.gd`, function `can_deploy()`. Scenario: deploy.
+- the Engineer is alive;
+- the deploy cooldown is over;
+- there is no turret on the field.
 
-```bash
-GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_deploy.gd 60
-```
+File: `teach/starter/features/turrets/turret_deployer.gd`. Steps:
 
-<!-- BAO: the explanation and the steps for X1. -->
+1. Open `can_deploy()`.
+2. Fill in the return value from these three conditions.
+3. Run the X1 check in a terminal, and confirm that deploying is refused whenever any condition fails:
 
-## Exercise X2 — choosing a target
+   ```bash
+   GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_deploy.gd 60
+   ```
 
-Objective 2. File: `teach/starter/features/turrets/turret_brain.gd`, function `select_target()`. Scenario: target.
+4. Enter the deploy scene, use T and K, and watch the actual result.
 
-```bash
-GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_target.gd 60
-```
+If it fails, read the hint the check prints, and go through the Engineer's state, the cooldown and the turret on the
+field one by one.
 
-<!-- BAO: the explanation and the steps for X2. -->
+## 7. X2: choosing a target
 
-## Exercise X3 — the damage of a shot
+In `select_target()`, the turret chooses the nearest target among the qualifying enemies. Distances are computed with
+the provided `tile_distance()`.
 
-Objective 3. File: `teach/starter/features/turrets/turret_brain.gd`, function `calculate_damage()`. Scenario: damage.
+**R3 says: on equal distance, choose the enemy spawned first.** The current X2 check does not cover this rule, so after
+the check passes, also confirm which target is chosen between enemies at equal distance.
 
-```bash
-GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_damage.gd 60
-```
+File: `teach/starter/features/turrets/turret_brain.gd`. Steps:
 
-<!-- BAO: the explanation and the steps for X3. -->
+1. Open `select_target()`.
+2. Filter, by the rules, the enemies that are valid and within the acquire range.
+3. Compare the distances and keep the nearest; on equal distance, keep the one spawned first.
+4. Return nothing (`null`) when no enemy qualifies.
+5. Run the X2 check, then enter the target scene and watch:
 
-## Exercise X4 — explain the design reason
+   ```bash
+   GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_target.gd 60
+   ```
 
-Objective 4. No check: a person reads your answer.
+If it fails, use the hint the check prints, and check the targets' validity, the distance unit, the order of filtering
+and the equal-distance case.
 
-<!-- BAO: the question ("The cooldown is over but the old turret is still there: what happens?"), what a good answer contains, and the space for the learner's 2-3 sentences and counter-example. The hint from the exercise plan: "The explanation mentions only time. Look again at the turrets already on the field: what else limits deploying?" -->
+## 8. X3: calculating the damage
 
-## Exercise X5 — letting a target go
+The turret's base damage is 2. The two cards add 20% and 30%, and the bonuses add together.
 
-Objective 5. File: `teach/starter/features/turrets/turret_brain.gd`, function `should_release_target()`. Scenario: release.
+| Cards | Damage |
+|---|---|
+| no card | 2 |
+| A only | 2.4 |
+| B only | 2.6 |
+| A and B both on | 3 |
 
-```bash
-GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_release.gd 60
-```
+File: `teach/starter/features/turrets/turret_brain.gd`. Steps:
 
-<!-- BAO: the explanation and the steps for X5. -->
+1. Open `calculate_damage()`.
+2. Compute the total bonus from the two cards' states.
+3. Return the damage without changing the base damage.
+4. Run the X3 check:
 
-## Check your work against the solution
+   ```bash
+   GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_damage.gd 60
+   ```
+
+5. Enter the damage scene, switch the cards with A and B, and confirm the four results.
+
+If it fails, compare with the hint the check prints: check that the bonuses are added, and that repeated calls do not
+wrongly accumulate damage.
+
+## 9. X4: explaining the deploy condition
+
+Question:
+
+> The Engineer's deploy cooldown is over, but the old turret is still on the field. Can a new turret be deployed now?
+> Explain why in 2–3 sentences, and say what goes wrong if only the cooldown is checked.
+
+A good answer says:
+
+- Deploying is not possible now.
+- The cooldown being over is only one of the deploy conditions; the Engineer must also be alive and there must be no
+  turret on the field.
+- Checking only the cooldown would allow deploying again while the old turret still exists, which breaks the deploy
+  rule.
+
+My answer:
+
+>
+>
+
+A real person reads this answer and asks follow-up questions; an automatic check cannot judge whether the learner has
+explained the reason clearly.
+
+## 10. X5: deciding when to give up a target
+
+`should_release_target()` decides whether the turret releases its current target. Handle the distance by R2's
+hysteresis rule, and keep the boundary for acquiring a target apart from the boundary for releasing it.
+
+File: `teach/starter/features/turrets/turret_brain.gd`. Steps:
+
+1. Open `should_release_target()`.
+2. Fill in the release condition by the project's rules.
+3. Run the X5 check, and confirm the results at the release boundary and on both sides of it:
+
+   ```bash
+   GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_release.gd 60
+   ```
+
+4. Enter the release scene and change the distance with the left and right arrow keys.
+5. Watch whether the turret keeps its target while the target moves near the acquire boundary, and whether, once the
+   target crosses the release boundary, the turret releases it on the next physics step.
+
+If it fails, go by the hint the check prints, and check the distance comparison, whether the boundary is included, and
+whether the acquire and release thresholds are mixed up.
+
+To compare with the solution, run any check on it, or all four checks on both projects at once:
 
 ```bash
 GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_release.gd 60
 ```
 
-All four checks at once, on both projects:
-
 ```bash
 ./scripts/run-teach-a9.sh
 ```
 
-## A challenge beyond the exercises
+## 11. Extension challenge: add the equal-distance check
 
-<!-- BAO: one challenge the learner can attempt from the repository, beyond X1-X5. -->
+Add one case to the repository's existing X2 check:
+
+1. Spawn two valid enemies in order, at the same distance from the turret.
+2. Run one tick, and assert that the turret holds the enemy spawned first.
+3. Swap the spawn order and verify again.
+4. Temporarily break the equal-distance handling, confirm that the new check fails, then restore the correct
+   implementation.
+
+This challenge covers the R3 rule that the current X2 check does not.
+
+## 12. Watching it in play
+
+In the release scene, move the target back and forth near the distance boundaries, and watch the status display and
+whether the target is kept. In the damage scene, switch the two cards and confirm the four damage results.
+
+If what you see differs from what you expected, write down the steps, the actual state and the expected state, then
+use the matching automatic check to narrow the problem down.
 
 ## Where this lives in Lanternfall
 
 The solution's `turret_brain.gd` and `turret_deployer.gd` are the game's files, byte for byte (the game's
 `godot/tests/test_teach_sync.gd` checks it). In the game, `godot/game/session.gd` calls them once per tick from
 `_step_deploy()` and `_step_turrets()`; F5 shows the turret debug view.
-
-<!-- BAO: anything you want the learner to try in the game itself. -->
 
 ## When something goes wrong
 
