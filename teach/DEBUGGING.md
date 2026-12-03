@@ -68,7 +68,7 @@ assertion; a script error says only that the check broke.
 
 ### The check took the wrong card
 
-**Symptom.** The damage-card check expected one shot of 2.4 after Turret damage A, and saw none.
+**Symptom.** The damage-card check expected one shot of 2.4 after card A (Reinforced Ammo), and saw none.
 
 **What showed it:**
 

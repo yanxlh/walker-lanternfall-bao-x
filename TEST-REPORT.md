@@ -1086,3 +1086,34 @@ were made up to test the checks; they are not observations of a learner.
 | All game runs, `scripts/run-all-a9.sh` | `evidence/assignment-9/teach-step/RUN.txt` | 33 runs, all exit 0; the 23 earlier runs give the baseline counts |
 | Mutations, `scripts/mutation-a9.py` | `evidence/assignment-9/mutations/mutations.json` | 37 of 38 caught on assertions; new: solution code put in the starter, a given starter function changed, the game's brain changed without the solution, a check that differs between the projects; not caught: the equivalent `is_instance_valid()` mutation |
 | Every teach scene, headless, 90 frames | — | no script errors in either project; the scenes have not yet been looked at in a window |
+
+### Fresh-clone walkthrough of the tutorial (commands), Revision 2, and keys for the play check (agent; 2–3 December)
+
+**Walkthrough** (`evidence/assignment-9/fresh-clone-teach/WALKTHROUGH.md`): a `git clone --no-local` of
+`assignment-9` at `31a04da` into an empty folder, every tutorial command run in order exactly as written. Both
+imports exited 0; the four starter checks failed on assertions with their hints and no script error; the solution's
+check and `run-teach-a9.sh` exited 0. The four functions written from the tutorial's steps alone (not the solution;
+`learner-edits.diff`) pass all four checks; the extension challenge works (two equal-distance cases pass, and fail
+with the tie broken). Places it broke or could mislead: the target scene had no two enemies at equal distance for
+section 7's check by eye; the import commands are macOS paths; `can_deploy()` has four parameters while section 6
+names three conditions; the tutorial never names the constants in `tuning.gd`; the challenge makes the starter's and
+the solution's checks differ. The editor steps were not part of this run; they are Bao's.
+
+**Revision 2 of the brief (Bao, 2 December):** R6, a target lost during Cooldown leaves the cooldown to run out and
+never resets or skips it; the damage cards are named Reinforced Ammo (A) and Overload Core (B). The game's card titles
+changed accordingly (`progression.gd`); Turret Kit and Turret Mount stay working names. The R6 rule is now pinned by
+`R6-new-target-in-cooldown-fires-no-earlier` in `test_turret_timing.gd`: the first target dies to the shot at tick 1,
+the turret holds the second from tick 2, and fires at it at tick 46, not before. It passes at 30, 60 and 144 fps, and
+the mutation that zeroes the cooldown on a new target is caught.
+
+**Keys for Bao's play check of the teaching scenes:** the target scene had no two enemies at equal distance, and in
+the deploy scene a turret, once placed, could not be removed. So the shared sandbox got E (two enemies 4 tiles away;
+again to swap their spawn order) and R (the default enemies) in "target", and X (remove the turret) in "deploy",
+identical in both projects. A one-off probe confirmed them; it was not kept. The sheet for Bao's play check is
+`evidence/assignment-9/play-check/TEACH-SCENES.md`, unfilled.
+
+| Run | Evidence | Result |
+|---|---|---|
+| All game runs | `evidence/assignment-9/revision2/RUN.txt` | 33 runs, all exit 0; the 23 earlier runs give the baseline counts; `test_turret_timing` 13 checks at each rate |
+| Teach runs | `evidence/assignment-9/revision2/teach/RUN.txt` | 8 runs as required (solution pass, starter fail on assertions, no script error) |
+| Mutations | `evidence/assignment-9/mutations/mutations.json` | 38 of 39 caught on assertions; not caught: the equivalent `is_instance_valid()` mutation |

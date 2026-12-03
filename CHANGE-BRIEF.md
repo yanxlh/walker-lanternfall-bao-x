@@ -170,3 +170,8 @@ Three points the rules above left open, decided by Bao before the first build st
 - **R5, how a shot lands:** a shot hits on the tick it is fired, through `session.damage()`; a tracer line is drawn for a few frames. A shot cannot miss.
 - **P3, when the damage cards appear:** Turret damage A and B are offered only once deploying is unlocked, like Turret Mount. The Engineer has deploying from the start, so they can appear from its first level-up.
 - **E2, the Engineer and the dash:** the Engineer's card pool has no dash card. The dash rig is built from the courier's sheet, and A7's clips stay unchanged.
+
+## Revision 2 — 2 December 2026 (Bao)
+
+- **R6, a target lost during Cooldown:** the cooldown runs out first, then the turret returns to Idle. Losing a target never resets or skips the attack cooldown, so a turret that acquires a new target cannot fire early.
+- **The damage cards' names (P3):** card A is **Reinforced Ammo**, "Turrets deal 20% more damage"; card B is **Overload Core**, "Turrets deal 30% more damage". With both, the bonuses add together and the base damage of 2 becomes 3. "Turret Kit" and "Turret Mount" are still working names.

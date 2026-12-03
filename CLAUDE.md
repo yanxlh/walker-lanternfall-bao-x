@@ -129,7 +129,8 @@ If unsure a method or property exists in 4.7, say so instead of guessing.
 - Paid tools and credentials.
 
 # Unconfirmed
-- The card names: "Turret Kit", "Turret Mount" and "Turret damage A/B" are working names.
+- The card names "Turret Kit" and "Turret Mount" are working names; the damage cards are Reinforced Ammo and Overload Core
+  (CHANGE-BRIEF Revision 2).
 - The A9 due date (Canvas).
 - The release ring (192 px) is wider than half the view's height (180 px, `godot/features/tuning.gd:65`); whether the
   debug view stays readable is a human check.

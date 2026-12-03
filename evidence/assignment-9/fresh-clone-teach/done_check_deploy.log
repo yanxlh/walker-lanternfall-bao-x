@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS deploy-alive-cooldown-over-no-turret {"should_appear":true,"turret_appeared":true}
+PASS deploy-alive-cooldown-over-turret-active {"should_appear":false,"turret_appeared":false}
+PASS deploy-alive-cooldown-running-no-turret {"should_appear":false,"turret_appeared":false}
+PASS deploy-alive-cooldown-running-turret-active {"should_appear":false,"turret_appeared":false}
+PASS deploy-down-cooldown-over-no-turret {"should_appear":false,"turret_appeared":false}
+PASS deploy-down-cooldown-over-turret-active {"should_appear":false,"turret_appeared":false}
+PASS deploy-down-cooldown-running-no-turret {"should_appear":false,"turret_appeared":false}
+PASS deploy-down-cooldown-running-turret-active {"should_appear":false,"turret_appeared":false}
+check_deploy: 8 checks, 0 failures

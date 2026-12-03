@@ -21,11 +21,11 @@ const CARD_TEXT := {
 	"heal": ["Trim the Wick", "Restore 3 HP"],
 	"sunflare": ["SUNFLARE LIGHTHOUSE", "Beam and moths fuse into a pulsing burst of light"],
 	"dash": ["Courier's Dash", "Shift / Space: a short dash. Not invincible; a pause between dashes"],
-	# Working names (CHANGE-BRIEF open items).
+	# Turret Kit and Turret Mount are working names; the damage cards are named in CHANGE-BRIEF Revision 2.
 	"turret_kit": ["Turret Kit", "T: deploy a turret where you stand"],
 	"turret_mount": ["Turret Mount", "One more turret at a time, up to 3"],
-	"turret_dmg_a": ["Turret damage A", "Turrets deal 20% more damage"],
-	"turret_dmg_b": ["Turret damage B", "Turrets deal 30% more damage"],
+	"turret_dmg_a": ["Reinforced Ammo", "Turrets deal 20% more damage"],
+	"turret_dmg_b": ["Overload Core", "Turrets deal 30% more damage"],
 }
 
 var xp := 0

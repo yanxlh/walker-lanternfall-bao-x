@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS target-nearest-living-enemy-in-range {"held":"near"}
+PASS target-exactly-6-tiles-can-be-chosen {"held":"edge"}
+PASS target-6.1-tiles-cannot-be-chosen {"held":""}
+PASS target-dead-enemy-cannot-be-chosen {"held":"alive"}
+PASS target-none-in-range-gives-no-target {"held":"","state":"Idle"}
+PASS target-equal-distance-first-spawned {"held":"first"}
+PASS target-equal-distance-first-spawned-swapped {"held":"second"}
+check_target: 7 checks, 0 failures

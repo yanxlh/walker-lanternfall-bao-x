@@ -4,7 +4,8 @@ extends Node2D
 ## the tick calls the deployer and each turret's brain, exactly as the game's session does.
 ## Scenarios (`scenario`): "deploy" (the Engineer and T), "target" (one turret among several enemies), "damage" (a
 ## turret locked on a training dummy, with the two damage cards on A and B), "release" (a turret tracking one enemy
-## you move with the arrow keys). Nothing here is random.
+## you move with the arrow keys). In "target", E places two enemies at equal distance and R restores the default
+## ones; in "deploy", X removes the turret. Nothing here is random.
 
 const Tuning = preload("res://features/tuning.gd")
 const Brain = preload("res://features/turrets/turret_brain.gd")
@@ -36,15 +37,14 @@ var card_a := false
 var card_b := false
 var last_shot := 0.0
 var moved: Dummy
+var tie_left_first := true
 
 func _ready() -> void:
 	_ensure_inputs()
 	match scenario:
 		"target":
 			place_turret(Vector2(200, 180))
-			enemy("near", Vector2(200 + 3 * Tuning.TILE_PX, 180 - 2 * Tuning.TILE_PX))
-			enemy("edge", Vector2(200, 180 + 6 * Tuning.TILE_PX))
-			enemy("far", Vector2(200 + 7 * Tuning.TILE_PX, 180))
+			_target_enemies()
 		"damage":
 			var t := place_turret(Vector2(200, 180))
 			t.brain.target = enemy("dummy", Vector2(200 + 4 * Tuning.TILE_PX, 180), 100.0)
@@ -74,6 +74,24 @@ func tick() -> void:
 	# Dead enemies leave the list after every turret has decided, as in the game.
 	enemies = enemies.filter(func(e): return not e.dead)
 	queue_redraw()
+
+## The target scenario's enemies: one in range, one exactly on the 6-tile edge, one beyond it.
+func _target_enemies() -> void:
+	enemies.clear()
+	turrets[0].brain.target = null
+	enemy("near", Vector2(200 + 3 * Tuning.TILE_PX, 180 - 2 * Tuning.TILE_PX))
+	enemy("edge", Vector2(200, 180 + 6 * Tuning.TILE_PX))
+	enemy("far", Vector2(200 + 7 * Tuning.TILE_PX, 180))
+
+## Two enemies 4 tiles from the turret, on either side; each press swaps which one is spawned first (R3).
+func _equal_distance() -> void:
+	enemies.clear()
+	turrets[0].brain.target = null
+	var at: Vector2 = turrets[0].position
+	var order := ["left", "right"] if tie_left_first else ["right", "left"]
+	for side in order:
+		enemy(side + " (spawned %s)" % ("first" if side == order[0] else "second"), at + Vector2(-4 * Tuning.TILE_PX if side == "left" else 4 * Tuning.TILE_PX, 0))
+	tie_left_first = not tie_left_first
 
 func place_turret(at: Vector2) -> Turret:
 	var t := Turret.new()
@@ -110,6 +128,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		card_a = not card_a
 	elif event.is_action_pressed("card_b"):
 		card_b = not card_b
+	elif scenario == "target" and event.is_action_pressed("tie_test"):
+		_equal_distance()
+	elif scenario == "target" and event.is_action_pressed("reset_enemies"):
+		_target_enemies()
+	elif scenario == "deploy" and event.is_action_pressed("remove_turret") and not turrets.is_empty():
+		turrets.pop_back()
 	elif moved and event.is_action_pressed("ui_right"):
 		moved.position.x += 0.1 * Tuning.TILE_PX
 	elif moved and event.is_action_pressed("ui_left"):
@@ -118,7 +142,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().change_scene_to_file("res://scenes/index.tscn")
 
 func _ensure_inputs() -> void:
-	var keys := {"deploy": KEY_T, "toggle_engineer": KEY_K, "card_a": KEY_A, "card_b": KEY_B}
+	var keys := {"deploy": KEY_T, "toggle_engineer": KEY_K, "card_a": KEY_A, "card_b": KEY_B, "tie_test": KEY_E,
+		"reset_enemies": KEY_R, "remove_turret": KEY_X}
 	for action in keys:
 		if InputMap.has_action(action):
 			continue
@@ -145,8 +170,8 @@ func _draw() -> void:
 	if scenario == "deploy":
 		draw_rect(Rect2(engineer_position - Vector2(5, 10), Vector2(10, 20)), Color("#E8A12B") if engineer_alive else Color("#5A4A3A"))
 	var lines := {
-		"deploy": "T deploy  K Engineer down/up  cooldown %d  turrets %d" % [deployer.cooldown, turrets.size()],
-		"target": "The turret holds: %s" % [held(0) if not turrets.is_empty() else "-"],
+		"deploy": "T deploy  K Engineer down/up  X remove the turret  cooldown %d  turrets %d" % [deployer.cooldown, turrets.size()],
+		"target": "Holds: %s   E equal distance (again: swap)  R reset" % [held(0) if not turrets.is_empty() else "-"],
 		"damage": "A card A %s  B card B %s  last shot %.1f" % ["on" if card_a else "off", "on" if card_b else "off", last_shot],
 		"release": "left / right move the enemy 0.1 tile",
 	}

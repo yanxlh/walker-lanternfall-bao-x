@@ -1,0 +1,62 @@
+diff --git a/teach/starter/features/turrets/turret_brain.gd b/teach/starter/features/turrets/turret_brain.gd
+index 74c00d8..b302cb2 100644
+--- a/teach/starter/features/turrets/turret_brain.gd
++++ b/teach/starter/features/turrets/turret_brain.gd
+@@ -21,15 +21,29 @@ func tile_distance(a: Vector2, b: Vector2) -> float:
+ 
+ ## Exercise X2: the enemy this turret should target, or null (tutorial, X2).
+ func select_target(enemies: Array):
+-	return null
++	var best = null
++	for e in enemies:
++		if e.dead:
++			continue
++		var d := tile_distance(position, e.position)
++		if d > 6.0:
++			continue
++		if best == null or d <= tile_distance(position, best.position):
++			best = e
++	return best
+ 
+ ## Exercise X5: true when the turret should give up its target at this distance, in tiles (tutorial, X5).
+ func should_release_target(distance: float) -> bool:
+-	return false
++	return distance > 8.0
+ 
+ ## Exercise X3: the damage of one shot (tutorial, X3).
+ func calculate_damage(has_card_a: bool, has_card_b: bool) -> float:
+-	return 0.0
++	var bonus := 0.0
++	if has_card_a:
++		bonus += 0.2
++	if has_card_b:
++		bonus += 0.3
++	return 2.0 * (1.0 + bonus)
+ 
+ func aim_error() -> float:
+ 	if target == null:
+diff --git a/teach/starter/features/turrets/turret_deployer.gd b/teach/starter/features/turrets/turret_deployer.gd
+index 72a7dca..e9695de 100644
+--- a/teach/starter/features/turrets/turret_deployer.gd
++++ b/teach/starter/features/turrets/turret_deployer.gd
+@@ -12,7 +12,7 @@ var requested := false
+ 
+ ## Exercise X1: true only when a turret may be deployed now (tutorial, X1).
+ func can_deploy(alive: bool, unlocked: bool, active: int, cap: int) -> bool:
+-	return false
++	return alive and cooldown == 0 and active == 0
+ 
+ ## Once per tick, before the courier moves. Returns true when a turret is to be deployed on this tick.
+ func step(alive: bool, unlocked: bool, active: int, cap: int) -> bool:
+diff --git a/teach/starter/tests/check_target.gd b/teach/starter/tests/check_target.gd
+index 27eff68..21712e8 100644
+--- a/teach/starter/tests/check_target.gd
++++ b/teach/starter/tests/check_target.gd
+@@ -31,3 +31,7 @@ func run() -> void:
+ 	await setup([["outside", 7.0, 0.0]])
+ 	check("target-none-in-range-gives-no-target", scene.held(0) == "" and scene.state_of(0) == "Idle",
+ 		"The turret held a target although no enemy was within 6 tiles.", {"held": scene.held(0), "state": scene.state_of(0)})
++	await setup([["first", 4.0, 0.0], ["second", 4.0, 180.0]])
++	check("target-equal-distance-first-spawned", scene.held(0) == "first", "On equal distance the turret did not hold the enemy spawned first.", {"held": scene.held(0)})
++	await setup([["second", 4.0, 180.0], ["first", 4.0, 0.0]])
++	check("target-equal-distance-first-spawned-swapped", scene.held(0) == "second", "On equal distance the turret did not hold the enemy spawned first.", {"held": scene.held(0)})

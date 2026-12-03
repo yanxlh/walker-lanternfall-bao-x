@@ -1,0 +1,123 @@
+{
+  "checks": 12,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "A9-generated-assets-load",
+      "observed": {
+        "assets": 2,
+        "not_loaded": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E1-enter-alone-starts-the-current-courier",
+      "observed": {
+        "dx_in_40_ticks": 60.0,
+        "hp": 10,
+        "kind": "courier",
+        "turret_unlocked": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E1-current-courier-cannot-deploy-at-the-start",
+      "observed": {
+        "turrets": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E1-left-right-switch-and-show-weapon-and-specialty",
+      "observed": {
+        "lines": [
+          "MUSIC on  SFX on  [M/9/0]",
+          "LANTERNFALL",
+          "Survive the fog for 3:00",
+          "Move: WASD / arrows / left stick",
+          "Enter / A to start",
+          "<  Engineer  >   left / right to choose",
+          "Beam · Deploys turrets from the start (T) · 14 HP"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E1-enter-starts-the-courier-shown",
+      "observed": {
+        "kind": "engineer"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E2-engineer-deploys-on-tick-1",
+      "observed": {
+        "tick": 1,
+        "turrets": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E3-engineer-14-hp-and-72-px-per-second",
+      "observed": {
+        "dx_in_40_ticks": 48.0000190734863,
+        "hp": 14,
+        "max_hp": 14
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E2-engineer-plays-its-own-sheet-in-the-courier-cells",
+      "observed": {
+        "body_texture": "res://assets/art/engineer_sheet.png",
+        "sheet": "res://assets/art/engineer_sheet.png"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E1-restart-keeps-the-engineer",
+      "observed": {
+        "hp": 14,
+        "kind": "engineer"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E2-no-kit-and-no-dash-for-the-engineer",
+      "observed": {
+        "level_ups": 20,
+        "offers_with_kit_or_dash": [],
+        "offers_with_turret_cards": 12
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E2-engineer-keeps-the-beam",
+      "observed": {
+        "enemy_hp_lost": 4.0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "E3-speed-card-adds-to-each-couriers-own-speed",
+      "observed": {
+        "kind_levelups_speed": [
+          [
+            "courier",
+            1,
+            102.0
+          ],
+          [
+            "engineer",
+            1,
+            84.0
+          ]
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "engineer",
+  "utc": "2026-12-03T00:22:24"
+}

@@ -14,6 +14,7 @@ func run() -> void:
 	await shot_interval()
 	await damage_per_card()
 	await target_lost_in_cooldown()
+	await new_target_in_cooldown()
 	completed = true
 
 ## The render rate this run is pinned to: the median process delta is 1 / N under --fixed-fps N.
@@ -111,6 +112,17 @@ func target_lost_in_cooldown() -> void:
 	check("R6-target-lost-in-cooldown-then-idle-at-%dfps" % rate,
 		turret_at(9).get("target") == "A" and turret_at(10).get("target") == "" and column("state", 10, 45).count("Cooldown") == 36 and turret_at(46).get("state") == "Idle" and shots.size() == 1,
 		{"tick9": turret_at(9), "tick10": turret_at(10), "tick45": turret_at(45), "tick46": turret_at(46), "shots": _shot_rows()})
+
+## R6 (Revision 2): losing a target never resets or skips the cooldown, so a new target held during Cooldown, already
+## in the barrel's line, is fired at 45 ticks after the last shot and not before.
+func new_target_in_cooldown() -> void:
+	fresh()
+	enemy("A", at_tiles(3), "moth", 2.0)
+	enemy("B", at_tiles(5), "wraith", 9999.0)
+	await ticks(50)
+	check("R6-new-target-in-cooldown-fires-no-earlier-at-%dfps" % rate,
+		_shot_rows() == [[1, "A", 2.0], [46, "B", 2.0]] and turret_at(2).get("target") == "B" and turret_at(2).get("state") == "Cooldown",
+		{"shots": _shot_rows(), "tick2": turret_at(2)})
 
 func _shot_rows() -> Array:
 	return shots.map(func(s): return [s["tick"], s["target"], s["amount"]])
