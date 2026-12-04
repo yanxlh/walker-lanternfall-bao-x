@@ -1,20 +1,35 @@
-# Play check in the game (HUMAN CHECK, Bao)
+# Play check in the game, and the starter in the editor (HUMAN CHECK, Bao)
+
+Bao's own checks, 4 December 2026, on `4db9603` (the game code unchanged since `a103e85`). Bao's words, in English.
+Asked who did them, Bao answered: "I looked myself."
+
+## The starter (`teach/starter`)
+
+- The Godot 4.7.2 editor can open the project.
+- Run on its own, 1–4 enter the four scenes, and Esc returns.
+- K switches the Engineer between light and dark; E creates the equal-distance targets; A and B switch the cards' display.
+- No deploy, no lock, damage 0: as expected for the empty functions.
+- No script errors in the run log. Starting with F5 in the editor, moving with the arrow keys and the remaining keys
+  are not yet fully confirmed; the tool had intermittent input failures.
 
 ## Lamp-Head with turrets (`scripts/play-turrets.command`)
 
-**Seen (Bao, 4 December 2026):** "Entering the game through the launcher and pressing T, the turret appears at the
-character's feet, turns towards enemies and fires. After F5, the distance rings, the line to the target and the state
-name are visible."
-
-**Not yet recorded** (named by Bao as still to record):
-- whether the debug view stays clear with many enemies;
-- whether the HP bar and the flash are noticeable after a turret is hit;
-- whether movement, the dash, pause, level-up and restart are normal.
+- T deploys a turret at the character's feet; after the character moves, the turret stays where it was.
+- F5 shows the distance rings, the line to the target and the state; Idle and Cooldown were seen, and the turret's
+  facing changes with the target.
+- With many enemies, the state text and the lines are still readable.
+- Movement, pause / resume, choosing a level-up card, and R to restart after dying all worked when tried.
+- The dash's effect, and the turret's hit flash and small HP bar, are not yet reliably confirmed.
+- Found: long level-up card descriptions are cut off; Turret Mount's, for example, stops at "up to".
 
 ## The Engineer (the game's menu: right, then Enter)
 
-**Not yet recorded** (named by Bao as still to record):
-- whether the helmet, the work suit and the tools are easy to recognise;
-- whether T at the start deploys a turret;
-- whether the movement speed feels right, and whether the HP loss after a hit is clear;
-- any control or display problem.
+- Right on the menu selects the Engineer; in the game it shows 14/14 HP.
+- T deploys without first choosing a level-up card; the turret was seen in Track and Cooldown, and its HP going from 6
+  to 5.
+- The character moves normally, and the orange-yellow art is visible in the game; at the small size the details are
+  hard to make out.
+- The menu preview once showed a white square, but the character art in the game and on the level-up screen is
+  normal. Whether it happens again still needs checking.
+- Movement and the HP display are confirmed; that is not yet enough to judge the overall speed and how it feels to
+  survive.

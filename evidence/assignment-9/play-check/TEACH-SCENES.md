@@ -24,3 +24,5 @@ Engineer).
 Esc returned. The keys in every scene responded, with no script errors. The four functions are not written yet, so
 nothing can be deployed, no target is chosen, the damage is 0, or the target is not released: the expected unfinished
 behaviour."
+
+Bao's further notes on the starter, the same day, are in `GAME.md` ("The starter").

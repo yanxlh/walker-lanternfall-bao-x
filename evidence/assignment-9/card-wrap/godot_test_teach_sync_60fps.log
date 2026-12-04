@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS solution-turret_brain.gd-is-the-games {"game_bytes":3193,"solution_bytes":3193}
+PASS solution-turret_deployer.gd-is-the-games {"game_bytes":1159,"solution_bytes":1159}
+PASS solution-tuning-carries-the-games-turret-lines {"block_lines":20}
+PASS starter-differs-only-in-the-learners-functions {"found":{"calculate_damage":"return 0.0","can_deploy":"return false","select_target":"return null","should_release_target":"return false"}}
+PASS starter-learner-functions-are-stubs {"bodies":{"calculate_damage":"return 0.0","can_deploy":"return false","select_target":"return null","should_release_target":"return false"}}
+PASS starter-scenes-and-sandbox-are-the-solutions {"differing":[]}
+PASS exercise-checks-identical-in-both-projects {"checks":["check_base.gd","check_deploy.gd","check_target.gd","check_damage.gd","check_release.gd"]}
+teach_sync: 7 checks, 0 failures -> /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/godot/../evidence/teach_sync.json

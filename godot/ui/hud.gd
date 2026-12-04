@@ -168,7 +168,9 @@ func _draw_view() -> void:
 				view.draw_rect(r, INK, false, 2.0)
 				_text(r.position + Vector2(8, 22), "[%d]" % (i + 1), 12, INK)
 				_text(r.position + Vector2(8, 60), session.prog.card_title(session.offered[i]), 13, INK, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 16)
-				_text(r.position + Vector2(8, 90), t[1], 10, INK, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 16)
+				# Wrapped to the card's width (Assignment 9): seven descriptions are wider than one line.
+				view.draw_multiline_string(ThemeDB.fallback_font, r.position + Vector2(8, 90), t[1], HORIZONTAL_ALIGNMENT_LEFT,
+					r.size.x - 16, 10, -1, INK)
 			_pose("levelup", LEVELUP_PORTRAIT_RECT)
 		GameState.PAUSED:
 			view.draw_rect(Rect2(0, 0, W, H), Color(INK, 0.6))

@@ -1132,10 +1132,22 @@ losing a held lock near the 6-tile edge. All as expected.
 responded, with no script errors; the four unwritten functions behave as expected for unfinished work (no deploy, no
 target, damage 0, no release). Quoted in `TEACH-SCENES.md`.
 
-**Play in the game (Bao, 4 December, partial):** with the launcher, T placed the turret at the Lamp-Head's feet, and it
-turned towards enemies and fired; F5 showed the distance rings, the line to the target and the state name
-(`evidence/assignment-9/play-check/GAME.md`). Still to record: the debug view over many enemies, the HP bar and flash
-after a hit, the earlier features (movement, dash, pause, level-up, restart), and everything about the Engineer.
+**Play in the game (Bao, 4 December; `evidence/assignment-9/play-check/GAME.md`):** with the launcher, T placed the
+turret at the Lamp-Head's feet, and it stayed there when the character moved; it turned towards enemies and fired; F5
+showed the rings, the line and the state (Idle and Cooldown seen); with many enemies the text and lines were still
+readable; movement, pause, a level-up choice and R after dying worked. Not yet reliably confirmed: the dash's effect,
+the turret's hit flash and HP bar. The Engineer: chosen with right on the menu, 14/14 HP, T deployed without a card,
+the turret seen in Track and Cooldown and its HP going from 6 to 5, moves normally; its art is visible, but its details
+are hard to make out at the small size. Found by Bao: long level-up card descriptions are cut off (Turret Mount's stops
+at "up to"); once, a white square in the menu's Engineer preview, not yet reproduced. On the starter: menu, scenes, Esc
+and K, E, A, B worked, no script errors; F5 in the editor, the arrow keys and the other keys not yet fully confirmed
+(the tool had intermittent input failures).
+
+**Inspect and revise, card descriptions:** measured with the fallback font at the cards' 10 px size, 7 of the 17
+descriptions are wider than the card's 159 px: Turret Kit (167 px) and Turret Mount (164 px), and, from Assignments 2 and
+7, Long Wick (189), Lamp-Moths (230), Hotter Flame (174), Sunflare Lighthouse (238) and Courier's Dash (321). They have
+been cut off since Assignment 2; Bao's play check is the first record of it. Bao chose to wrap the descriptions on the
+card (below).
 
 **Tutorial changes in response to the walkthrough (Bao's text, 4 December):**
 - importing through the Project Manager, with the terminal commands marked as macOS;
@@ -1148,3 +1160,10 @@ after a hit, the earlier features (movement, dash, pause, level-up, restart), an
 
 This answers four of the walkthrough's five points. The fifth, the target scene's missing equal-distance pair, was
 fixed in the sandbox (`a103e85`).
+
+The fix: `hud.gd` draws a card's description with `draw_multiline_string()` at the card's text width (159 px) instead
+of one clipped line; the card texts are unchanged. New check `hud-card-descriptions-fit-when-wrapped` in
+`test_engineer.gd`: every description, wrapped at 159 px and size 10, fits in the 90 px below the title (the widest one
+on a single line measures 321 px). The check measures the text, not the drawing; a headless run draws nothing, so the
+wrapped cards on screen are still for Bao to see. All 33 game runs exit 0 with the earlier 23 at baseline counts
+(`evidence/assignment-9/card-wrap/RUN.txt`); `test_engineer` 13 checks.

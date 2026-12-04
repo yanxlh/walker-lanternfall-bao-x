@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS D1-off-at-start-and-F5-turns-it-on {"off_at_start":true,"on_after_press":true}
+PASS D1-label-shows-the-state-and-hp-each-tick {"first":[1,"Track  HP 6","(-500.0, 96.0)","Track",6],"mismatch":[]}
+PASS D1-line-ends-on-the-held-target {"tick1_line_end":"(-500.0, 96.0)"}
+PASS D1-no-line-once-the-target-is-gone {"first_after":[22,"Cooldown  HP 6",null,"Cooldown",6],"kill_tick":21,"rows_after":9}
+PASS D1-second-press-turns-it-off-and-a-new-run-starts-off {"after_restart":false,"off_after_second":true}
+turret_debug: 5 checks, 0 failures -> /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/godot/../evidence/turret_debug.json
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

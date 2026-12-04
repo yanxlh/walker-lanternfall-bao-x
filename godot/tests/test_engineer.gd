@@ -23,6 +23,7 @@ func run() -> void:
 	await engineer_pool()
 	await engineer_keeps_the_beam()
 	await speed_card_builds_on_the_couriers_speed()
+	card_text_fits_wrapped()
 	completed = true
 
 ## A new main scene on its MENU screen, the same switches as setup_game().
@@ -134,6 +135,20 @@ func engineer_keeps_the_beam() -> void:
 	e.hp = 9999.0
 	await ticks(90)
 	check("E2-engineer-keeps-the-beam", game.player.kind == "engineer" and e.hp < 9999.0 and game.turrets.is_empty(), {"enemy_hp_lost": 9999.0 - e.hp})
+
+## Every level-up card's description, wrapped to the card's text width as the HUD draws it (159 px at size 10), fits
+## in the card below the title (90 px of the card's 190). Bao's play check found them cut off on one line.
+func card_text_fits_wrapped() -> void:
+	const Progression = preload("res://features/progression/progression.gd")
+	var font := ThemeDB.fallback_font
+	var too_big := {}
+	var widest := 0.0
+	for card in Progression.CARD_TEXT:
+		var size := font.get_multiline_string_size(Progression.CARD_TEXT[card][1], HORIZONTAL_ALIGNMENT_LEFT, 159.0, 10)
+		widest = maxf(widest, font.get_string_size(Progression.CARD_TEXT[card][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
+		if size.x > 159.0 or size.y > 90.0:
+			too_big[card] = size
+	check("hud-card-descriptions-fit-when-wrapped", too_big.is_empty() and widest > 159.0, {"too_big": too_big, "widest_one_line_px": widest})
 
 ## E3: Light Boots adds 12 px/s to each courier's own speed.
 func speed_card_builds_on_the_couriers_speed() -> void:
