@@ -98,7 +98,9 @@ Three turrets in the worst case take about 0.2 ms of a 16.7 ms frame, about 1.2%
 ## 3. Predicted learner challenges, and what has been observed
 
 Bao's four predictions (CHANGE-BRIEF), set beside what the checks do with each mistake and what has been seen so far.
-The tryout column stays empty until a real person has worked an exercise.
+The tryout column stays empty until a real person has worked an exercise. As of 4 December, none has: "I have not
+completed an independent learner tryout, so the predicted mistakes and claims about teaching effectiveness remain
+predictions." (Bao, FRICTIONAL)
 
 | # | Prediction (Bao) | What the check does with it | Fresh-clone walkthrough (agent, no learner) | Tryout (a real person) | Matches? | Change made |
 |---|---|---|---|---|---|---|

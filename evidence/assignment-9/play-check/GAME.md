@@ -46,3 +46,9 @@ Asked who did them, Bao answered: "I looked myself."
 
 The white square was then reproduced from the terminal and fixed; see TEST-REPORT ("Inspect and revise, the menu
 preview") and `evidence/assignment-9/menu-white-square/`.
+
+## After the fixes (Bao, 4 December 2026, in FRICTIONAL)
+
+"After the fixes, the descriptions I checked wrapped inside their cards, and the Engineer preview displayed its
+sprite." The dash's brief effects and the turret's hit flash stay unconfirmed: "I am leaving those visual checks
+incomplete."

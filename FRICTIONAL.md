@@ -529,3 +529,22 @@ This work made me realise that passing tests does not mean an animation is clear
 - Baseline before any change: 23 runs, all exit 0, every count the same as A7's r2 run. The A9 wrapper, which takes the project path from `GODOT_PROJECT`, gave the same counts.
 - I reviewed the agent's CLAUDE.md draft (`344501c`): "Reviewed it, no problems."
 - Trace: `8b43477` brief · `c82e09b` baseline · `4f00293` wrapper · `344501c` CLAUDE.md draft.
+
+## 2026-12-01 (Tue) to 2026-12-04 (Fri) — building, the art, the tutorial and the checks
+
+- Before the first build step I settled three points (brief Revision 1): a shot hits on the tick it is fired; the two damage cards appear only once deploying is unlocked; the Engineer gets no dash card.
+- I approved each build step before it was made: the turret and its debug view, the cards and deploying, the post office screen and the Engineer, the cost measurement, the art.
+- Art: I allowed the download of Python 3.12 to bring the local FLUX environment back. Of the candidates I chose turret seed 7 and, for the Engineer, "All s23."; on the sunflare pose: "Use the one from the chosen seed."
+- I chose the MIT licence for `teach/`.
+- I wrote the tutorial. The first draft described a guard with patrol and line of sight; I rewrote it for the turret project, then added what the walkthrough showed was missing (importing, `can_deploy()`'s parameters, the constants, R6, the card names, the challenge, the new keys).
+- On R6 (brief Revision 2): a target lost during Cooldown leaves the cooldown to run out; losing a target never resets or skips it. I named the damage cards Reinforced Ammo and Overload Core.
+- Play checks: the four solution scenes ("Tried it, no problems."), the starter in the editor, and the game. I found that long card descriptions were cut off and that the Engineer's menu preview was a white square; both were fixed and I looked again.
+- Trace: `9df3769` Revision 1 · `b7d4b56`, `2de5156`, `3a00955`, `96c8bc4`, `98a762f` build steps · `d791567` teach · `126e02c` skeleton · `31a04da` my tutorial · `a103e85` walkthrough, Revision 2 · `52562a1`, `4db9603`, `0eb739c`, `0400459` play checks and fixes.
+
+## 2026-12-04 (Fri) — Assignment 9: closing
+
+The main difficulty in A9 was keeping the tutorial aligned with the game. The early draft described a guard with patrol and line-of-sight rules, but my project uses a stationary turret. The final exercises follow the actual deploy, target, damage and release functions. I also made the cooldown rule explicit: losing a target does not let the turret skip its remaining cooldown.
+
+The visual walkthrough caught problems that passing logic checks did not reveal. Long upgrade descriptions were cut off, and the Engineer's menu preview appeared as a white square. After the fixes, the descriptions I checked wrapped inside their cards, and the Engineer preview displayed its sprite. The turret's small health bar was visible, but became harder to read among enemies and effects. Dash movement worked, while the brief dash effects and turret hit flashing were not reliably captured, so I am leaving those visual checks incomplete.
+
+The automated checks and agent walkthrough show that the implementation can run and that the tested rules behave as expected. They do not show whether another student can learn from the tutorial without help. I have not completed an independent learner tryout, so the predicted mistakes and claims about teaching effectiveness remain predictions.

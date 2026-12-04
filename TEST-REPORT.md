@@ -1182,3 +1182,9 @@ the HUD holds `engineer_portrait` from `setup()`. After it, 0% of the box is whi
 (`…/after/menu-engineer.png`). New check `hud-holds-the-engineer-preview-it-draws` (`test_engineer`, now 14): no HUD
 drawing function loads a texture, and the preview is held. Against the old `hud.gd` it fails on that assertion and
 names the line.
+
+**After the fixes (Bao, FRICTIONAL, 4 December):** "the descriptions I checked wrapped inside their cards, and the
+Engineer preview displayed its sprite." Left incomplete by Bao: the dash's brief effects and the turret's hit flash.
+
+**Tryout:** none so far. Bao: "I have not completed an independent learner tryout, so the predicted mistakes and claims
+about teaching effectiveness remain predictions."
