@@ -1117,3 +1117,22 @@ identical in both projects. A one-off probe confirmed them; it was not kept. The
 | All game runs | `evidence/assignment-9/revision2/RUN.txt` | 33 runs, all exit 0; the 23 earlier runs give the baseline counts; `test_turret_timing` 13 checks at each rate |
 | Teach runs | `evidence/assignment-9/revision2/teach/RUN.txt` | 8 runs as required (solution pass, starter fail on assertions, no script error) |
 | Mutations | `evidence/assignment-9/mutations/mutations.json` | 38 of 39 caught on assertions; not caught: the equivalent `is_instance_valid()` mutation |
+
+### HUMAN CHECK — the teaching scenes, and the tutorial changed after the walkthrough (4 December)
+
+**Play check (Bao), `teach/solution` at `a103e85`:** the four scenes (deploy, target with the equal-distance pair,
+damage, release), following Bao's procedure in `evidence/assignment-9/play-check/TEACH-SCENES.md`. Bao: "Tried it, no
+problems." Asked which checks this covered, Bao chose only the four solution scenes. The starter in the editor and play
+in the game have not been checked by a person yet.
+
+**Tutorial changes in response to the walkthrough (Bao's text, 4 December):**
+- importing through the Project Manager, with the terminal commands marked as macOS;
+- what `can_deploy()`'s four parameters mean, and why the exercise checks three conditions;
+- where the constants are (`features/tuning.gd`);
+- the R6 rule in the state-machine section;
+- the damage cards' names;
+- the challenge done in the learner's own starter copy, where the check files are expected to differ;
+- the keys X, E and R in the key table.
+
+This answers four of the walkthrough's five points. The fifth, the target scene's missing equal-distance pair, was
+fixed in the sandbox (`a103e85`).

@@ -11,4 +11,8 @@ Godot 4.7 editor, press F5, then 1–4 for a scene and Esc for the menu. Nothing
 | damage (3) | A and B switch the cards; "last shot" shows the damage | 2, 2.4, 2.6 and 3 | | | |
 | release (4) | left and right move the enemy 0.1 tile; cross the boundaries | it keeps the target up to and at 8.0 tiles and lets go beyond 8 on the next step; it does not start tracking again until the enemy is within 6 tiles | | | |
 
-Date, revision and Bao's words go here once the check has been done.
+## Result
+
+**4 December 2026, Bao, `teach/solution` at `a103e85`:** Bao looked at the four scenes and said: "Tried it, no problems."
+That covers the four `teach/solution` scenes only, so the per-scene columns above were left empty. Not covered by it:
+the starter in the editor, and play in the game itself (Lamp-Head with turrets, the Engineer).

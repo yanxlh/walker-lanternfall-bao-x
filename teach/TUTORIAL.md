@@ -20,7 +20,10 @@ The learning objectives, in full:
 
 ## 2. What you see when the starter opens
 
-Run everything from the repository's root folder. Each project needs one import after you clone it:
+Run everything from the repository's root folder. Each project needs one import after you clone it.
+
+**Importing:** in the Godot 4.7 Project Manager, choose Import and open the project's `project.godot`. The commands
+below do the same from a terminal, on macOS:
 
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path teach/starter --import --quit
@@ -36,8 +39,8 @@ When the starter opens, it shows a menu. Press 1–4 to enter the four exercise 
 
 | Key | Scene | What to do |
 |---|---|---|
-| 1 | deploy | Use T and K to test deploying; watch the deploy result and the status display |
-| 2 | target | Watch which target the turret chooses |
+| 1 | deploy | Use T and K to test deploying; watch the deploy result and the status display. X removes the turret |
+| 2 | target | Watch which target the turret chooses. E creates two targets at equal distance and switches their spawn order; R restores the starting targets |
 | 3 | damage | Use A and B to switch the two cards; watch the damage change |
 | 4 | release | Use the left and right arrow keys to change the distance; watch when the turret keeps or gives up its target |
 
@@ -52,6 +55,10 @@ The turret in this project has four states:
 - **Track:** following the target and turning towards it.
 - **Fire:** firing.
 - **Cooldown:** waiting for the attack cooldown to end.
+
+**R6:** when the target is lost during Cooldown, the target is cleared at once, but the cooldown still runs to its end;
+only if there is still no target then does the turret return to Idle. Acquiring a target again in that time cannot
+make it fire early.
 
 Switching is decided by conditions such as whether the target is valid, the distance, the turning and the attack
 cooldown. This project has no line-of-sight condition.
@@ -130,6 +137,9 @@ The files (the same paths in `teach/starter/` and `teach/solution/`):
 
 Every check prints one PASS or FAIL line per assertion, and a hint under each FAIL.
 
+**Where the constants are:** distances use `TURRET_ACQUIRE_TILES` and `TURRET_RELEASE_TILES`; damage uses
+`TURRET_BASE_DAMAGE`, `TURRET_CARD_A_BONUS` and `TURRET_CARD_B_BONUS`, all in `features/tuning.gd`.
+
 ## 6. X1: deciding whether the Engineer can deploy
 
 The Engineer can deploy only when all of these hold at once:
@@ -137,6 +147,11 @@ The Engineer can deploy only when all of these hold at once:
 - the Engineer is alive;
 - the deploy cooldown is over;
 - there is no turret on the field.
+
+**The deploy parameters:** `alive` means the Engineer is alive, `unlocked` that the Turret Kit is unlocked, `active` is
+the number of turrets already on the field, and `cap` the maximum number. `cooldown` is the deployer's own field. In
+the teaching scenes deploying is unlocked and the cap is 1, so the exercise checks the three conditions that can
+change.
 
 File: `teach/starter/features/turrets/turret_deployer.gd`. Steps:
 
@@ -178,7 +193,8 @@ and the equal-distance case.
 
 ## 8. X3: calculating the damage
 
-The turret's base damage is 2. The two cards add 20% and 30%, and the bonuses add together.
+The turret's base damage is 2. The two cards add 20% and 30%, and the bonuses add together. Card A is Reinforced
+Ammo and adds 20%; card B is Overload Core and adds 30%.
 
 | Cards | Damage |
 |---|---|
@@ -269,6 +285,10 @@ Add one case to the repository's existing X2 check:
    implementation.
 
 This challenge covers the R3 rule that the current X2 check does not.
+
+Add the equal-distance check in your own copy of the starter. Afterwards, that check file differs from the
+solution's, as expected; the original checks and the new ones should all pass. The repository's assertion that the
+check files are identical does not apply to your modified copy.
 
 ## 12. Watching it in play
 
