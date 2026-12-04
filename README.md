@@ -1,6 +1,6 @@
 # walker-lanternfall-bao-x — Lanternfall
 
-**CSYE 7270 · Assignments 2, 3, 5, 6, 7 and 8 · Bao Xing**
+**CSYE 7270 · Assignments 2, 3, 5, 6, 7, 8 and 9 · Bao Xing**
 
 A lamp-headed courier is trapped in a fog-bound midnight market, and the light on his shoulders is his only weapon. Keep moving, grow the light, and survive three minutes until the fog lifts.
 
@@ -282,3 +282,85 @@ Frame strips (Bao runs them): `scripts/capture-strip.command watch dash`, `scrip
 ## Assignment 8 — final project pitch film (23 November 2026)
 
 The pitch for the final project, **Lanternfall: First Delivery**, is in [`pitch/`](pitch/): the film's README with the link and checksum, [PROJECT-BRIEF.md](pitch/PROJECT-BRIEF.md) (the seven answers, what exists today and what will exist), the beat sheet, the build prompt, sources, gate reports and FRICTIONAL. `godot/` is unchanged from tag `a7`.
+
+## Assignment 9 — teach one game-AI technique (30 November – 4 December 2026)
+
+Engine and renderer as above: Godot 4.7.2, GL Compatibility; built on this repository after `a8` (branch
+`assignment-9`). The machine these runs were made on reports itself as a MacBook Air, Apple M4, 16 GB (`system_profiler`).
+
+**What it adds**
+
+- **Turrets with a finite state machine**, a character the player does not control: Idle, Track, Fire and Cooldown.
+  - A turret picks the nearest living enemy within 6 tiles (1 tile = 24 px) and keeps it until it dies or goes beyond
+    8 tiles (hysteresis).
+  - It turns at most 4° per tick, fires when within 6°, and waits 45 ticks between shots.
+  - Its shots deal 2, plus 20% and 30% with the cards Reinforced Ammo and Overload Core (added together).
+  - It has 6 HP and loses them to touching enemies.
+  - It decides once per simulation tick, only while the run is PLAYING.
+  - The logic is `godot/features/turrets/turret_brain.gd`; deploying is `turret_deployer.gd`.
+- **Deploying with T:**
+  - The Lamp-Head unlocks it with the Turret Kit card.
+  - It needs the courier alive, 300 ticks since the last deploy, and fewer turrets than the cap.
+  - The cap starts at 1 and rises to 3 with Turret Mount cards.
+- **The Engineer**, a second courier chosen on the post office screen (left / right on the menu, Enter starts; the
+  Lamp-Head is the default). 14 HP, 72 px/s, deploys from the first tick, keeps the Beam, and never sees the Turret Kit
+  or the dash card. Its sprite sheet and the turret's sprite are new FLUX.1-schnell art (`ASSET-LOG.md`, ART-PC-02 and
+  ART-TU-01, Bao's picks).
+- **F5, the turret debug view:** each turret's 6-tile and 8-tile rings, a line to its target, its state and HP. It is
+  off at the start of every run.
+- **The teaching package in [`teach/`](teach/):**
+  - two standalone Godot projects, `teach/starter/` and `teach/solution/` (greybox, MIT licence);
+  - four exercise checks;
+  - [the tutorial](teach/TUTORIAL.md) (Bao's), [the debugging guide](teach/DEBUGGING.md) and
+    [the report](teach/REPORT.md).
+
+**Run it**
+
+- Play: start the game as above; on the menu, right then Enter plays the Engineer.
+- Try turrets as the Lamp-Head straight away: `scripts/play-turrets.command` (the Turret Kit is taken at the start of
+  every run), or `scripts/play-turrets.command 2` to start with two Turret Mount cards.
+- The tutorial: open `teach/starter/project.godot` in Godot 4.7 and follow [teach/TUTORIAL.md](teach/TUTORIAL.md).
+
+**Controls added**
+
+| Action | Keyboard |
+|---|---|
+| Choose the courier on the menu | ← → (or A / D) |
+| Deploy a turret | T |
+| Show the turret debug view | F5 |
+
+**Checks** (all through `scripts/run-test.sh`, which takes the project from `GODOT_PROJECT`; results in the A9 section
+of [TEST-REPORT.md](TEST-REPORT.md))
+
+```bash
+./scripts/run-all-a9.sh      # all 33 game runs: the 23 earlier ones and the turret, deploy, Engineer and sync suites
+./scripts/run-teach-a9.sh    # the four exercise checks: pass on teach/solution, fail on teach/starter on assertions
+./scripts/cost-turrets.sh    # the turrets' CPU cost, Assignment 6's method
+python3 -I scripts/mutation-a9.py evidence/assignment-9/mutations/mutations.json
+python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-answers.json
+```
+
+**Read**
+
+[CHANGE-BRIEF.md](CHANGE-BRIEF.md) (the A9 contract and its revisions), [CLAUDE.md](CLAUDE.md),
+[teach/TUTORIAL.md](teach/TUTORIAL.md), [teach/DEBUGGING.md](teach/DEBUGGING.md), [teach/REPORT.md](teach/REPORT.md),
+[TEST-REPORT.md](TEST-REPORT.md), [SOURCES.md](SOURCES.md), [ASSET-LOG.md](ASSET-LOG.md), [FRICTIONAL.md](FRICTIONAL.md).
+
+**Film:** not yet made.
+
+**Known limitations**
+
+- A turret with no target scans every enemy every tick; that is its most expensive state, about 68 µs per turret per
+  tick with 220 enemies on this machine. That is within the 100 µs budget, but twice the cost of a turret that holds a
+  target. There is no spatial partitioning.
+- Shots hit on the tick they are fired (Bao's choice, brief Revision 1): there is no projectile, and a shot cannot miss.
+- The 8-tile release ring (192 px) is wider than half the view's height (180 px), so in the debug view it can run off
+  the screen.
+- At game size, the Engineer's details are hard to make out (Bao's play check).
+- The turret's HP bar is visible but small, and easily hidden in a crowded fight; its hit flash, and the dash's short
+  motion and trail, were not reliably seen in Bao's play check.
+- The new cards change which cards a seeded run is offered. The earlier suites still pass with their counts, but some
+  of the values they record have changed.
+- "Turret Kit" and "Turret Mount" are working names. There is no turret sound.
+- The X2 exercise check does not test the equal-distance rule; the tutorial's challenge adds that check.
+- Until the tryout with a real person is done, every claim about how well the teaching works is a prediction.

@@ -33,3 +33,16 @@ Asked who did them, Bao answered: "I looked myself."
   normal. Whether it happens again still needs checking.
 - Movement and the HP display are confirmed; that is not yet enough to judge the overall speed and how it feels to
   survive.
+
+## Second look (Bao, 4 December 2026, after the card wrap `0eb739c`)
+
+| Item | What Bao saw |
+|---|---|
+| Card wrap | The long descriptions of Hotter Flame, Beam: Long Wick and Lamp-Moths split cleanly into two lines, with nothing cut off, overlapping or running out of the card. |
+| The dash | With the launcher that unlocks the dash, Space gives a clearly fast displacement; the short motion and the trail could not be caught reliably, so whether its look is clear enough cannot be confirmed yet. |
+| Turret HP bar | HP went from 6 to 5; with the debug view off, the small orange bar at the bottom is still visible, but in a crowded fight it is small and easily hidden by enemies and effects. |
+| Turret hit flash | A hit happened, but the light–dark alternation was not reliably caught; it cannot be written down as "the flash is clear". |
+| The Engineer's menu preview | The white square came back, and was still there after switching couriers back and forth; the Engineer's art in the game and on the level-up screen is normal. |
+
+The white square was then reproduced from the terminal and fixed; see TEST-REPORT ("Inspect and revise, the menu
+preview") and `evidence/assignment-9/menu-white-square/`.

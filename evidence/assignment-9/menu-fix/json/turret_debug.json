@@ -1,0 +1,61 @@
+{
+  "checks": 5,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "results": [
+    {
+      "id": "D1-off-at-start-and-F5-turns-it-on",
+      "observed": {
+        "off_at_start": true,
+        "on_after_press": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D1-label-shows-the-state-and-hp-each-tick",
+      "observed": {
+        "first": [
+          1,
+          "Track  HP 6",
+          "(-500.0, 96.0)",
+          "Track",
+          6
+        ],
+        "mismatch": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D1-line-ends-on-the-held-target",
+      "observed": {
+        "tick1_line_end": "(-500.0, 96.0)"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D1-no-line-once-the-target-is-gone",
+      "observed": {
+        "first_after": [
+          22,
+          "Cooldown  HP 6",
+          null,
+          "Cooldown",
+          6
+        ],
+        "kill_tick": 21,
+        "rows_after": 9
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D1-second-press-turns-it-off-and-a-new-run-starts-off",
+      "observed": {
+        "after_restart": false,
+        "off_after_second": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "suite": "turret_debug",
+  "utc": "2026-12-04T17:30:18"
+}

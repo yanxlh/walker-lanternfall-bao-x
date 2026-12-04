@@ -24,6 +24,7 @@ func run() -> void:
 	await engineer_keeps_the_beam()
 	await speed_card_builds_on_the_couriers_speed()
 	card_text_fits_wrapped()
+	hud_holds_what_it_draws()
 	completed = true
 
 ## A new main scene on its MENU screen, the same switches as setup_game().
@@ -149,6 +150,21 @@ func card_text_fits_wrapped() -> void:
 		if size.x > 159.0 or size.y > 90.0:
 			too_big[card] = size
 	check("hud-card-descriptions-fit-when-wrapped", too_big.is_empty() and widest > 159.0, {"too_big": too_big, "widest_one_line_px": widest})
+
+## The post office's Engineer preview drew a white square (Bao's play check): the texture was loaded inside _draw() and
+## freed before it was rendered. The HUD now holds both previews, and no drawing function of the HUD loads a texture.
+func hud_holds_what_it_draws() -> void:
+	var src := FileAccess.get_file_as_string("res://ui/hud.gd")
+	var loads_in_draw := []
+	var current := ""
+	for line in src.split("\n"):
+		if line.begins_with("func "):
+			current = line.trim_prefix("func ").split("(")[0]
+		elif current in ["_draw_view", "_pose", "_engineer_greybox", "_text"] and "Art.texture(" in line.split("#")[0]:
+			loads_in_draw.append(current + ": " + line.strip_edges())
+	var held = game.hud.get("engineer_portrait")
+	check("hud-holds-the-engineer-preview-it-draws", loads_in_draw.is_empty() and held != null and held.resource_path == "res://assets/art/engineer_sheet.png",
+		{"texture_loads_in_draw_functions": loads_in_draw, "held": held.resource_path if held else null})
 
 ## E3: Light Boots adds 12 px/s to each courier's own speed.
 func speed_card_builds_on_the_couriers_speed() -> void:

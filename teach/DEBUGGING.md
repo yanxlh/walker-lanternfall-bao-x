@@ -111,6 +111,23 @@ SCRIPT ERROR: Stack overflow. Check for infinite recursion in your script.
 
 **Fix.** That one line restored to `send_key(KEY_ENTER)`. Read a bulk replacement before running it.
 
+### A white square instead of the Engineer on the menu
+
+**Symptom.** On the post office screen, the Engineer's preview was a white square. It stayed after switching couriers
+back and forth; in the game and on the level-up screen the Engineer's art was normal. Bao found it in a play check.
+
+**What showed it.** A windowed capture of the menu (`godot/tests/capture_menu_couriers.gd`): the 96 px preview box was
+100% white pixels with the Engineer selected (`evidence/assignment-9/menu-white-square/before/menu-engineer.png`).
+
+**Cause.** `hud.gd` drew the preview with `Art.texture(...)` called inside `_draw_view()`. Nothing kept the loaded
+texture, so it was freed before the frame was rendered, and the draw used a texture that no longer existed. The
+courier's sheet never showed the problem because the HUD always held it in `portrait`; in play, `player.sheet` holds
+the Engineer's.
+
+**Fix.** The HUD loads the Engineer's sheet once in `setup()` and holds it in `engineer_portrait`. The check
+`hud-holds-the-engineer-preview-it-draws` fails if any HUD drawing function loads a texture. Lesson: in `_draw()`,
+draw only textures that something holds.
+
 ## In the tools
 
 ### Restoring the evidence files overwrote a result

@@ -1167,3 +1167,18 @@ of one clipped line; the card texts are unchanged. New check `hud-card-descripti
 on a single line measures 321 px). The check measures the text, not the drawing; a headless run draws nothing, so the
 wrapped cards on screen are still for Bao to see. All 33 game runs exit 0 with the earlier 23 at baseline counts
 (`evidence/assignment-9/card-wrap/RUN.txt`); `test_engineer` 13 checks.
+
+**Second look (Bao, 4 December; `GAME.md`):** the wrapped cards (Hotter Flame, Long Wick, Lamp-Moths) show in full on
+two lines; the dash's fast move is clear, its short motion and trail not yet judged; the turret's HP bar is visible
+with the debug view off but small and easily hidden in a crowded fight; the hit flash was not reliably seen; the white
+square in the menu's Engineer preview came back, even after switching couriers.
+
+**Inspect and revise, the menu preview:** a windowed capture of the post office screen
+(`godot/tests/capture_menu_couriers.gd`) reproduced it: the preview box was 100% white pixels with the Engineer
+selected (`evidence/assignment-9/menu-white-square/before/menu-engineer.png`). The cause: `hud.gd` loaded the
+Engineer's sheet inside `_draw_view()` and kept no reference to it, so the texture was freed before the frame was
+rendered. The courier's sheet was always held by `portrait`, and in play `player.sheet` holds the Engineer's. The fix:
+the HUD holds `engineer_portrait` from `setup()`. After it, 0% of the box is white
+(`…/after/menu-engineer.png`). New check `hud-holds-the-engineer-preview-it-draws` (`test_engineer`, now 14): no HUD
+drawing function loads a texture, and the preview is held. Against the old `hud.gd` it fails on that assertion and
+names the line.

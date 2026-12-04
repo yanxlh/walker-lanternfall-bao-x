@@ -20,6 +20,9 @@ var session
 var view: Control
 var card_cursor := 0
 var portrait: Texture2D
+## Held for the post office screen: a texture loaded inside _draw() and not kept is freed before it is rendered,
+## and draws as a white square (Bao's play check, 4 December 2026).
+var engineer_portrait: Texture2D
 var _lines := PackedStringArray()
 
 func setup(s) -> void:
@@ -31,6 +34,7 @@ func setup(s) -> void:
 	add_child(view)
 	view.draw.connect(_draw_view)
 	portrait = Art.texture(Art.PC_SHEET)
+	engineer_portrait = Art.texture(Art.ENGINEER_SHEET)
 	s.state.changed.connect(_on_state_changed)
 
 func _on_state_changed(_from: int, to: int) -> void:
@@ -134,7 +138,7 @@ func _draw_view() -> void:
 	_text(Vector2(0, 14), l[0], 9, MIST, HORIZONTAL_ALIGNMENT_RIGHT, W - 6)
 	if st == GameState.MENU:
 		view.draw_rect(Rect2(0, 0, W, H), Color(INK, 0.55))
-		_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96), Art.texture(Art.PC_SHEET if session.courier_kind == "courier" else Art.ENGINEER_SHEET))
+		_pose("turn_front", Rect2(W / 2 - 48, 70, 96, 96), portrait if session.courier_kind == "courier" else engineer_portrait)
 		_text(Vector2(0, 200), l[1], 32, GOLD, HORIZONTAL_ALIGNMENT_CENTER, W)
 		_text(Vector2(0, 222), l[2], 12, CREAM, HORIZONTAL_ALIGNMENT_CENTER, W)
 		_text(Vector2(0, 240), l[3], 10, MIST, HORIZONTAL_ALIGNMENT_CENTER, W)
