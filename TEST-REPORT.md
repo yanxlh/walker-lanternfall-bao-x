@@ -1122,8 +1122,20 @@ identical in both projects. A one-off probe confirmed them; it was not kept. The
 
 **Play check (Bao), `teach/solution` at `a103e85`:** the four scenes (deploy, target with the equal-distance pair,
 damage, release), following Bao's procedure in `evidence/assignment-9/play-check/TEACH-SCENES.md`. Bao: "Tried it, no
-problems." Asked which checks this covered, Bao chose only the four solution scenes. The starter in the editor and play
-in the game have not been checked by a person yet.
+problems." Asked which checks this covered, Bao chose only the four solution scenes, then described each one (quoted in
+that file): deploy refused T unless all three conditions held, and K and X worked; target held "near", then the enemy
+spawned first in both orders of the equal-distance pair; damage showed 2, 2.4, 2.6 and 3 at the next shot; release
+kept the target at 8.0 tiles, released it beyond 8, locked on again within 6 tiles (6 included), and did not keep
+losing a held lock near the 6-tile edge. All as expected.
+
+**The starter in the editor (Bao, 4 December):** the menu, the four scenes and Esc worked, every scene's keys
+responded, with no script errors; the four unwritten functions behave as expected for unfinished work (no deploy, no
+target, damage 0, no release). Quoted in `TEACH-SCENES.md`.
+
+**Play in the game (Bao, 4 December, partial):** with the launcher, T placed the turret at the Lamp-Head's feet, and it
+turned towards enemies and fired; F5 showed the distance rings, the line to the target and the state name
+(`evidence/assignment-9/play-check/GAME.md`). Still to record: the debug view over many enemies, the HP bar and flash
+after a hit, the earlier features (movement, dash, pause, level-up, restart), and everything about the Engineer.
 
 **Tutorial changes in response to the walkthrough (Bao's text, 4 December):**
 - importing through the Project Manager, with the terminal commands marked as macOS;
