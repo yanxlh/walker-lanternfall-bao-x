@@ -1,0 +1,1982 @@
+{
+  "metadata": {
+    "title": "Lanternfall: Teaching the Turret",
+    "slug": "claude-liam-walker-lanternfall-bao-x-turret-walkthrough",
+    "topic": "WALKER · GODOT GAME AI",
+    "kind": "godot-waikthrough",
+    "modifier": "walker",
+    "playlist": "CSYE 7270",
+    "brand": "claude-liam",
+    "audience": "CSYE 7270 classmates and instructors",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "fit": "contain",
+    "captions": false,
+    "channel_title": "",
+    "channel": "@NikBearBrown",
+    "folderLabel": "@NikBearBrown",
+    "channel_title_note": "empty on purpose: B00's composer already shows @NikBearBrown (OUTRO-LOCK: one handle per beat)",
+    "greeting": "Ahoj, Liam",
+    "greeting_note": "hello lexicon: Ahoj (Czech); earlier Lanternfall films used Merhaba (A2), Hej (A3), Ciao (A5), Bonjour (A6), Hola (A7). Liam never takes Wagwan (IN-FOR-BEAR LAW).",
+    "persona": "Liam (in for Bear)",
+    "presenter": "Liam (in for Bear)",
+    "in_for_bear": true,
+    "segments": {
+      "Explain": [
+        "B00",
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "Show": [
+        "B05",
+        "B06",
+        "B06B",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "Try": [
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "Close": [
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22"
+      ]
+    },
+    "game": {
+      "repo": "https://github.com/yanxlh/walker-lanternfall-bao-x",
+      "project_dir": "godot",
+      "source_revision": "cdcdffbab53e1c04e32e7173131eeb0eb682b4ca",
+      "godot": "4.7.2.stable.official.ed1daf0bf"
+    },
+    "note": "godot-waikthrough + walker film of Bao Xing's CSYE 7270 Assignment 9 (Explain -> Show -> Try). Every code panel is a verbatim excerpt at cdcdffbab53e1c04e32e7173131eeb0eb682b4ca (read with git show, never the working tree); the gameplay and teaching-scene takes are real Movie Maker captures of an isolated copy of that revision, recorded from the terminal with the disclosed film drivers (scripted input, fixtures named on screen); tool output is recorded. No paid call, no upload.",
+    "links": {
+      "repo": "https://github.com/yanxlh/walker-lanternfall-bao-x"
+    },
+    "tags": [
+      "Godot 4",
+      "godot-waikthrough",
+      "Walker",
+      "game AI",
+      "finite state machine",
+      "hysteresis",
+      "teaching",
+      "CSYE 7270",
+      "Teardown register",
+      "Kokoro"
+    ],
+    "build": {
+      "at": "2026-12-08T15:07:07",
+      "cut": "master",
+      "filled": 24,
+      "of": 24,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "COLD OPEN LAW — Claude composer; a reconstructed Walker prompt from Bao's CHANGE-BRIEF.md (an illustration, not a recorded session). Liam introduces himself.",
+      "narration_text": "Ahoj, this is Liam, in for Bear. Bao Xing's ninth assignment for Lanternfall: teach one game-AI technique. Bao chose a state machine for a turret, a character the player doesn't control, built it into the game, then built a starter, a solution and four checks to teach it. Here's the ask, rebuilt from Bao's change brief as an illustration.",
+      "estimated_duration_s": 20,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.02",
+            "event": "composer card on cream; greeting 'Ahoj, Liam'"
+          },
+          {
+            "at": "0.25",
+            "event": "the reconstructed Walker prompt types in"
+          },
+          {
+            "at": "0.62",
+            "event": "send arms; running line names the brief and the turret brain"
+          },
+          {
+            "at": "0.75",
+            "event": "three result lines: the brain, the teaching projects, checks and revision"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Ahoj, Liam",
+            "topic": "WALKER · GODOT GAME AI",
+            "segment": "Lanternfall",
+            "command": "Please use Walker to convert my game design document about Lanternfall, a lamp-headed courier surviving a fog-bound night market, into a turret that decides for itself in Godot 4: a state machine with Idle, Track, Fire and Cooldown, a second courier, the Engineer, who deploys it with T, and an F5 debug view. Then build a starter and a solution project with four exercise checks that fail on the starter and pass on the solution.",
+            "runningText": "reading CHANGE-BRIEF.md · CLAUDE.md · godot/features/turrets/turret_brain.gd…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Claude",
+            "effortLabel": "High",
+            "output": [
+              "turret_brain.gd: Idle · Track · Fire · Cooldown; acquire 6 tiles, release beyond 8",
+              "teach/starter + teach/solution: 4 checks fail on the starter, pass on the solution",
+              "33 game runs · 38 of 39 mutations caught · source revision cdcdffb"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-08T04:53:22.454333+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.39,
+      "audio_file": "mp3/beat-B00.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B00.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 18.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "EXECUTIVE-SUMMARY LAW — hesitant writer. The framing a viewer arrives with ('game AI is smart') is corrected to what the film shows ('a short list of rules').",
+      "narration_text": "The short version. A turret's AI isn't smart, it's a short list of rules on a clock: four states, two ranges and a cooldown. Whether those rules can be taught is a different question, and only a learner can answer it.",
+      "estimated_duration_s": 14,
+      "lead_silence_s": 0.8,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "type-on-correct",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "cream page; 'A turret's AI is smart' types"
+          },
+          {
+            "at": "0.3",
+            "event": "'smart' typed in terracotta, deleted, 'a list of rules' typed in its place"
+          },
+          {
+            "at": "0.6",
+            "event": "'four states, two ranges' and 'taught, then tried' type in"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "A turret's AI is smart\nfour states, two ranges\ntaught, then tried",
+            "triggerWords": "smart",
+            "replacementWords": "a list of rules",
+            "fontSize": 150,
+            "lineSpacing": 1.9,
+            "charMs": 30,
+            "align": "center",
+            "seed": "5477",
+            "mistakeRate": 2,
+            "hesitateWithin": 0,
+            "hesitateBetween": 1,
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#FAF9F5"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-08T19:39:41.254499+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.93,
+      "audio_file": "mp3/beat-B01.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B01.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 11.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "EXPLAIN",
+      "role_note": "The excerpt is the first sentence of Bao's tutorial section 3, verbatim; the card texts restate the same section.",
+      "narration_text": "Bao's tutorial starts here. A state machine divides behaviour into a finite number of states, and decides by rules when to switch between them. The turret has four. Idle: no target. Track: following one and turning towards it. Fire: one shot. Cooldown: waiting before the next. It decides once per physics step, sixty times a second, and never moves. Unlike Assignment seven's player state machine, it reads game data, not the player's keys.",
+      "estimated_duration_s": 32,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "card-cues",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "teach/TUTORIAL.md · Bao's section 3 excerpt beside 4 cards"
+          },
+          {
+            "at": "Idle",
+            "event": "card 1 highlights"
+          },
+          {
+            "at": "Track",
+            "event": "card 2 highlights"
+          },
+          {
+            "at": "Fire",
+            "event": "card 3 highlights"
+          },
+          {
+            "at": "Cooldown",
+            "event": "card 4 highlights"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "A state machine that decides for a turret",
+            "section": "teach/TUTORIAL.md · Bao's section 3",
+            "excerpt": "A state machine divides behaviour into a finite number of states and decides by rules when to switch between them.",
+            "source": "teach/TUTORIAL.md line 51, Bao's words, verbatim, at cdcdffb",
+            "status": "Four states, switched by rules, once per physics step",
+            "visualLabel": "The turret's four states",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Idle",
+                "text": "no target, waiting to acquire one"
+              },
+              {
+                "label": "Track",
+                "text": "following the target and turning towards it"
+              },
+              {
+                "label": "Fire",
+                "text": "one shot, for one tick"
+              },
+              {
+                "label": "Cooldown",
+                "text": "45 ticks before the next shot"
+              }
+            ],
+            "cues": [
+              {
+                "at": 8.07,
+                "card": 0
+              },
+              {
+                "at": 8.93,
+                "card": 1
+              },
+              {
+                "at": 11.2,
+                "card": 2
+              },
+              {
+                "at": 12.01,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 22.25
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-08T04:52:59.529356+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 22.25,
+      "audio_file": "mp3/beat-B02.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B02.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 22.266666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "EXPLAIN",
+      "role_note": "The excerpt is the first sentence of the brief's technique section; the cards restate rules R1–R5 and R10 of the same brief.",
+      "narration_text": "One tile is twenty-four pixels. A turret starts tracking an enemy within six tiles, boundary included, and lets go only beyond eight. Between six and eight, what it does depends on what it was already doing: an idle turret stays idle, a tracking one keeps its target. That band is hysteresis, and it stops the turret flickering at the edge. It turns four degrees a tick, fires within six, then waits forty-five ticks. A shot deals two, plus twenty and thirty percent with the two cards, added together.",
+      "estimated_duration_s": 34,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "card-cues",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "CHANGE-BRIEF.md · the rules excerpt beside 4 cards"
+          },
+          {
+            "at": "starts tracking",
+            "event": "card 1 highlights"
+          },
+          {
+            "at": "lets go only beyond eight",
+            "event": "card 2 highlights"
+          },
+          {
+            "at": "four degrees a tick",
+            "event": "card 3 highlights"
+          },
+          {
+            "at": "A shot deals two",
+            "event": "card 4 highlights"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Two ranges, not one",
+            "section": "CHANGE-BRIEF.md · the rules",
+            "excerpt": "A finite state machine with four states, **Idle**, **Track**, **Fire** and **Cooldown**, decides for each turret what to aim at and when to shoot.",
+            "source": "CHANGE-BRIEF.md line 28, first sentence, at cdcdffb",
+            "status": "Rules R1–R5 and R10, in tiles of 24 px and ticks of 1/60 s",
+            "visualLabel": "The rules, in numbers",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Acquire",
+                "text": "within 6 tiles, boundary included (R1, R3: nearest, ties to the first spawned)"
+              },
+              {
+                "label": "Release",
+                "text": "only beyond 8 tiles (R2): between 6 and 8, the state decides"
+              },
+              {
+                "label": "Aim and fire",
+                "text": "4° per tick, fire within 6°, then 45 ticks (R4, R5)"
+              },
+              {
+                "label": "Damage and HP",
+                "text": "2 × (1 + 0.2 + 0.3), added: 2, 2.4, 2.6, 3 · 6 HP (R10)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 2.03,
+                "card": 0
+              },
+              {
+                "at": 5.71,
+                "card": 1
+              },
+              {
+                "at": 19.24,
+                "card": 2
+              },
+              {
+                "at": 23.03,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 27.96
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-08T04:55:28.188348+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 27.96,
+      "audio_file": "mp3/beat-B03.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B03.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 27.966666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "EXPLAIN",
+      "role_note": "The excerpt is the brief's learner line, Bao's; the cards restate Bao's objectives O1–O5 and the exercises they map to.",
+      "narration_text": "Who it's for, in Bao's words: a student who has finished the course's first seven assignments, knows GDScript and pinned tests, and has met a player state machine, but has never written AI for a character the player doesn't control. Five objectives: the Engineer's deploy condition, target selection and the damage, an explanation of why a finished cooldown isn't enough to deploy, and the hysteresis. Four have a check. The explanation needs a person.",
+      "estimated_duration_s": 30,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "card-cues",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "CHANGE-BRIEF.md · Bao's learner and objectives excerpt beside 4 cards"
+          },
+          {
+            "at": "the Engineer's deploy condition",
+            "event": "card 1 highlights"
+          },
+          {
+            "at": "target selection",
+            "event": "card 2 highlights"
+          },
+          {
+            "at": "an explanation",
+            "event": "card 3 highlights"
+          },
+          {
+            "at": "the hysteresis",
+            "event": "card 4 highlights"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Who it is for, and what they will do",
+            "section": "CHANGE-BRIEF.md · Bao's learner and objectives",
+            "excerpt": "A student who has finished this course's first seven assignments:",
+            "source": "CHANGE-BRIEF.md line 38, Bao's words, verbatim, at cdcdffb",
+            "status": "Five objectives, four with a check, one for a person",
+            "visualLabel": "Bao's learner and objectives",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "X1 · O1",
+                "text": "the Engineer's deploy condition: alive, cooldown over, no turret on the field"
+              },
+              {
+                "label": "X2 · O2 and X3 · O3",
+                "text": "target selection; the damage with the two cards"
+              },
+              {
+                "label": "X4 · O4",
+                "text": "explain why a finished cooldown is not enough to deploy (a person reads it)"
+              },
+              {
+                "label": "X5 · O5",
+                "text": "the hysteresis: start within 6 tiles, give up only beyond 8"
+              }
+            ],
+            "cues": [
+              {
+                "at": 12.15,
+                "card": 0
+              },
+              {
+                "at": 13.79,
+                "card": 1
+              },
+              {
+                "at": 15.42,
+                "card": 2
+              },
+              {
+                "at": 18.9,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 22.42
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-08T04:54:15.902845+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 22.42,
+      "audio_file": "mp3/beat-B04.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B04.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 22.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SHOW",
+      "kind": "result",
+      "role_note": "The first gameplay beat: the turrets take, with its per-frame log beside it.",
+      "narration_text": "This is the real game at revision c d c d f f b, played by a script; its fixtures are listed at the bottom. F5 turns on the debug view; T drops a turret at the courier's feet. Yellow ring, six tiles: where it starts tracking. Blue, eight: where it gives up. A second turret, once the five-second deploy cooldown is over. Up a little, and a third. At once, a moth crosses a yellow ring: Track, a shot, Cooldown, inside a second. And again, the same turret: Track, fire, Cooldown, Idle.",
+      "estimated_duration_s": 26,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "the take's first frame, held while the take is introduced"
+          },
+          {
+            "at": "F5 turns",
+            "event": "F5 (frame 20), T: turret 1 (frame 25)"
+          },
+          {
+            "at": "A second turret",
+            "event": "turret 2 (frame 280)"
+          },
+          {
+            "at": "and a third",
+            "event": "turret 3 (frame 440)"
+          },
+          {
+            "at": "At once",
+            "event": "turret 2: Track (447), shot and Cooldown (454), Idle (476)"
+          },
+          {
+            "at": "And again",
+            "event": "turret 2: Track (575), Fire (577), Idle (600)"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B05.mp4"
+      },
+      "observation": "In the turrets take (scripted input; fixtures: seed 7270 after Enter, the Turret Kit and two Turret Mount cards applied at the start), F5 turns on the debug view and T places turret 1 at the courier's feet; turret 2 follows after the 300-tick deploy cooldown and turret 3 after another; the 6-tile and 8-tile rings show; a moth comes within 6 tiles and turret 2's label reads Track, a tracer and Cooldown follow within a second, and again 4 s later.",
+      "actual_duration_s": 27.9,
+      "audio_file": "mp3/beat-B05.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B05.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 27.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "CODE",
+      "kind": "code",
+      "role_note": "Code beat: godot/features/turrets/turret_brain.gd lines 57-68 at cdcdffb, read verbatim; the next beat shows the result.",
+      "narration_text": "Here's the machine, in decide, once per tick. First, a target that died, or went beyond eight tiles, is dropped. With none, select target looks for one. Fire becomes Cooldown on the next tick, and Cooldown counts down before anything else, still turning the barrel.",
+      "estimated_duration_s": 18,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "line-highlight",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "Godot editor reconstruction opens on godot/features/turrets/turret_brain.gd, lines 57-68"
+          },
+          {
+            "at": "a target that died",
+            "event": "line 57 highlights — dead or freed: dropped"
+          },
+          {
+            "at": "beyond eight tiles",
+            "event": "line 59 highlights — should_release_target()"
+          },
+          {
+            "at": "select target looks",
+            "event": "line 62 highlights — select_target()"
+          },
+          {
+            "at": "Fire becomes Cooldown",
+            "event": "line 64 highlights — Fire lasts one tick"
+          },
+          {
+            "at": "counts down",
+            "event": "line 66 highlights — the 45-tick wait"
+          },
+          {
+            "at": "still turning",
+            "event": "line 68 highlights — _turn() during Cooldown"
+          },
+          {
+            "at": "notes",
+            "event": "source-notes panel (not Inspector values) lists related lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The machine, in decide(): first the target",
+            "project": "walker-lanternfall-bao-x",
+            "path": "res://features/turrets/turret_brain.gd",
+            "source": "godot/features/turrets/turret_brain.gd · lines 57–68 · source revision cdcdffb · Godot editor reconstruction",
+            "code": "\tif target != null and (not is_instance_valid(target) or target.dead):\n\t\ttarget = null\n\tif target != null and should_release_target(tile_distance(position, target.position)):\n\t\ttarget = null\n\tif target == null:\n\t\ttarget = select_target(enemies)\n\tif state == FIRE:\n\t\tstate = COOLDOWN\n\tif state == COOLDOWN:\n\t\tcooldown -= 1\n\t\tif cooldown > 0:\n\t\t\t_turn()",
+            "startLine": 57,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Function",
+                "value": "turret_brain.gd:55, decide(enemies, has_card_a, has_card_b) -> float"
+              },
+              {
+                "label": "Called from",
+                "value": "session.gd:355, once per tick, only in PLAYING"
+              }
+            ],
+            "output": [
+              "decide() writes only the turret's own state"
+            ],
+            "cues": [
+              {
+                "at": 2.53,
+                "line": 57,
+                "label": "dead or freed: dropped"
+              },
+              {
+                "at": 4.0,
+                "line": 59,
+                "label": "should_release_target()"
+              },
+              {
+                "at": 6.25,
+                "line": 62,
+                "label": "select_target()"
+              },
+              {
+                "at": 7.77,
+                "line": 64,
+                "label": "Fire lasts one tick"
+              },
+              {
+                "at": 10.55,
+                "line": 66,
+                "label": "the 45-tick wait"
+              },
+              {
+                "at": 12.33,
+                "line": 68,
+                "label": "_turn() during Cooldown"
+              }
+            ],
+            "durationSeconds": 13.89
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-08T19:18:00.599693+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 13.89,
+      "audio_file": "mp3/beat-B06.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B06.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 13.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B06B",
+      "act": "CODE",
+      "kind": "code",
+      "role_note": "Code beat: godot/features/turrets/turret_brain.gd lines 69-81 at cdcdffb, read verbatim; the next beat shows the result.",
+      "narration_text": "Then, with no target, Idle. With one, Track turns the barrel, and fires once the aim is within six degrees, which starts the forty-five-tick cooldown. It returns a number, the shot's damage. It never touches the game: the session deals it through damage, like every other weapon.",
+      "estimated_duration_s": 18,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "line-highlight",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "Godot editor reconstruction opens on godot/features/turrets/turret_brain.gd, lines 69-81"
+          },
+          {
+            "at": "no target, Idle",
+            "event": "line 72 highlights — Idle"
+          },
+          {
+            "at": "Track turns",
+            "event": "line 75 highlights — Track, then _turn(): 4° a tick"
+          },
+          {
+            "at": "within six",
+            "event": "line 77 highlights — fire within 6°"
+          },
+          {
+            "at": "forty-five-tick",
+            "event": "line 79 highlights — Cooldown: 45 ticks"
+          },
+          {
+            "at": "returns a number",
+            "event": "line 80 highlights — the shot's damage"
+          },
+          {
+            "at": "notes",
+            "event": "source-notes panel (not Inspector values) lists related lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The machine, in decide(): then the shot",
+            "project": "walker-lanternfall-bao-x",
+            "path": "res://features/turrets/turret_brain.gd",
+            "source": "godot/features/turrets/turret_brain.gd · lines 69–81 · source revision cdcdffb · Godot editor reconstruction",
+            "code": "\t\t\treturn 0.0\n\t# R1, R6: with a target the turret tracks it; without one it is idle.\n\tif target == null:\n\t\tstate = IDLE\n\t\treturn 0.0\n\tstate = TRACK\n\t_turn()\n\t# R5: fire when the aim error is within the limit.\n\tif aim_error() <= deg_to_rad(Tuning.TURRET_FIRE_ERROR_DEG) + 1e-6:\n\t\tstate = FIRE\n\t\tcooldown = Tuning.TURRET_FIRE_COOLDOWN_TICKS\n\t\treturn calculate_damage(has_card_a, has_card_b)\n\treturn 0.0",
+            "startLine": 69,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Damage",
+                "value": "session.gd:360, damage(target, amount), like every weapon"
+              },
+              {
+                "label": "Numbers",
+                "value": "tuning.gd: TURRET_FIRE_ERROR_DEG = 6.0, TURRET_FIRE_COOLDOWN_TICKS = 45"
+              }
+            ],
+            "output": [
+              "decide() returns 0.0 or a shot's damage"
+            ],
+            "cues": [
+              {
+                "at": 0.33,
+                "line": 72,
+                "label": "Idle"
+              },
+              {
+                "at": 1.77,
+                "line": 75,
+                "label": "Track, then _turn(): 4° a tick"
+              },
+              {
+                "at": 4.42,
+                "line": 77,
+                "label": "fire within 6°"
+              },
+              {
+                "at": 6.39,
+                "line": 79,
+                "label": "Cooldown: 45 ticks"
+              },
+              {
+                "at": 7.92,
+                "line": 80,
+                "label": "the shot's damage"
+              }
+            ],
+            "durationSeconds": 14.81
+          },
+          "rendered": {
+            "out": "media/B06B.mp4",
+            "at": "2026-12-08T19:18:03.019099+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 14.81,
+      "audio_file": "mp3/beat-B06B.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B06B.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 14.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06B.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "SHOW",
+      "kind": "result",
+      "role_note": "The same take, later: real time, a labelled hold, a labelled cut; with the log readout.",
+      "narration_text": "Three turrets, each running its own copy of that tick. Watch the left one: in Cooldown it keeps its target and keeps turning, then fires again. Now the second fixture: a wraith with almost ten thousand HP. It walks right through the third turret, two HP a hit. A level-up: the card text now wraps inside the card, a fix from Bao's play check.",
+      "estimated_duration_s": 22,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "three turrets, three labels"
+          },
+          {
+            "at": "Watch the left one",
+            "event": "turret 1 in Cooldown, its line still on the target"
+          },
+          {
+            "at": "fires again",
+            "event": "turret 1 fires (frame 1145)"
+          },
+          {
+            "at": "a wraith",
+            "event": "the wraith placed (frame 1190), turret 3 fires at 2.48 tiles"
+          },
+          {
+            "at": "walks right through",
+            "event": "turret 3: HP 6 to 4 to 2, then frame 1268 held"
+          },
+          {
+            "at": "A level-up",
+            "event": "labelled cut; the level-up screen (frame 1272), its last frame held"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B07.mp4"
+      },
+      "observation": "In the same take, the three turrets decide independently; turret 1 keeps its target through Cooldown and fires again; after a labelled cut, the 9999-HP wraith (fixture) is placed and turret 3 fires at it at 2.48 tiles; the wraith walks through turret 3, whose HP goes from 6 to 4 to 2; a level-up screen shows wrapped card descriptions, its last frame held.",
+      "actual_duration_s": 18.43,
+      "audio_file": "mp3/beat-B07.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B07.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 18.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "CODE",
+      "kind": "code",
+      "role_note": "Code beat: godot/features/turrets/turret_brain.gd lines 27-38 at cdcdffb, read verbatim; the next beat shows the result.",
+      "narration_text": "Two rules carry the hysteresis. Select target keeps the nearest living enemy within six tiles, boundary included. On a tie the first spawned stays, because only a strictly nearer one replaces it. And should release target lets go only beyond eight. Two numbers, one band.",
+      "estimated_duration_s": 21,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "line-highlight",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "Godot editor reconstruction opens on godot/features/turrets/turret_brain.gd, lines 27-38"
+          },
+          {
+            "at": "nearest living enemy",
+            "event": "line 28 highlights — dead enemies skipped"
+          },
+          {
+            "at": "boundary included",
+            "event": "line 31 highlights — <= 6 tiles"
+          },
+          {
+            "at": "strictly nearer",
+            "event": "line 31 highlights — d < best_d: ties keep the first"
+          },
+          {
+            "at": "only beyond eight",
+            "event": "line 38 highlights — > 8 tiles"
+          },
+          {
+            "at": "notes",
+            "event": "source-notes panel (not Inspector values) lists related lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Two rules carry the hysteresis",
+            "project": "walker-lanternfall-bao-x",
+            "path": "res://features/turrets/turret_brain.gd",
+            "source": "godot/features/turrets/turret_brain.gd · lines 27–38 · source revision cdcdffb · Godot editor reconstruction",
+            "code": "\tfor e in enemies:\n\t\tif e.dead:\n\t\t\tcontinue\n\t\tvar d := tile_distance(position, e.position)\n\t\tif d <= Tuning.TURRET_ACQUIRE_TILES and d < best_d:\n\t\t\tbest = e\n\t\t\tbest_d = d\n\treturn best\n\n## R2: a held target is let go only beyond the release range; exactly on it, the turret keeps it.\nfunc should_release_target(distance: float) -> bool:\n\treturn distance > Tuning.TURRET_RELEASE_TILES",
+            "startLine": 27,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Acquire",
+                "value": "tuning.gd: TURRET_ACQUIRE_TILES = 6.0, in tiles of 24 px"
+              },
+              {
+                "label": "Release",
+                "value": "tuning.gd: TURRET_RELEASE_TILES = 8.0"
+              }
+            ],
+            "output": [
+              "select_target() runs only when no target is held"
+            ],
+            "cues": [
+              {
+                "at": 2.87,
+                "line": 28,
+                "label": "dead enemies skipped"
+              },
+              {
+                "at": 5.04,
+                "line": 31,
+                "label": "<= 6 tiles"
+              },
+              {
+                "at": 8.82,
+                "line": 31,
+                "label": "d < best_d: ties keep the first"
+              },
+              {
+                "at": 12.55,
+                "line": 38,
+                "label": "> 8 tiles"
+              }
+            ],
+            "durationSeconds": 15.08
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-08T19:22:49.949636+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.08,
+      "audio_file": "mp3/beat-B08.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B08.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 15.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "SHOW",
+      "kind": "result",
+      "role_note": "Result for B08. The same take: real time, three labelled stills, then a labelled cut; distances from the log.",
+      "narration_text": "Back in play, the courier stops and the wraith follows it, out of the third turret's range. Again, frame by frame. Six point oh three tiles: past six, and still held. Seven point nine nine: one last shot. Eight point oh three: released, and on the same tick it takes a moth beside it. Neither other turret took the wraith: six point oh one tiles at the closest, just outside six. Later, far from every turret, the moths wear the courier down: a real defeat, the wraith long gone. R starts a new run, with no turrets and deploying locked again.",
+      "estimated_duration_s": 30,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "real time: the wraith follows the courier out of turret 3's range"
+          },
+          {
+            "at": "Again",
+            "event": "labelled stills of three frames from the same take"
+          },
+          {
+            "at": "Six point oh three",
+            "event": "frame 1426: 6.03 tiles, held"
+          },
+          {
+            "at": "Seven point nine nine",
+            "event": "frame 1470: the last shot"
+          },
+          {
+            "at": "Eight point oh three",
+            "event": "frame 1471: released, a moth taken"
+          },
+          {
+            "at": "Later",
+            "event": "labelled cut, later in the same take"
+          },
+          {
+            "at": "a real defeat",
+            "event": "the run is lost (frame 2112)"
+          },
+          {
+            "at": "R starts",
+            "event": "R: a new run, no turrets (frame 2172)"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B09.mp4"
+      },
+      "observation": "In the same take, the courier stops about 11 tiles from turret 3 with all three turrets in view; the wraith follows it; turret 3 holds it past 6 tiles (6.03, frame 1426), fires at 7.99 (frame 1470) and releases it at 8.03 (frame 1471), taking a moth at 1.86 tiles on the same tick; turrets 1 and 2 never acquired it (closest 6.01 tiles each); the wraith is removed 60 ticks later (fixture); after a labelled cut, far from the turrets, moths wear the courier down and the run is lost with no fixture involved, and R restarts with no turrets and deploying locked.",
+      "actual_duration_s": 29.71,
+      "audio_file": "mp3/beat-B09.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B09.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 29.733333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "CODE",
+      "kind": "code",
+      "role_note": "Code beat: godot/features/turrets/turret_deployer.gd lines 14-25 at cdcdffb, read verbatim; the next beat shows the result.",
+      "narration_text": "Deploying is its own small rule. Can deploy: alive, unlocked, the deploy cooldown over, and fewer turrets than the cap. Step counts the cooldown down each tick, then answers a T press that came in since the last one. A refused press is dropped, not kept.",
+      "estimated_duration_s": 20,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "line-highlight",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "Godot editor reconstruction opens on godot/features/turrets/turret_deployer.gd, lines 14-25"
+          },
+          {
+            "at": "Can deploy",
+            "event": "line 15 highlights — four conditions, all at once"
+          },
+          {
+            "at": "counts the cooldown",
+            "event": "line 20 highlights — 300 ticks"
+          },
+          {
+            "at": "answers a T press",
+            "event": "line 23 highlights — the request is consumed"
+          },
+          {
+            "at": "refused press is dropped",
+            "event": "line 25 highlights — not kept"
+          },
+          {
+            "at": "notes",
+            "event": "source-notes panel (not Inspector values) lists related lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Deploying is its own small rule",
+            "project": "walker-lanternfall-bao-x",
+            "path": "res://features/turrets/turret_deployer.gd",
+            "source": "godot/features/turrets/turret_deployer.gd · lines 14–25 · source revision cdcdffb · Godot editor reconstruction",
+            "code": "func can_deploy(alive: bool, unlocked: bool, active: int, cap: int) -> bool:\n\treturn alive and unlocked and cooldown == 0 and active < cap\n\n## Once per tick, before the courier moves. Returns true when a turret is to be deployed on this tick.\nfunc step(alive: bool, unlocked: bool, active: int, cap: int) -> bool:\n\tif cooldown > 0:\n\t\tcooldown -= 1\n\tif not requested:\n\t\treturn false\n\trequested = false\n\tif not can_deploy(alive, unlocked, active, cap):\n\t\treturn false",
+            "startLine": 14,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Cap",
+                "value": "progression.gd: turret_cap(), 1 rising to 3"
+              },
+              {
+                "label": "Called",
+                "value": "session.gd:154, _step_deploy(), before the courier moves"
+              }
+            ],
+            "output": [
+              "can_deploy() is exercise X1's function"
+            ],
+            "cues": [
+              {
+                "at": 1.61,
+                "line": 15,
+                "label": "four conditions, all at once"
+              },
+              {
+                "at": 6.78,
+                "line": 20,
+                "label": "300 ticks"
+              },
+              {
+                "at": 9.09,
+                "line": 23,
+                "label": "the request is consumed"
+              },
+              {
+                "at": 12.07,
+                "line": 25,
+                "label": "not kept"
+              }
+            ],
+            "durationSeconds": 14.29
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-08T19:22:46.294820+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 14.29,
+      "audio_file": "mp3/beat-B10.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B10.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 14.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "SHOW",
+      "kind": "result",
+      "role_note": "The engineer take in three parts with labelled cuts, with its log.",
+      "narration_text": "The second way in: the Engineer, picked on the post office screen with the right arrow. Enter, and T at once: fourteen HP, and a turret on the first tick, with no card. A fixture holds a wraith still on the turret. Six HP, two per hit, forty-eight ticks apart: gone. The cap of one is free again, so back on the spot, T deploys a new turret.",
+      "estimated_duration_s": 20,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "the take's first frame, held"
+          },
+          {
+            "at": "the Engineer",
+            "event": "Right on the menu (frame 30): the Engineer"
+          },
+          {
+            "at": "Enter, and T",
+            "event": "Enter and T (frame 75): a turret on tick 1"
+          },
+          {
+            "at": "A fixture holds",
+            "event": "labelled cut; the wraith on the turret (frame 450)"
+          },
+          {
+            "at": "gone",
+            "event": "the turret destroyed (frame 498)"
+          },
+          {
+            "at": "back on the spot",
+            "event": "labelled cut; T (frame 820): a new turret"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B11.mp4"
+      },
+      "observation": "In the engineer take, Right on the menu shows the Engineer's sprite, name and specialty; Enter starts it with 14 HP and T deploys on the first tick; after a labelled cut, a 9999-HP wraith held still on the turret (fixture) wears its 6 HP to 0 and the turret is destroyed; after another cut, back on the spot, T deploys a new turret.",
+      "actual_duration_s": 17.92,
+      "audio_file": "mp3/beat-B11.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B11.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 17.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SHOW",
+      "kind": "result",
+      "role_note": "Recorded tool output and committed evidence at the film revision.",
+      "narration_text": "What the checks say, as recorded. Thirty-three game runs pass, the twenty-three earlier ones with their baseline counts. Thirty-eight of thirty-nine mutations fail a test on an assertion; the one that survives is equivalent in Godot four point seven. Three turrets scanning two hundred twenty enemies cost about sixty-eight microseconds per turret per tick, inside a hundred-microsecond budget. And Bao's eyes found what the checks missed: card text cut off, and a white square on the menu. Both are fixed.",
+      "estimated_duration_s": 32,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "RUN.txt: 33 runs"
+          },
+          {
+            "at": "mutations",
+            "event": "mutations.json: 38 of 39"
+          },
+          {
+            "at": "microseconds",
+            "event": "cost SUMMARY.txt"
+          },
+          {
+            "at": "Bao's eyes",
+            "event": "the two play-check findings, before and after"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B12.mp4"
+      },
+      "observation": "Recorded results at the film revision: 33 game runs exit 0 with the 23 earlier at baseline counts; 38 of 39 mutations caught on assertions (one equivalent); cost 68.3 / 69.3 us per turret per tick (budget 100); the two play-check findings and their fixes.",
+      "actual_duration_s": 28.37,
+      "audio_file": "mp3/beat-B12.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B12.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 28.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "TRY",
+      "role_note": "The excerpt is the starter's X5 stub, verbatim; the cards are the four stubs (test_teach_sync.gd checks them).",
+      "narration_text": "Now the teaching. The starter is the solution with four functions emptied. Can deploy returns false, select target null, calculate damage zero, should release target false. Each one runs, and each check fails on an assertion, never a script error. Let's take exercise five.",
+      "estimated_duration_s": 18,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "card-cues",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "teach/starter · the four functions you write excerpt beside 4 cards"
+          },
+          {
+            "at": "Can deploy",
+            "event": "card 1 highlights"
+          },
+          {
+            "at": "select target null",
+            "event": "card 2 highlights"
+          },
+          {
+            "at": "calculate damage",
+            "event": "card 3 highlights"
+          },
+          {
+            "at": "should release target",
+            "event": "card 4 highlights"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Now the teaching: four stubs",
+            "section": "teach/starter · the four functions you write",
+            "excerpt": "func should_release_target(distance: float) -> bool:\n\treturn false",
+            "source": "teach/starter/features/turrets/turret_brain.gd at cdcdffb",
+            "status": "Each stub runs; each check fails on an assertion",
+            "visualLabel": "The starter",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "X1 · can_deploy()",
+                "text": "returns false"
+              },
+              {
+                "label": "X2 · select_target()",
+                "text": "returns null"
+              },
+              {
+                "label": "X3 · calculate_damage()",
+                "text": "returns 0.0"
+              },
+              {
+                "label": "X5 · should_release_target()",
+                "text": "returns false"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.96,
+                "card": 0
+              },
+              {
+                "at": 5.42,
+                "card": 1
+              },
+              {
+                "at": 6.54,
+                "card": 2
+              },
+              {
+                "at": 7.83,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 15.32
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-08T04:55:41.700147+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.32,
+      "audio_file": "mp3/beat-B13.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B13.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 15.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "TRY",
+      "kind": "result",
+      "role_note": "The starter-release take and the recorded check output.",
+      "narration_text": "In the starter's release scene, the arrow keys move the enemy a tenth of a tile at a time. Eight point one tiles, and the turret still holds it. The check says so: four passes and one fail, with Bao's hint. The enemy is past the give-up distance, but the turret is still tracking it. Check whether the release test returns the right result.",
+      "estimated_duration_s": 26,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "teach/starter release scene, arrow keys"
+          },
+          {
+            "at": "Eight point one",
+            "event": "8.1 tiles, still held"
+          },
+          {
+            "at": "The check says so",
+            "event": "recorded check_release output: FAIL and Bao's hint"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B14.mp4"
+      },
+      "observation": "In the starter's release scene (teach/starter, arrow keys only), the enemy reaches 8.1 tiles and the turret still holds it; the recorded check output shows 4 passes, 1 fail and Bao's hint.",
+      "actual_duration_s": 17.34,
+      "audio_file": "mp3/beat-B14.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B14.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 17.366666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "TRY",
+      "kind": "code",
+      "role_note": "Code beat: teach/solution/features/turrets/turret_brain.gd lines 36-38 at cdcdffb, read verbatim; the next beat shows the result.",
+      "narration_text": "The fix is one line. Release when the distance is greater than the release range, eight tiles. Greater than, not greater or equal: at exactly eight, the turret still holds.",
+      "estimated_duration_s": 14,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "line-highlight",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "Godot editor reconstruction opens on teach/solution/features/turrets/turret_brain.gd, lines 36-38"
+          },
+          {
+            "at": "one line",
+            "event": "line 38 highlights — the stub's return false, replaced"
+          },
+          {
+            "at": "Greater than",
+            "event": "line 38 highlights — > 8, not >= 8"
+          },
+          {
+            "at": "notes",
+            "event": "source-notes panel (not Inspector values) lists related lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The fix: one line",
+            "project": "walker-lanternfall-bao-x",
+            "path": "teach/solution/features/turrets/turret_brain.gd",
+            "source": "teach/solution/features/turrets/turret_brain.gd · lines 36–38 · source revision cdcdffb · Godot editor reconstruction",
+            "code": "## R2: a held target is let go only beyond the release range; exactly on it, the turret keeps it.\nfunc should_release_target(distance: float) -> bool:\n\treturn distance > Tuning.TURRET_RELEASE_TILES",
+            "startLine": 36,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "Constant",
+                "value": "features/tuning.gd: TURRET_RELEASE_TILES = 8.0"
+              },
+              {
+                "label": "Check",
+                "value": "teach/starter/tests/check_release.gd"
+              },
+              {
+                "label": "Hint",
+                "value": "check_release.gd:32, Bao's words"
+              }
+            ],
+            "output": [
+              "the learner's edit, recorded as recordings/try-fix.diff"
+            ],
+            "cues": [
+              {
+                "at": 0.36,
+                "line": 38,
+                "label": "the stub's return false, replaced"
+              },
+              {
+                "at": 5.04,
+                "line": 38,
+                "label": "> 8, not >= 8"
+              }
+            ],
+            "durationSeconds": 9.58
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-12-08T04:59:58.372201+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 9.58,
+      "audio_file": "mp3/beat-B15.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B15.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 9.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "TRY",
+      "kind": "result",
+      "role_note": "The recorded passing check, then the solution-release take.",
+      "narration_text": "Run it again: five of five. In the solution's scene, the same keys. Eight point zero: held. Eight point one: released, and idle once the cooldown ends. Coming back, seven: still idle. Six point one: idle. Six point zero: it locks on again, because six is where tracking starts.",
+      "estimated_duration_s": 18,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "recorded check_release after the fix: 5 of 5"
+          },
+          {
+            "at": "In the solution's scene",
+            "event": "the solution-release take"
+          },
+          {
+            "at": "Eight point zero",
+            "event": "8.0: held (frame 180)"
+          },
+          {
+            "at": "Eight point one",
+            "event": "8.1: released (frame 210)"
+          },
+          {
+            "at": "seven",
+            "event": "7.0: idle (frame 330)"
+          },
+          {
+            "at": "Six point one",
+            "event": "6.1: idle (frame 375)"
+          },
+          {
+            "at": "Six point zero",
+            "event": "6.0: locked on (frame 410)"
+          }
+        ],
+        "treatment": "none",
+        "evidence_media": "media/B16.mp4"
+      },
+      "observation": "The recorded check output after the one-line fix shows 5 of 5; in the solution's release scene (same keys), the turret holds at 8.0 tiles, releases at 8.1 and goes idle after its cooldown, stays idle at 7.0 and 6.1, and locks on again at 6.0.",
+      "actual_duration_s": 15.13,
+      "audio_file": "mp3/beat-B16.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B16.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 15.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "TRY",
+      "role_note": "Bao's tutorial section 11, verbatim excerpt; the cards restate its four steps.",
+      "narration_text": "Your challenge, from Bao's tutorial. The X2 check doesn't test the equal-distance rule. Add one case: two valid enemies at the same distance, spawned in order. Run one tick and assert the turret holds the first. Swap the order and verify again. Then break the tie handling, and confirm your new case fails.",
+      "estimated_duration_s": 22,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "card-cues",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "teach/TUTORIAL.md · Bao's section 11 excerpt beside 4 cards"
+          },
+          {
+            "at": "two valid enemies",
+            "event": "card 1 highlights"
+          },
+          {
+            "at": "Run one tick",
+            "event": "card 2 highlights"
+          },
+          {
+            "at": "Swap the order",
+            "event": "card 3 highlights"
+          },
+          {
+            "at": "break the tie handling",
+            "event": "card 4 highlights"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Your challenge, from the repository",
+            "section": "teach/TUTORIAL.md · Bao's section 11",
+            "excerpt": "Add one case to the repository's existing X2 check:\n\n1. Spawn two valid enemies in order, at the same distance from the turret.\n2. Run one tick, and assert that the turret holds the enemy spawned first.\n3. Swap the spawn order and verify again.\n4. Temporarily break the equal-distance handling, confirm that the new check fails, then restore the correct",
+            "source": "teach/TUTORIAL.md lines 279–284, Bao's words, verbatim, at cdcdffb",
+            "status": "The X2 check does not test the equal-distance rule",
+            "visualLabel": "The extension challenge",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "1",
+                "text": "two valid enemies at the same distance, spawned in order"
+              },
+              {
+                "label": "2",
+                "text": "run one tick: the turret holds the first"
+              },
+              {
+                "label": "3",
+                "text": "swap the spawn order and verify again"
+              },
+              {
+                "label": "4",
+                "text": "break the tie handling: the new case must fail"
+              }
+            ],
+            "cues": [
+              {
+                "at": 5.14,
+                "card": 0
+              },
+              {
+                "at": 8.2,
+                "card": 1
+              },
+              {
+                "at": 10.95,
+                "card": 2
+              },
+              {
+                "at": 12.96,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 16.17
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-12-08T04:56:49.204309+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.17,
+      "audio_file": "mp3/beat-B17.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B17.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 16.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "LIMITS",
+      "kind": "evidence",
+      "role_note": "teach/REPORT.md section 3 and Bao's closing in FRICTIONAL.md.",
+      "narration_text": "What the checks prove, and what they don't. They prove the rules hold through the real loop at three frame rates, and that each exercise check fails on the starter for the right reason. They don't prove anyone can learn from the tutorial. There was no tryout with a real person, so every claim here about teaching is a prediction. Bao's four predicted mistakes, an or in the deploy condition, less than six, nearest before alive, and multiplied bonuses, are caught when written by hand, but no learner has made them yet. The next step: one real tryout, and a tutorial change from what it shows.",
+      "estimated_duration_s": 36,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "what the checks prove"
+          },
+          {
+            "at": "They don't prove",
+            "event": "no tryout: predictions"
+          },
+          {
+            "at": "four predicted mistakes",
+            "event": "Bao's predictions and the wrong answers that test them"
+          },
+          {
+            "at": "next step",
+            "event": "one next step"
+          }
+        ],
+        "treatment": "none"
+      },
+      "actual_duration_s": 30.86,
+      "audio_file": "mp3/beat-B18.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B18.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 30.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "ROLES",
+      "kind": "evidence",
+      "role_note": "Roles from SOURCES.md, CHANGE-BRIEF.md and FRICTIONAL.md; art credits from ATTRIBUTION.md.",
+      "narration_text": "Who did what. Bao chose the technique, the learner and every rule and number, wrote the objectives, the exercise plan, the predictions and the tutorial, picked the art, and did every play check. Claude Code wrote the turret, the Engineer, the tests, the teaching projects, the debugging guide and this film. The Engineer and turret sprites are FLUX one schnell, run locally, Apache two point oh. The code you saw is revision c d c d f f b.",
+      "estimated_duration_s": 28,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "SOURCES.md and the brief: Bao's decisions and words"
+          },
+          {
+            "at": "Claude Code",
+            "event": "what Claude Code wrote"
+          },
+          {
+            "at": "sprites",
+            "event": "godot/assets/art/ATTRIBUTION.md"
+          },
+          {
+            "at": "revision",
+            "event": "source revision cdcdffb"
+          }
+        ],
+        "treatment": "none"
+      },
+      "actual_duration_s": 21.55,
+      "audio_file": "mp3/beat-B19.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B19.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 21.566666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B19.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B20",
+      "act": "VERDICT",
+      "role_note": "ClaudeVerdictArtifact — observed working features, defects, untested claims, human judgment; shows the source revision.",
+      "narration_text": "The verdict. Working: a turret state machine with hysteresis, deploying with its own cooldown and cap, the Engineer, and an F5 view of every decision. Checked: rules at three frame rates, thirty-eight of thirty-nine mutations, and four exercise checks that fail on the starter and pass on the solution. Not confirmed by eye in Bao's play check: the turret's hit flash and the dash's trail. Untested: whether the tutorial teaches. And the judgments, the art and the play checks, are Bao's own.",
+      "estimated_duration_s": 26,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "artifact-reveal",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "artifact card 'Verdict', heading with the source revision"
+          },
+          {
+            "at": "0.2",
+            "event": "working line"
+          },
+          {
+            "at": "0.45",
+            "event": "checked line"
+          },
+          {
+            "at": "0.65",
+            "event": "limits and untested lines"
+          },
+          {
+            "at": "0.85",
+            "event": "human-judgment line"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "Lanternfall turrets · source revision cdcdffb",
+            "brandLabel": "@NikBearBrown",
+            "artifactLines": [
+              "Working: 4-state turret, 6/8-tile hysteresis, deploying with cooldown and cap, the Engineer, F5 view.",
+              "Checked: rules at 30/60/144 fps, 38/39 mutations, 4 exercise checks (starter fail, solution pass).",
+              "Not confirmed by eye (Bao's play check): the turret hit flash, the dash trail. Untested: whether the tutorial teaches (no tryout).",
+              "Human judgment: Bao's rules, objectives, tutorial, art picks and play checks."
+            ]
+          },
+          "rendered": {
+            "out": "media/B20.mp4",
+            "at": "2026-12-08T19:09:20.650445+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 27.15,
+      "audio_file": "mp3/beat-B20.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B20.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 27.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B20.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B21",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — Your Turn: one bounded rule change with a failing check first and a prediction. Liam reads the prompt, discusses it and signs off.",
+      "narration_text": "Your turn. Paste this: Please use Walker to change one rule in my Lanternfall turret. In select target, prefer the living enemy nearest the courier instead of the one nearest the turret, still within six tiles. Before you touch the brain, add a case to the solution's target check that drives the real loop and fails on today's code, and predict which of the five existing cases changes. Then make it pass. It tests whether the check, not the code, says what the rule is. Write the prediction first. Liam, in for Bear.",
+      "estimated_duration_s": 32,
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "0.02",
+            "event": "composer card; greeting 'Your turn.'"
+          },
+          {
+            "at": "0.1",
+            "event": "the paste-ready prompt types in"
+          },
+          {
+            "at": "0.7",
+            "event": "three output lines: prediction first, failing case, pass"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER · GODOT GAME AI",
+            "segment": "Lanternfall",
+            "command": "Please use Walker to change one rule in my Lanternfall turret: in select_target(), prefer the living enemy nearest the courier instead of the one nearest the turret, still within 6 tiles. Before you touch the brain, add a case to teach/solution/tests/check_target.gd that drives the real loop and fails on today's code, and predict which of the five existing cases changes. Then make it pass.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Claude",
+            "effortLabel": "High",
+            "output": [
+              "Prediction written before any code.",
+              "New check_target case fails on today's code.",
+              "select_target() changed; all cases pass."
+            ],
+            "animateTyping": true
+          },
+          "rendered": {
+            "out": "media/B21.mp4",
+            "at": "2026-12-08T04:55:51.697402+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 28.03,
+      "audio_file": "mp3/beat-B21.wav",
+      "audio_levelled": {
+        "from": "mp3/beat-B21.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 28.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B21.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-08T15:07:07"
+      }
+    },
+    {
+      "beat_id": "B22",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — ClaudeTitleOutro: exact title, @NikBearBrown, slug-seeded mascot, stock jingle only, no narration.",
+      "narration_text": "",
+      "estimated_duration_s": 10.36,
+      "actual_duration_s": 10.36,
+      "audio_file": "mp3/beat-B22.wav",
+      "audio_note": "stock @NikBearBrown jingle logos/bear-brown/bear-brown-6.mp3, picked by the slug seed (char-sum mod 6 pool files = 5), never cut: padded with 1.0 s of silence (9.36 s + 1.0 s); no narration (Liam signs off in B21)",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "motion": "mascot-title",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "title 'Lanternfall: Teaching the Turret'"
+          },
+          {
+            "at": "0.25",
+            "event": "@NikBearBrown"
+          },
+          {
+            "at": "0.45",
+            "event": "slug-seeded mascot"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Lanternfall: Teaching the Turret",
+            "slug": "claude-liam-walker-lanternfall-bao-x-turret-walkthrough",
+            "durationSeconds": 10.36
+          },
+          "rendered": {
+            "out": "media/B22.mp4",
+            "at": "2026-12-08T04:57:56.085131+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "render_duration_s": 10.366666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B22.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-08T15:07:07"
+      }
+    }
+  ]
+}

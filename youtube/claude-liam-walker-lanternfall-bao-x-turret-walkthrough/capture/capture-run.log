@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/capture/take-turrets.avi
+2248 frames at 30 FPS (movie length: 00:01:14:28), recorded in 00:03:59 (30% of real-time speed).
+CPU render time: 1.15 seconds (average: 0.51 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 81.20 seconds (average: 36.12 ms/frame)
+--------------------------------------------------------------------------------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/capture/take-engineer.avi
+1216 frames at 30 FPS (movie length: 00:00:40:16), recorded in 00:03:38 (18% of real-time speed).
+CPU render time: 5.56 seconds (average: 4.57 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 71.52 seconds (average: 58.82 ms/frame)
+--------------------------------------------------------------------------------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/capture/take-starter-release.avi
+481 frames at 30 FPS (movie length: 00:00:16:01), recorded in 00:01:12 (22% of real-time speed).
+CPU render time: 1.48 seconds (average: 3.08 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 23.64 seconds (average: 49.16 ms/frame)
+--------------------------------------------------------------------------------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M4
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/yxlh/Documents/csye 7270/walker-lanternfall-a9/youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/capture/take-solution-release.avi
+481 frames at 30 FPS (movie length: 00:00:16:01), recorded in 00:01:10 (22% of real-time speed).
+CPU render time: 1.25 seconds (average: 2.59 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 23.40 seconds (average: 48.65 ms/frame)
+--------------------------------------------------------------------------------
+take-turrets: 2306 rows, 59 stale (frames 2215-2273) -> capture/clean/take-turrets.mov
+take-engineer: 1215 rows, 0 stale, the AVI is used as it is
+take-starter-release: 480 rows, 0 stale, the AVI is used as it is
+take-solution-release: 480 rows, 0 stale, the AVI is used as it is
+turrets           rows: take 2247 (stale dropped), dry run 2247, identical: True
+engineer          rows: take 1215 (stale dropped), dry run 1215, identical: True
+starter-release   rows: take 480 (stale dropped), dry run 480, identical: True
+solution-release  rows: take 480 (stale dropped), dry run 480, identical: True
+clean/take-turrets.mov: 2248 frames, 2247 rows, frames that should have moved and did not: 0
+take-engineer.avi: 1216 frames, 1215 rows, frames that should have moved and did not: 3 [175, 274, 434]
+take-starter-release.avi: 481 frames, 480 rows, frames that should have moved and did not: 0
+take-solution-release.avi: 481 frames, 480 rows, frames that should have moved and did not: 0
+Done

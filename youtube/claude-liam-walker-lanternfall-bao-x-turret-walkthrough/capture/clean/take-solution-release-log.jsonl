@@ -1,0 +1,480 @@
+{"events":[],"frame":0,"held":"enemy","state":"Fire","step":1,"tenths":50,"tick":1,"tiles":5.0}
+{"events":[],"frame":1,"held":"enemy","state":"Cooldown","step":3,"tenths":50,"tick":3,"tiles":5.0}
+{"events":[],"frame":2,"held":"enemy","state":"Cooldown","step":5,"tenths":50,"tick":5,"tiles":5.0}
+{"events":[],"frame":3,"held":"enemy","state":"Cooldown","step":7,"tenths":50,"tick":7,"tiles":5.0}
+{"events":[],"frame":4,"held":"enemy","state":"Cooldown","step":9,"tenths":50,"tick":9,"tiles":5.0}
+{"events":[],"frame":5,"held":"enemy","state":"Cooldown","step":11,"tenths":50,"tick":11,"tiles":5.0}
+{"events":[],"frame":6,"held":"enemy","state":"Cooldown","step":13,"tenths":50,"tick":13,"tiles":5.0}
+{"events":[],"frame":7,"held":"enemy","state":"Cooldown","step":15,"tenths":50,"tick":15,"tiles":5.0}
+{"events":[],"frame":8,"held":"enemy","state":"Cooldown","step":17,"tenths":50,"tick":17,"tiles":5.0}
+{"events":[],"frame":9,"held":"enemy","state":"Cooldown","step":19,"tenths":50,"tick":19,"tiles":5.0}
+{"events":[],"frame":10,"held":"enemy","state":"Cooldown","step":21,"tenths":50,"tick":21,"tiles":5.0}
+{"events":[],"frame":11,"held":"enemy","state":"Cooldown","step":23,"tenths":50,"tick":23,"tiles":5.0}
+{"events":[],"frame":12,"held":"enemy","state":"Cooldown","step":25,"tenths":50,"tick":25,"tiles":5.0}
+{"events":[],"frame":13,"held":"enemy","state":"Cooldown","step":27,"tenths":50,"tick":27,"tiles":5.0}
+{"events":[],"frame":14,"held":"enemy","state":"Cooldown","step":29,"tenths":50,"tick":29,"tiles":5.0}
+{"events":[],"frame":15,"held":"enemy","state":"Cooldown","step":31,"tenths":50,"tick":31,"tiles":5.0}
+{"events":[],"frame":16,"held":"enemy","state":"Cooldown","step":33,"tenths":50,"tick":33,"tiles":5.0}
+{"events":[],"frame":17,"held":"enemy","state":"Cooldown","step":35,"tenths":50,"tick":35,"tiles":5.0}
+{"events":[],"frame":18,"held":"enemy","state":"Cooldown","step":37,"tenths":50,"tick":37,"tiles":5.0}
+{"events":[],"frame":19,"held":"enemy","state":"Cooldown","step":39,"tenths":50,"tick":39,"tiles":5.0}
+{"events":[],"frame":20,"held":"enemy","state":"Cooldown","step":41,"tenths":50,"tick":41,"tiles":5.0}
+{"events":[],"frame":21,"held":"enemy","state":"Cooldown","step":43,"tenths":50,"tick":43,"tiles":5.0}
+{"events":[],"frame":22,"held":"enemy","state":"Cooldown","step":45,"tenths":50,"tick":45,"tiles":5.0}
+{"events":[],"frame":23,"held":"enemy","state":"Cooldown","step":47,"tenths":50,"tick":47,"tiles":5.0}
+{"events":[],"frame":24,"held":"enemy","state":"Cooldown","step":49,"tenths":50,"tick":49,"tiles":5.0}
+{"events":[],"frame":25,"held":"enemy","state":"Cooldown","step":51,"tenths":50,"tick":51,"tiles":5.0}
+{"events":[],"frame":26,"held":"enemy","state":"Cooldown","step":53,"tenths":50,"tick":53,"tiles":5.0}
+{"events":[],"frame":27,"held":"enemy","state":"Cooldown","step":55,"tenths":50,"tick":55,"tiles":5.0}
+{"events":[],"frame":28,"held":"enemy","state":"Cooldown","step":57,"tenths":50,"tick":57,"tiles":5.0}
+{"events":[],"frame":29,"held":"enemy","state":"Cooldown","step":59,"tenths":50,"tick":59,"tiles":5.0}
+{"events":["key Right"],"frame":30,"held":"enemy","state":"Cooldown","step":61,"tenths":51,"tick":61,"tiles":5.1}
+{"events":[],"frame":31,"held":"enemy","state":"Cooldown","step":63,"tenths":51,"tick":63,"tiles":5.1}
+{"events":[],"frame":32,"held":"enemy","state":"Cooldown","step":65,"tenths":51,"tick":65,"tiles":5.1}
+{"events":[],"frame":33,"held":"enemy","state":"Cooldown","step":67,"tenths":51,"tick":67,"tiles":5.1}
+{"events":[],"frame":34,"held":"enemy","state":"Cooldown","step":69,"tenths":51,"tick":69,"tiles":5.1}
+{"events":["key Right"],"frame":35,"held":"enemy","state":"Cooldown","step":71,"tenths":52,"tick":71,"tiles":5.2}
+{"events":[],"frame":36,"held":"enemy","state":"Cooldown","step":73,"tenths":52,"tick":73,"tiles":5.2}
+{"events":[],"frame":37,"held":"enemy","state":"Cooldown","step":75,"tenths":52,"tick":75,"tiles":5.2}
+{"events":[],"frame":38,"held":"enemy","state":"Cooldown","step":77,"tenths":52,"tick":77,"tiles":5.2}
+{"events":[],"frame":39,"held":"enemy","state":"Cooldown","step":79,"tenths":52,"tick":79,"tiles":5.2}
+{"events":["key Right"],"frame":40,"held":"enemy","state":"Cooldown","step":81,"tenths":53,"tick":81,"tiles":5.3}
+{"events":[],"frame":41,"held":"enemy","state":"Cooldown","step":83,"tenths":53,"tick":83,"tiles":5.3}
+{"events":[],"frame":42,"held":"enemy","state":"Cooldown","step":85,"tenths":53,"tick":85,"tiles":5.3}
+{"events":[],"frame":43,"held":"enemy","state":"Cooldown","step":87,"tenths":53,"tick":87,"tiles":5.3}
+{"events":[],"frame":44,"held":"enemy","state":"Cooldown","step":89,"tenths":53,"tick":89,"tiles":5.3}
+{"events":["key Right"],"frame":45,"held":"enemy","state":"Fire","step":91,"tenths":54,"tick":91,"tiles":5.4}
+{"events":[],"frame":46,"held":"enemy","state":"Cooldown","step":93,"tenths":54,"tick":93,"tiles":5.4}
+{"events":[],"frame":47,"held":"enemy","state":"Cooldown","step":95,"tenths":54,"tick":95,"tiles":5.4}
+{"events":[],"frame":48,"held":"enemy","state":"Cooldown","step":97,"tenths":54,"tick":97,"tiles":5.4}
+{"events":[],"frame":49,"held":"enemy","state":"Cooldown","step":99,"tenths":54,"tick":99,"tiles":5.4}
+{"events":["key Right"],"frame":50,"held":"enemy","state":"Cooldown","step":101,"tenths":55,"tick":101,"tiles":5.5}
+{"events":[],"frame":51,"held":"enemy","state":"Cooldown","step":103,"tenths":55,"tick":103,"tiles":5.5}
+{"events":[],"frame":52,"held":"enemy","state":"Cooldown","step":105,"tenths":55,"tick":105,"tiles":5.5}
+{"events":[],"frame":53,"held":"enemy","state":"Cooldown","step":107,"tenths":55,"tick":107,"tiles":5.5}
+{"events":[],"frame":54,"held":"enemy","state":"Cooldown","step":109,"tenths":55,"tick":109,"tiles":5.5}
+{"events":["key Right"],"frame":55,"held":"enemy","state":"Cooldown","step":111,"tenths":56,"tick":111,"tiles":5.6}
+{"events":[],"frame":56,"held":"enemy","state":"Cooldown","step":113,"tenths":56,"tick":113,"tiles":5.6}
+{"events":[],"frame":57,"held":"enemy","state":"Cooldown","step":115,"tenths":56,"tick":115,"tiles":5.6}
+{"events":[],"frame":58,"held":"enemy","state":"Cooldown","step":117,"tenths":56,"tick":117,"tiles":5.6}
+{"events":[],"frame":59,"held":"enemy","state":"Cooldown","step":119,"tenths":56,"tick":119,"tiles":5.6}
+{"events":["key Right"],"frame":60,"held":"enemy","state":"Cooldown","step":121,"tenths":57,"tick":121,"tiles":5.7}
+{"events":[],"frame":61,"held":"enemy","state":"Cooldown","step":123,"tenths":57,"tick":123,"tiles":5.7}
+{"events":[],"frame":62,"held":"enemy","state":"Cooldown","step":125,"tenths":57,"tick":125,"tiles":5.7}
+{"events":[],"frame":63,"held":"enemy","state":"Cooldown","step":127,"tenths":57,"tick":127,"tiles":5.7}
+{"events":[],"frame":64,"held":"enemy","state":"Cooldown","step":129,"tenths":57,"tick":129,"tiles":5.7}
+{"events":["key Right"],"frame":65,"held":"enemy","state":"Cooldown","step":131,"tenths":58,"tick":131,"tiles":5.8}
+{"events":[],"frame":66,"held":"enemy","state":"Cooldown","step":133,"tenths":58,"tick":133,"tiles":5.8}
+{"events":[],"frame":67,"held":"enemy","state":"Cooldown","step":135,"tenths":58,"tick":135,"tiles":5.8}
+{"events":[],"frame":68,"held":"enemy","state":"Cooldown","step":137,"tenths":58,"tick":137,"tiles":5.8}
+{"events":[],"frame":69,"held":"enemy","state":"Cooldown","step":139,"tenths":58,"tick":139,"tiles":5.8}
+{"events":["key Right"],"frame":70,"held":"enemy","state":"Cooldown","step":141,"tenths":59,"tick":141,"tiles":5.9}
+{"events":[],"frame":71,"held":"enemy","state":"Cooldown","step":143,"tenths":59,"tick":143,"tiles":5.9}
+{"events":[],"frame":72,"held":"enemy","state":"Cooldown","step":145,"tenths":59,"tick":145,"tiles":5.9}
+{"events":[],"frame":73,"held":"enemy","state":"Cooldown","step":147,"tenths":59,"tick":147,"tiles":5.9}
+{"events":[],"frame":74,"held":"enemy","state":"Cooldown","step":149,"tenths":59,"tick":149,"tiles":5.9}
+{"events":["key Right"],"frame":75,"held":"enemy","state":"Cooldown","step":151,"tenths":60,"tick":151,"tiles":6.0}
+{"events":[],"frame":76,"held":"enemy","state":"Cooldown","step":153,"tenths":60,"tick":153,"tiles":6.0}
+{"events":[],"frame":77,"held":"enemy","state":"Cooldown","step":155,"tenths":60,"tick":155,"tiles":6.0}
+{"events":[],"frame":78,"held":"enemy","state":"Cooldown","step":157,"tenths":60,"tick":157,"tiles":6.0}
+{"events":[],"frame":79,"held":"enemy","state":"Cooldown","step":159,"tenths":60,"tick":159,"tiles":6.0}
+{"events":["key Right"],"frame":80,"held":"enemy","state":"Cooldown","step":161,"tenths":61,"tick":161,"tiles":6.1}
+{"events":[],"frame":81,"held":"enemy","state":"Cooldown","step":163,"tenths":61,"tick":163,"tiles":6.1}
+{"events":[],"frame":82,"held":"enemy","state":"Cooldown","step":165,"tenths":61,"tick":165,"tiles":6.1}
+{"events":[],"frame":83,"held":"enemy","state":"Cooldown","step":167,"tenths":61,"tick":167,"tiles":6.1}
+{"events":[],"frame":84,"held":"enemy","state":"Cooldown","step":169,"tenths":61,"tick":169,"tiles":6.1}
+{"events":["key Right"],"frame":85,"held":"enemy","state":"Cooldown","step":171,"tenths":62,"tick":171,"tiles":6.2}
+{"events":[],"frame":86,"held":"enemy","state":"Cooldown","step":173,"tenths":62,"tick":173,"tiles":6.2}
+{"events":[],"frame":87,"held":"enemy","state":"Cooldown","step":175,"tenths":62,"tick":175,"tiles":6.2}
+{"events":[],"frame":88,"held":"enemy","state":"Cooldown","step":177,"tenths":62,"tick":177,"tiles":6.2}
+{"events":[],"frame":89,"held":"enemy","state":"Cooldown","step":179,"tenths":62,"tick":179,"tiles":6.2}
+{"events":["key Right"],"frame":90,"held":"enemy","state":"Fire","step":181,"tenths":63,"tick":181,"tiles":6.3}
+{"events":[],"frame":91,"held":"enemy","state":"Cooldown","step":183,"tenths":63,"tick":183,"tiles":6.3}
+{"events":[],"frame":92,"held":"enemy","state":"Cooldown","step":185,"tenths":63,"tick":185,"tiles":6.3}
+{"events":[],"frame":93,"held":"enemy","state":"Cooldown","step":187,"tenths":63,"tick":187,"tiles":6.3}
+{"events":[],"frame":94,"held":"enemy","state":"Cooldown","step":189,"tenths":63,"tick":189,"tiles":6.3}
+{"events":["key Right"],"frame":95,"held":"enemy","state":"Cooldown","step":191,"tenths":64,"tick":191,"tiles":6.4}
+{"events":[],"frame":96,"held":"enemy","state":"Cooldown","step":193,"tenths":64,"tick":193,"tiles":6.4}
+{"events":[],"frame":97,"held":"enemy","state":"Cooldown","step":195,"tenths":64,"tick":195,"tiles":6.4}
+{"events":[],"frame":98,"held":"enemy","state":"Cooldown","step":197,"tenths":64,"tick":197,"tiles":6.4}
+{"events":[],"frame":99,"held":"enemy","state":"Cooldown","step":199,"tenths":64,"tick":199,"tiles":6.4}
+{"events":["key Right"],"frame":100,"held":"enemy","state":"Cooldown","step":201,"tenths":65,"tick":201,"tiles":6.5}
+{"events":[],"frame":101,"held":"enemy","state":"Cooldown","step":203,"tenths":65,"tick":203,"tiles":6.5}
+{"events":[],"frame":102,"held":"enemy","state":"Cooldown","step":205,"tenths":65,"tick":205,"tiles":6.5}
+{"events":[],"frame":103,"held":"enemy","state":"Cooldown","step":207,"tenths":65,"tick":207,"tiles":6.5}
+{"events":[],"frame":104,"held":"enemy","state":"Cooldown","step":209,"tenths":65,"tick":209,"tiles":6.5}
+{"events":["key Right"],"frame":105,"held":"enemy","state":"Cooldown","step":211,"tenths":66,"tick":211,"tiles":6.6}
+{"events":[],"frame":106,"held":"enemy","state":"Cooldown","step":213,"tenths":66,"tick":213,"tiles":6.6}
+{"events":[],"frame":107,"held":"enemy","state":"Cooldown","step":215,"tenths":66,"tick":215,"tiles":6.6}
+{"events":[],"frame":108,"held":"enemy","state":"Cooldown","step":217,"tenths":66,"tick":217,"tiles":6.6}
+{"events":[],"frame":109,"held":"enemy","state":"Cooldown","step":219,"tenths":66,"tick":219,"tiles":6.6}
+{"events":["key Right"],"frame":110,"held":"enemy","state":"Cooldown","step":221,"tenths":67,"tick":221,"tiles":6.7}
+{"events":[],"frame":111,"held":"enemy","state":"Cooldown","step":223,"tenths":67,"tick":223,"tiles":6.7}
+{"events":[],"frame":112,"held":"enemy","state":"Cooldown","step":225,"tenths":67,"tick":225,"tiles":6.7}
+{"events":[],"frame":113,"held":"enemy","state":"Cooldown","step":227,"tenths":67,"tick":227,"tiles":6.7}
+{"events":[],"frame":114,"held":"enemy","state":"Cooldown","step":229,"tenths":67,"tick":229,"tiles":6.7}
+{"events":["key Right"],"frame":115,"held":"enemy","state":"Cooldown","step":231,"tenths":68,"tick":231,"tiles":6.8}
+{"events":[],"frame":116,"held":"enemy","state":"Cooldown","step":233,"tenths":68,"tick":233,"tiles":6.8}
+{"events":[],"frame":117,"held":"enemy","state":"Cooldown","step":235,"tenths":68,"tick":235,"tiles":6.8}
+{"events":[],"frame":118,"held":"enemy","state":"Cooldown","step":237,"tenths":68,"tick":237,"tiles":6.8}
+{"events":[],"frame":119,"held":"enemy","state":"Cooldown","step":239,"tenths":68,"tick":239,"tiles":6.8}
+{"events":["key Right"],"frame":120,"held":"enemy","state":"Cooldown","step":241,"tenths":69,"tick":241,"tiles":6.9}
+{"events":[],"frame":121,"held":"enemy","state":"Cooldown","step":243,"tenths":69,"tick":243,"tiles":6.9}
+{"events":[],"frame":122,"held":"enemy","state":"Cooldown","step":245,"tenths":69,"tick":245,"tiles":6.9}
+{"events":[],"frame":123,"held":"enemy","state":"Cooldown","step":247,"tenths":69,"tick":247,"tiles":6.9}
+{"events":[],"frame":124,"held":"enemy","state":"Cooldown","step":249,"tenths":69,"tick":249,"tiles":6.9}
+{"events":["key Right"],"frame":125,"held":"enemy","state":"Cooldown","step":251,"tenths":70,"tick":251,"tiles":7.0}
+{"events":[],"frame":126,"held":"enemy","state":"Cooldown","step":253,"tenths":70,"tick":253,"tiles":7.0}
+{"events":[],"frame":127,"held":"enemy","state":"Cooldown","step":255,"tenths":70,"tick":255,"tiles":7.0}
+{"events":[],"frame":128,"held":"enemy","state":"Cooldown","step":257,"tenths":70,"tick":257,"tiles":7.0}
+{"events":[],"frame":129,"held":"enemy","state":"Cooldown","step":259,"tenths":70,"tick":259,"tiles":7.0}
+{"events":["key Right"],"frame":130,"held":"enemy","state":"Cooldown","step":261,"tenths":71,"tick":261,"tiles":7.1}
+{"events":[],"frame":131,"held":"enemy","state":"Cooldown","step":263,"tenths":71,"tick":263,"tiles":7.1}
+{"events":[],"frame":132,"held":"enemy","state":"Cooldown","step":265,"tenths":71,"tick":265,"tiles":7.1}
+{"events":[],"frame":133,"held":"enemy","state":"Cooldown","step":267,"tenths":71,"tick":267,"tiles":7.1}
+{"events":[],"frame":134,"held":"enemy","state":"Cooldown","step":269,"tenths":71,"tick":269,"tiles":7.1}
+{"events":["key Right"],"frame":135,"held":"enemy","state":"Fire","step":271,"tenths":72,"tick":271,"tiles":7.2}
+{"events":[],"frame":136,"held":"enemy","state":"Cooldown","step":273,"tenths":72,"tick":273,"tiles":7.2}
+{"events":[],"frame":137,"held":"enemy","state":"Cooldown","step":275,"tenths":72,"tick":275,"tiles":7.2}
+{"events":[],"frame":138,"held":"enemy","state":"Cooldown","step":277,"tenths":72,"tick":277,"tiles":7.2}
+{"events":[],"frame":139,"held":"enemy","state":"Cooldown","step":279,"tenths":72,"tick":279,"tiles":7.2}
+{"events":["key Right"],"frame":140,"held":"enemy","state":"Cooldown","step":281,"tenths":73,"tick":281,"tiles":7.3}
+{"events":[],"frame":141,"held":"enemy","state":"Cooldown","step":283,"tenths":73,"tick":283,"tiles":7.3}
+{"events":[],"frame":142,"held":"enemy","state":"Cooldown","step":285,"tenths":73,"tick":285,"tiles":7.3}
+{"events":[],"frame":143,"held":"enemy","state":"Cooldown","step":287,"tenths":73,"tick":287,"tiles":7.3}
+{"events":[],"frame":144,"held":"enemy","state":"Cooldown","step":289,"tenths":73,"tick":289,"tiles":7.3}
+{"events":["key Right"],"frame":145,"held":"enemy","state":"Cooldown","step":291,"tenths":74,"tick":291,"tiles":7.4}
+{"events":[],"frame":146,"held":"enemy","state":"Cooldown","step":293,"tenths":74,"tick":293,"tiles":7.4}
+{"events":[],"frame":147,"held":"enemy","state":"Cooldown","step":295,"tenths":74,"tick":295,"tiles":7.4}
+{"events":[],"frame":148,"held":"enemy","state":"Cooldown","step":297,"tenths":74,"tick":297,"tiles":7.4}
+{"events":[],"frame":149,"held":"enemy","state":"Cooldown","step":299,"tenths":74,"tick":299,"tiles":7.4}
+{"events":["key Right"],"frame":150,"held":"enemy","state":"Cooldown","step":301,"tenths":75,"tick":301,"tiles":7.5}
+{"events":[],"frame":151,"held":"enemy","state":"Cooldown","step":303,"tenths":75,"tick":303,"tiles":7.5}
+{"events":[],"frame":152,"held":"enemy","state":"Cooldown","step":305,"tenths":75,"tick":305,"tiles":7.5}
+{"events":[],"frame":153,"held":"enemy","state":"Cooldown","step":307,"tenths":75,"tick":307,"tiles":7.5}
+{"events":[],"frame":154,"held":"enemy","state":"Cooldown","step":309,"tenths":75,"tick":309,"tiles":7.5}
+{"events":["key Right"],"frame":155,"held":"enemy","state":"Cooldown","step":311,"tenths":76,"tick":311,"tiles":7.6}
+{"events":[],"frame":156,"held":"enemy","state":"Cooldown","step":313,"tenths":76,"tick":313,"tiles":7.6}
+{"events":[],"frame":157,"held":"enemy","state":"Cooldown","step":315,"tenths":76,"tick":315,"tiles":7.6}
+{"events":[],"frame":158,"held":"enemy","state":"Cooldown","step":317,"tenths":76,"tick":317,"tiles":7.6}
+{"events":[],"frame":159,"held":"enemy","state":"Cooldown","step":319,"tenths":76,"tick":319,"tiles":7.6}
+{"events":["key Right"],"frame":160,"held":"enemy","state":"Cooldown","step":321,"tenths":77,"tick":321,"tiles":7.7}
+{"events":[],"frame":161,"held":"enemy","state":"Cooldown","step":323,"tenths":77,"tick":323,"tiles":7.7}
+{"events":[],"frame":162,"held":"enemy","state":"Cooldown","step":325,"tenths":77,"tick":325,"tiles":7.7}
+{"events":[],"frame":163,"held":"enemy","state":"Cooldown","step":327,"tenths":77,"tick":327,"tiles":7.7}
+{"events":[],"frame":164,"held":"enemy","state":"Cooldown","step":329,"tenths":77,"tick":329,"tiles":7.7}
+{"events":["key Right"],"frame":165,"held":"enemy","state":"Cooldown","step":331,"tenths":78,"tick":331,"tiles":7.8}
+{"events":[],"frame":166,"held":"enemy","state":"Cooldown","step":333,"tenths":78,"tick":333,"tiles":7.8}
+{"events":[],"frame":167,"held":"enemy","state":"Cooldown","step":335,"tenths":78,"tick":335,"tiles":7.8}
+{"events":[],"frame":168,"held":"enemy","state":"Cooldown","step":337,"tenths":78,"tick":337,"tiles":7.8}
+{"events":[],"frame":169,"held":"enemy","state":"Cooldown","step":339,"tenths":78,"tick":339,"tiles":7.8}
+{"events":["key Right"],"frame":170,"held":"enemy","state":"Cooldown","step":341,"tenths":79,"tick":341,"tiles":7.9}
+{"events":[],"frame":171,"held":"enemy","state":"Cooldown","step":343,"tenths":79,"tick":343,"tiles":7.9}
+{"events":[],"frame":172,"held":"enemy","state":"Cooldown","step":345,"tenths":79,"tick":345,"tiles":7.9}
+{"events":[],"frame":173,"held":"enemy","state":"Cooldown","step":347,"tenths":79,"tick":347,"tiles":7.9}
+{"events":[],"frame":174,"held":"enemy","state":"Cooldown","step":349,"tenths":79,"tick":349,"tiles":7.9}
+{"events":["key Right"],"frame":175,"held":"enemy","state":"Cooldown","step":351,"tenths":80,"tick":351,"tiles":8.0}
+{"events":[],"frame":176,"held":"enemy","state":"Cooldown","step":353,"tenths":80,"tick":353,"tiles":8.0}
+{"events":[],"frame":177,"held":"enemy","state":"Cooldown","step":355,"tenths":80,"tick":355,"tiles":8.0}
+{"events":[],"frame":178,"held":"enemy","state":"Cooldown","step":357,"tenths":80,"tick":357,"tiles":8.0}
+{"events":[],"frame":179,"held":"enemy","state":"Cooldown","step":359,"tenths":80,"tick":359,"tiles":8.0}
+{"events":[],"frame":180,"held":"enemy","state":"Fire","step":361,"tenths":80,"tick":361,"tiles":8.0}
+{"events":[],"frame":181,"held":"enemy","state":"Cooldown","step":363,"tenths":80,"tick":363,"tiles":8.0}
+{"events":[],"frame":182,"held":"enemy","state":"Cooldown","step":365,"tenths":80,"tick":365,"tiles":8.0}
+{"events":[],"frame":183,"held":"enemy","state":"Cooldown","step":367,"tenths":80,"tick":367,"tiles":8.0}
+{"events":[],"frame":184,"held":"enemy","state":"Cooldown","step":369,"tenths":80,"tick":369,"tiles":8.0}
+{"events":[],"frame":185,"held":"enemy","state":"Cooldown","step":371,"tenths":80,"tick":371,"tiles":8.0}
+{"events":[],"frame":186,"held":"enemy","state":"Cooldown","step":373,"tenths":80,"tick":373,"tiles":8.0}
+{"events":[],"frame":187,"held":"enemy","state":"Cooldown","step":375,"tenths":80,"tick":375,"tiles":8.0}
+{"events":[],"frame":188,"held":"enemy","state":"Cooldown","step":377,"tenths":80,"tick":377,"tiles":8.0}
+{"events":[],"frame":189,"held":"enemy","state":"Cooldown","step":379,"tenths":80,"tick":379,"tiles":8.0}
+{"events":[],"frame":190,"held":"enemy","state":"Cooldown","step":381,"tenths":80,"tick":381,"tiles":8.0}
+{"events":[],"frame":191,"held":"enemy","state":"Cooldown","step":383,"tenths":80,"tick":383,"tiles":8.0}
+{"events":[],"frame":192,"held":"enemy","state":"Cooldown","step":385,"tenths":80,"tick":385,"tiles":8.0}
+{"events":[],"frame":193,"held":"enemy","state":"Cooldown","step":387,"tenths":80,"tick":387,"tiles":8.0}
+{"events":[],"frame":194,"held":"enemy","state":"Cooldown","step":389,"tenths":80,"tick":389,"tiles":8.0}
+{"events":[],"frame":195,"held":"enemy","state":"Cooldown","step":391,"tenths":80,"tick":391,"tiles":8.0}
+{"events":[],"frame":196,"held":"enemy","state":"Cooldown","step":393,"tenths":80,"tick":393,"tiles":8.0}
+{"events":[],"frame":197,"held":"enemy","state":"Cooldown","step":395,"tenths":80,"tick":395,"tiles":8.0}
+{"events":[],"frame":198,"held":"enemy","state":"Cooldown","step":397,"tenths":80,"tick":397,"tiles":8.0}
+{"events":[],"frame":199,"held":"enemy","state":"Cooldown","step":399,"tenths":80,"tick":399,"tiles":8.0}
+{"events":[],"frame":200,"held":"enemy","state":"Cooldown","step":401,"tenths":80,"tick":401,"tiles":8.0}
+{"events":[],"frame":201,"held":"enemy","state":"Cooldown","step":403,"tenths":80,"tick":403,"tiles":8.0}
+{"events":[],"frame":202,"held":"enemy","state":"Cooldown","step":405,"tenths":80,"tick":405,"tiles":8.0}
+{"events":[],"frame":203,"held":"enemy","state":"Cooldown","step":407,"tenths":80,"tick":407,"tiles":8.0}
+{"events":[],"frame":204,"held":"enemy","state":"Cooldown","step":409,"tenths":80,"tick":409,"tiles":8.0}
+{"events":[],"frame":205,"held":"enemy","state":"Cooldown","step":411,"tenths":80,"tick":411,"tiles":8.0}
+{"events":[],"frame":206,"held":"enemy","state":"Cooldown","step":413,"tenths":80,"tick":413,"tiles":8.0}
+{"events":[],"frame":207,"held":"enemy","state":"Cooldown","step":415,"tenths":80,"tick":415,"tiles":8.0}
+{"events":[],"frame":208,"held":"enemy","state":"Cooldown","step":417,"tenths":80,"tick":417,"tiles":8.0}
+{"events":[],"frame":209,"held":"enemy","state":"Cooldown","step":419,"tenths":80,"tick":419,"tiles":8.0}
+{"events":["key Right"],"frame":210,"held":"","state":"Cooldown","step":421,"tenths":81,"tick":421,"tiles":8.1}
+{"events":[],"frame":211,"held":"","state":"Cooldown","step":423,"tenths":81,"tick":423,"tiles":8.1}
+{"events":[],"frame":212,"held":"","state":"Cooldown","step":425,"tenths":81,"tick":425,"tiles":8.1}
+{"events":[],"frame":213,"held":"","state":"Cooldown","step":427,"tenths":81,"tick":427,"tiles":8.1}
+{"events":[],"frame":214,"held":"","state":"Cooldown","step":429,"tenths":81,"tick":429,"tiles":8.1}
+{"events":[],"frame":215,"held":"","state":"Cooldown","step":431,"tenths":81,"tick":431,"tiles":8.1}
+{"events":[],"frame":216,"held":"","state":"Cooldown","step":433,"tenths":81,"tick":433,"tiles":8.1}
+{"events":[],"frame":217,"held":"","state":"Cooldown","step":435,"tenths":81,"tick":435,"tiles":8.1}
+{"events":[],"frame":218,"held":"","state":"Cooldown","step":437,"tenths":81,"tick":437,"tiles":8.1}
+{"events":[],"frame":219,"held":"","state":"Cooldown","step":439,"tenths":81,"tick":439,"tiles":8.1}
+{"events":[],"frame":220,"held":"","state":"Cooldown","step":441,"tenths":81,"tick":441,"tiles":8.1}
+{"events":[],"frame":221,"held":"","state":"Cooldown","step":443,"tenths":81,"tick":443,"tiles":8.1}
+{"events":[],"frame":222,"held":"","state":"Cooldown","step":445,"tenths":81,"tick":445,"tiles":8.1}
+{"events":[],"frame":223,"held":"","state":"Cooldown","step":447,"tenths":81,"tick":447,"tiles":8.1}
+{"events":[],"frame":224,"held":"","state":"Cooldown","step":449,"tenths":81,"tick":449,"tiles":8.1}
+{"events":[],"frame":225,"held":"","state":"Idle","step":451,"tenths":81,"tick":451,"tiles":8.1}
+{"events":[],"frame":226,"held":"","state":"Idle","step":453,"tenths":81,"tick":453,"tiles":8.1}
+{"events":[],"frame":227,"held":"","state":"Idle","step":455,"tenths":81,"tick":455,"tiles":8.1}
+{"events":[],"frame":228,"held":"","state":"Idle","step":457,"tenths":81,"tick":457,"tiles":8.1}
+{"events":[],"frame":229,"held":"","state":"Idle","step":459,"tenths":81,"tick":459,"tiles":8.1}
+{"events":[],"frame":230,"held":"","state":"Idle","step":461,"tenths":81,"tick":461,"tiles":8.1}
+{"events":[],"frame":231,"held":"","state":"Idle","step":463,"tenths":81,"tick":463,"tiles":8.1}
+{"events":[],"frame":232,"held":"","state":"Idle","step":465,"tenths":81,"tick":465,"tiles":8.1}
+{"events":[],"frame":233,"held":"","state":"Idle","step":467,"tenths":81,"tick":467,"tiles":8.1}
+{"events":[],"frame":234,"held":"","state":"Idle","step":469,"tenths":81,"tick":469,"tiles":8.1}
+{"events":[],"frame":235,"held":"","state":"Idle","step":471,"tenths":81,"tick":471,"tiles":8.1}
+{"events":[],"frame":236,"held":"","state":"Idle","step":473,"tenths":81,"tick":473,"tiles":8.1}
+{"events":[],"frame":237,"held":"","state":"Idle","step":475,"tenths":81,"tick":475,"tiles":8.1}
+{"events":[],"frame":238,"held":"","state":"Idle","step":477,"tenths":81,"tick":477,"tiles":8.1}
+{"events":[],"frame":239,"held":"","state":"Idle","step":479,"tenths":81,"tick":479,"tiles":8.1}
+{"events":[],"frame":240,"held":"","state":"Idle","step":481,"tenths":81,"tick":481,"tiles":8.1}
+{"events":[],"frame":241,"held":"","state":"Idle","step":483,"tenths":81,"tick":483,"tiles":8.1}
+{"events":[],"frame":242,"held":"","state":"Idle","step":485,"tenths":81,"tick":485,"tiles":8.1}
+{"events":[],"frame":243,"held":"","state":"Idle","step":487,"tenths":81,"tick":487,"tiles":8.1}
+{"events":[],"frame":244,"held":"","state":"Idle","step":489,"tenths":81,"tick":489,"tiles":8.1}
+{"events":[],"frame":245,"held":"","state":"Idle","step":491,"tenths":81,"tick":491,"tiles":8.1}
+{"events":[],"frame":246,"held":"","state":"Idle","step":493,"tenths":81,"tick":493,"tiles":8.1}
+{"events":[],"frame":247,"held":"","state":"Idle","step":495,"tenths":81,"tick":495,"tiles":8.1}
+{"events":[],"frame":248,"held":"","state":"Idle","step":497,"tenths":81,"tick":497,"tiles":8.1}
+{"events":[],"frame":249,"held":"","state":"Idle","step":499,"tenths":81,"tick":499,"tiles":8.1}
+{"events":[],"frame":250,"held":"","state":"Idle","step":501,"tenths":81,"tick":501,"tiles":8.1}
+{"events":[],"frame":251,"held":"","state":"Idle","step":503,"tenths":81,"tick":503,"tiles":8.1}
+{"events":[],"frame":252,"held":"","state":"Idle","step":505,"tenths":81,"tick":505,"tiles":8.1}
+{"events":[],"frame":253,"held":"","state":"Idle","step":507,"tenths":81,"tick":507,"tiles":8.1}
+{"events":[],"frame":254,"held":"","state":"Idle","step":509,"tenths":81,"tick":509,"tiles":8.1}
+{"events":[],"frame":255,"held":"","state":"Idle","step":511,"tenths":81,"tick":511,"tiles":8.1}
+{"events":[],"frame":256,"held":"","state":"Idle","step":513,"tenths":81,"tick":513,"tiles":8.1}
+{"events":[],"frame":257,"held":"","state":"Idle","step":515,"tenths":81,"tick":515,"tiles":8.1}
+{"events":[],"frame":258,"held":"","state":"Idle","step":517,"tenths":81,"tick":517,"tiles":8.1}
+{"events":[],"frame":259,"held":"","state":"Idle","step":519,"tenths":81,"tick":519,"tiles":8.1}
+{"events":[],"frame":260,"held":"","state":"Idle","step":521,"tenths":81,"tick":521,"tiles":8.1}
+{"events":[],"frame":261,"held":"","state":"Idle","step":523,"tenths":81,"tick":523,"tiles":8.1}
+{"events":[],"frame":262,"held":"","state":"Idle","step":525,"tenths":81,"tick":525,"tiles":8.1}
+{"events":[],"frame":263,"held":"","state":"Idle","step":527,"tenths":81,"tick":527,"tiles":8.1}
+{"events":[],"frame":264,"held":"","state":"Idle","step":529,"tenths":81,"tick":529,"tiles":8.1}
+{"events":[],"frame":265,"held":"","state":"Idle","step":531,"tenths":81,"tick":531,"tiles":8.1}
+{"events":[],"frame":266,"held":"","state":"Idle","step":533,"tenths":81,"tick":533,"tiles":8.1}
+{"events":[],"frame":267,"held":"","state":"Idle","step":535,"tenths":81,"tick":535,"tiles":8.1}
+{"events":[],"frame":268,"held":"","state":"Idle","step":537,"tenths":81,"tick":537,"tiles":8.1}
+{"events":[],"frame":269,"held":"","state":"Idle","step":539,"tenths":81,"tick":539,"tiles":8.1}
+{"events":[],"frame":270,"held":"","state":"Idle","step":541,"tenths":81,"tick":541,"tiles":8.1}
+{"events":[],"frame":271,"held":"","state":"Idle","step":543,"tenths":81,"tick":543,"tiles":8.1}
+{"events":[],"frame":272,"held":"","state":"Idle","step":545,"tenths":81,"tick":545,"tiles":8.1}
+{"events":[],"frame":273,"held":"","state":"Idle","step":547,"tenths":81,"tick":547,"tiles":8.1}
+{"events":[],"frame":274,"held":"","state":"Idle","step":549,"tenths":81,"tick":549,"tiles":8.1}
+{"events":[],"frame":275,"held":"","state":"Idle","step":551,"tenths":81,"tick":551,"tiles":8.1}
+{"events":[],"frame":276,"held":"","state":"Idle","step":553,"tenths":81,"tick":553,"tiles":8.1}
+{"events":[],"frame":277,"held":"","state":"Idle","step":555,"tenths":81,"tick":555,"tiles":8.1}
+{"events":[],"frame":278,"held":"","state":"Idle","step":557,"tenths":81,"tick":557,"tiles":8.1}
+{"events":[],"frame":279,"held":"","state":"Idle","step":559,"tenths":81,"tick":559,"tiles":8.1}
+{"events":["key Left"],"frame":280,"held":"","state":"Idle","step":561,"tenths":80,"tick":561,"tiles":8.0}
+{"events":[],"frame":281,"held":"","state":"Idle","step":563,"tenths":80,"tick":563,"tiles":8.0}
+{"events":[],"frame":282,"held":"","state":"Idle","step":565,"tenths":80,"tick":565,"tiles":8.0}
+{"events":[],"frame":283,"held":"","state":"Idle","step":567,"tenths":80,"tick":567,"tiles":8.0}
+{"events":[],"frame":284,"held":"","state":"Idle","step":569,"tenths":80,"tick":569,"tiles":8.0}
+{"events":["key Left"],"frame":285,"held":"","state":"Idle","step":571,"tenths":79,"tick":571,"tiles":7.9}
+{"events":[],"frame":286,"held":"","state":"Idle","step":573,"tenths":79,"tick":573,"tiles":7.9}
+{"events":[],"frame":287,"held":"","state":"Idle","step":575,"tenths":79,"tick":575,"tiles":7.9}
+{"events":[],"frame":288,"held":"","state":"Idle","step":577,"tenths":79,"tick":577,"tiles":7.9}
+{"events":[],"frame":289,"held":"","state":"Idle","step":579,"tenths":79,"tick":579,"tiles":7.9}
+{"events":["key Left"],"frame":290,"held":"","state":"Idle","step":581,"tenths":78,"tick":581,"tiles":7.8}
+{"events":[],"frame":291,"held":"","state":"Idle","step":583,"tenths":78,"tick":583,"tiles":7.8}
+{"events":[],"frame":292,"held":"","state":"Idle","step":585,"tenths":78,"tick":585,"tiles":7.8}
+{"events":[],"frame":293,"held":"","state":"Idle","step":587,"tenths":78,"tick":587,"tiles":7.8}
+{"events":[],"frame":294,"held":"","state":"Idle","step":589,"tenths":78,"tick":589,"tiles":7.8}
+{"events":["key Left"],"frame":295,"held":"","state":"Idle","step":591,"tenths":77,"tick":591,"tiles":7.7}
+{"events":[],"frame":296,"held":"","state":"Idle","step":593,"tenths":77,"tick":593,"tiles":7.7}
+{"events":[],"frame":297,"held":"","state":"Idle","step":595,"tenths":77,"tick":595,"tiles":7.7}
+{"events":[],"frame":298,"held":"","state":"Idle","step":597,"tenths":77,"tick":597,"tiles":7.7}
+{"events":[],"frame":299,"held":"","state":"Idle","step":599,"tenths":77,"tick":599,"tiles":7.7}
+{"events":["key Left"],"frame":300,"held":"","state":"Idle","step":601,"tenths":76,"tick":601,"tiles":7.6}
+{"events":[],"frame":301,"held":"","state":"Idle","step":603,"tenths":76,"tick":603,"tiles":7.6}
+{"events":[],"frame":302,"held":"","state":"Idle","step":605,"tenths":76,"tick":605,"tiles":7.6}
+{"events":[],"frame":303,"held":"","state":"Idle","step":607,"tenths":76,"tick":607,"tiles":7.6}
+{"events":[],"frame":304,"held":"","state":"Idle","step":609,"tenths":76,"tick":609,"tiles":7.6}
+{"events":["key Left"],"frame":305,"held":"","state":"Idle","step":611,"tenths":75,"tick":611,"tiles":7.5}
+{"events":[],"frame":306,"held":"","state":"Idle","step":613,"tenths":75,"tick":613,"tiles":7.5}
+{"events":[],"frame":307,"held":"","state":"Idle","step":615,"tenths":75,"tick":615,"tiles":7.5}
+{"events":[],"frame":308,"held":"","state":"Idle","step":617,"tenths":75,"tick":617,"tiles":7.5}
+{"events":[],"frame":309,"held":"","state":"Idle","step":619,"tenths":75,"tick":619,"tiles":7.5}
+{"events":["key Left"],"frame":310,"held":"","state":"Idle","step":621,"tenths":74,"tick":621,"tiles":7.4}
+{"events":[],"frame":311,"held":"","state":"Idle","step":623,"tenths":74,"tick":623,"tiles":7.4}
+{"events":[],"frame":312,"held":"","state":"Idle","step":625,"tenths":74,"tick":625,"tiles":7.4}
+{"events":[],"frame":313,"held":"","state":"Idle","step":627,"tenths":74,"tick":627,"tiles":7.4}
+{"events":[],"frame":314,"held":"","state":"Idle","step":629,"tenths":74,"tick":629,"tiles":7.4}
+{"events":["key Left"],"frame":315,"held":"","state":"Idle","step":631,"tenths":73,"tick":631,"tiles":7.3}
+{"events":[],"frame":316,"held":"","state":"Idle","step":633,"tenths":73,"tick":633,"tiles":7.3}
+{"events":[],"frame":317,"held":"","state":"Idle","step":635,"tenths":73,"tick":635,"tiles":7.3}
+{"events":[],"frame":318,"held":"","state":"Idle","step":637,"tenths":73,"tick":637,"tiles":7.3}
+{"events":[],"frame":319,"held":"","state":"Idle","step":639,"tenths":73,"tick":639,"tiles":7.3}
+{"events":["key Left"],"frame":320,"held":"","state":"Idle","step":641,"tenths":72,"tick":641,"tiles":7.2}
+{"events":[],"frame":321,"held":"","state":"Idle","step":643,"tenths":72,"tick":643,"tiles":7.2}
+{"events":[],"frame":322,"held":"","state":"Idle","step":645,"tenths":72,"tick":645,"tiles":7.2}
+{"events":[],"frame":323,"held":"","state":"Idle","step":647,"tenths":72,"tick":647,"tiles":7.2}
+{"events":[],"frame":324,"held":"","state":"Idle","step":649,"tenths":72,"tick":649,"tiles":7.2}
+{"events":["key Left"],"frame":325,"held":"","state":"Idle","step":651,"tenths":71,"tick":651,"tiles":7.1}
+{"events":[],"frame":326,"held":"","state":"Idle","step":653,"tenths":71,"tick":653,"tiles":7.1}
+{"events":[],"frame":327,"held":"","state":"Idle","step":655,"tenths":71,"tick":655,"tiles":7.1}
+{"events":[],"frame":328,"held":"","state":"Idle","step":657,"tenths":71,"tick":657,"tiles":7.1}
+{"events":[],"frame":329,"held":"","state":"Idle","step":659,"tenths":71,"tick":659,"tiles":7.1}
+{"events":["key Left"],"frame":330,"held":"","state":"Idle","step":661,"tenths":70,"tick":661,"tiles":7.0}
+{"events":[],"frame":331,"held":"","state":"Idle","step":663,"tenths":70,"tick":663,"tiles":7.0}
+{"events":[],"frame":332,"held":"","state":"Idle","step":665,"tenths":70,"tick":665,"tiles":7.0}
+{"events":[],"frame":333,"held":"","state":"Idle","step":667,"tenths":70,"tick":667,"tiles":7.0}
+{"events":[],"frame":334,"held":"","state":"Idle","step":669,"tenths":70,"tick":669,"tiles":7.0}
+{"events":["key Left"],"frame":335,"held":"","state":"Idle","step":671,"tenths":69,"tick":671,"tiles":6.9}
+{"events":[],"frame":336,"held":"","state":"Idle","step":673,"tenths":69,"tick":673,"tiles":6.9}
+{"events":[],"frame":337,"held":"","state":"Idle","step":675,"tenths":69,"tick":675,"tiles":6.9}
+{"events":[],"frame":338,"held":"","state":"Idle","step":677,"tenths":69,"tick":677,"tiles":6.9}
+{"events":[],"frame":339,"held":"","state":"Idle","step":679,"tenths":69,"tick":679,"tiles":6.9}
+{"events":["key Left"],"frame":340,"held":"","state":"Idle","step":681,"tenths":68,"tick":681,"tiles":6.8}
+{"events":[],"frame":341,"held":"","state":"Idle","step":683,"tenths":68,"tick":683,"tiles":6.8}
+{"events":[],"frame":342,"held":"","state":"Idle","step":685,"tenths":68,"tick":685,"tiles":6.8}
+{"events":[],"frame":343,"held":"","state":"Idle","step":687,"tenths":68,"tick":687,"tiles":6.8}
+{"events":[],"frame":344,"held":"","state":"Idle","step":689,"tenths":68,"tick":689,"tiles":6.8}
+{"events":["key Left"],"frame":345,"held":"","state":"Idle","step":691,"tenths":67,"tick":691,"tiles":6.7}
+{"events":[],"frame":346,"held":"","state":"Idle","step":693,"tenths":67,"tick":693,"tiles":6.7}
+{"events":[],"frame":347,"held":"","state":"Idle","step":695,"tenths":67,"tick":695,"tiles":6.7}
+{"events":[],"frame":348,"held":"","state":"Idle","step":697,"tenths":67,"tick":697,"tiles":6.7}
+{"events":[],"frame":349,"held":"","state":"Idle","step":699,"tenths":67,"tick":699,"tiles":6.7}
+{"events":["key Left"],"frame":350,"held":"","state":"Idle","step":701,"tenths":66,"tick":701,"tiles":6.6}
+{"events":[],"frame":351,"held":"","state":"Idle","step":703,"tenths":66,"tick":703,"tiles":6.6}
+{"events":[],"frame":352,"held":"","state":"Idle","step":705,"tenths":66,"tick":705,"tiles":6.6}
+{"events":[],"frame":353,"held":"","state":"Idle","step":707,"tenths":66,"tick":707,"tiles":6.6}
+{"events":[],"frame":354,"held":"","state":"Idle","step":709,"tenths":66,"tick":709,"tiles":6.6}
+{"events":["key Left"],"frame":355,"held":"","state":"Idle","step":711,"tenths":65,"tick":711,"tiles":6.5}
+{"events":[],"frame":356,"held":"","state":"Idle","step":713,"tenths":65,"tick":713,"tiles":6.5}
+{"events":[],"frame":357,"held":"","state":"Idle","step":715,"tenths":65,"tick":715,"tiles":6.5}
+{"events":[],"frame":358,"held":"","state":"Idle","step":717,"tenths":65,"tick":717,"tiles":6.5}
+{"events":[],"frame":359,"held":"","state":"Idle","step":719,"tenths":65,"tick":719,"tiles":6.5}
+{"events":["key Left"],"frame":360,"held":"","state":"Idle","step":721,"tenths":64,"tick":721,"tiles":6.4}
+{"events":[],"frame":361,"held":"","state":"Idle","step":723,"tenths":64,"tick":723,"tiles":6.4}
+{"events":[],"frame":362,"held":"","state":"Idle","step":725,"tenths":64,"tick":725,"tiles":6.4}
+{"events":[],"frame":363,"held":"","state":"Idle","step":727,"tenths":64,"tick":727,"tiles":6.4}
+{"events":[],"frame":364,"held":"","state":"Idle","step":729,"tenths":64,"tick":729,"tiles":6.4}
+{"events":["key Left"],"frame":365,"held":"","state":"Idle","step":731,"tenths":63,"tick":731,"tiles":6.3}
+{"events":[],"frame":366,"held":"","state":"Idle","step":733,"tenths":63,"tick":733,"tiles":6.3}
+{"events":[],"frame":367,"held":"","state":"Idle","step":735,"tenths":63,"tick":735,"tiles":6.3}
+{"events":[],"frame":368,"held":"","state":"Idle","step":737,"tenths":63,"tick":737,"tiles":6.3}
+{"events":[],"frame":369,"held":"","state":"Idle","step":739,"tenths":63,"tick":739,"tiles":6.3}
+{"events":["key Left"],"frame":370,"held":"","state":"Idle","step":741,"tenths":62,"tick":741,"tiles":6.2}
+{"events":[],"frame":371,"held":"","state":"Idle","step":743,"tenths":62,"tick":743,"tiles":6.2}
+{"events":[],"frame":372,"held":"","state":"Idle","step":745,"tenths":62,"tick":745,"tiles":6.2}
+{"events":[],"frame":373,"held":"","state":"Idle","step":747,"tenths":62,"tick":747,"tiles":6.2}
+{"events":[],"frame":374,"held":"","state":"Idle","step":749,"tenths":62,"tick":749,"tiles":6.2}
+{"events":["key Left"],"frame":375,"held":"","state":"Idle","step":751,"tenths":61,"tick":751,"tiles":6.1}
+{"events":[],"frame":376,"held":"","state":"Idle","step":753,"tenths":61,"tick":753,"tiles":6.1}
+{"events":[],"frame":377,"held":"","state":"Idle","step":755,"tenths":61,"tick":755,"tiles":6.1}
+{"events":[],"frame":378,"held":"","state":"Idle","step":757,"tenths":61,"tick":757,"tiles":6.1}
+{"events":[],"frame":379,"held":"","state":"Idle","step":759,"tenths":61,"tick":759,"tiles":6.1}
+{"events":[],"frame":380,"held":"","state":"Idle","step":761,"tenths":61,"tick":761,"tiles":6.1}
+{"events":[],"frame":381,"held":"","state":"Idle","step":763,"tenths":61,"tick":763,"tiles":6.1}
+{"events":[],"frame":382,"held":"","state":"Idle","step":765,"tenths":61,"tick":765,"tiles":6.1}
+{"events":[],"frame":383,"held":"","state":"Idle","step":767,"tenths":61,"tick":767,"tiles":6.1}
+{"events":[],"frame":384,"held":"","state":"Idle","step":769,"tenths":61,"tick":769,"tiles":6.1}
+{"events":[],"frame":385,"held":"","state":"Idle","step":771,"tenths":61,"tick":771,"tiles":6.1}
+{"events":[],"frame":386,"held":"","state":"Idle","step":773,"tenths":61,"tick":773,"tiles":6.1}
+{"events":[],"frame":387,"held":"","state":"Idle","step":775,"tenths":61,"tick":775,"tiles":6.1}
+{"events":[],"frame":388,"held":"","state":"Idle","step":777,"tenths":61,"tick":777,"tiles":6.1}
+{"events":[],"frame":389,"held":"","state":"Idle","step":779,"tenths":61,"tick":779,"tiles":6.1}
+{"events":[],"frame":390,"held":"","state":"Idle","step":781,"tenths":61,"tick":781,"tiles":6.1}
+{"events":[],"frame":391,"held":"","state":"Idle","step":783,"tenths":61,"tick":783,"tiles":6.1}
+{"events":[],"frame":392,"held":"","state":"Idle","step":785,"tenths":61,"tick":785,"tiles":6.1}
+{"events":[],"frame":393,"held":"","state":"Idle","step":787,"tenths":61,"tick":787,"tiles":6.1}
+{"events":[],"frame":394,"held":"","state":"Idle","step":789,"tenths":61,"tick":789,"tiles":6.1}
+{"events":[],"frame":395,"held":"","state":"Idle","step":791,"tenths":61,"tick":791,"tiles":6.1}
+{"events":[],"frame":396,"held":"","state":"Idle","step":793,"tenths":61,"tick":793,"tiles":6.1}
+{"events":[],"frame":397,"held":"","state":"Idle","step":795,"tenths":61,"tick":795,"tiles":6.1}
+{"events":[],"frame":398,"held":"","state":"Idle","step":797,"tenths":61,"tick":797,"tiles":6.1}
+{"events":[],"frame":399,"held":"","state":"Idle","step":799,"tenths":61,"tick":799,"tiles":6.1}
+{"events":[],"frame":400,"held":"","state":"Idle","step":801,"tenths":61,"tick":801,"tiles":6.1}
+{"events":[],"frame":401,"held":"","state":"Idle","step":803,"tenths":61,"tick":803,"tiles":6.1}
+{"events":[],"frame":402,"held":"","state":"Idle","step":805,"tenths":61,"tick":805,"tiles":6.1}
+{"events":[],"frame":403,"held":"","state":"Idle","step":807,"tenths":61,"tick":807,"tiles":6.1}
+{"events":[],"frame":404,"held":"","state":"Idle","step":809,"tenths":61,"tick":809,"tiles":6.1}
+{"events":[],"frame":405,"held":"","state":"Idle","step":811,"tenths":61,"tick":811,"tiles":6.1}
+{"events":[],"frame":406,"held":"","state":"Idle","step":813,"tenths":61,"tick":813,"tiles":6.1}
+{"events":[],"frame":407,"held":"","state":"Idle","step":815,"tenths":61,"tick":815,"tiles":6.1}
+{"events":[],"frame":408,"held":"","state":"Idle","step":817,"tenths":61,"tick":817,"tiles":6.1}
+{"events":[],"frame":409,"held":"","state":"Idle","step":819,"tenths":61,"tick":819,"tiles":6.1}
+{"events":["key Left"],"frame":410,"held":"enemy","state":"Fire","step":821,"tenths":60,"tick":821,"tiles":6.0}
+{"events":[],"frame":411,"held":"enemy","state":"Cooldown","step":823,"tenths":60,"tick":823,"tiles":6.0}
+{"events":[],"frame":412,"held":"enemy","state":"Cooldown","step":825,"tenths":60,"tick":825,"tiles":6.0}
+{"events":[],"frame":413,"held":"enemy","state":"Cooldown","step":827,"tenths":60,"tick":827,"tiles":6.0}
+{"events":[],"frame":414,"held":"enemy","state":"Cooldown","step":829,"tenths":60,"tick":829,"tiles":6.0}
+{"events":[],"frame":415,"held":"enemy","state":"Cooldown","step":831,"tenths":60,"tick":831,"tiles":6.0}
+{"events":[],"frame":416,"held":"enemy","state":"Cooldown","step":833,"tenths":60,"tick":833,"tiles":6.0}
+{"events":[],"frame":417,"held":"enemy","state":"Cooldown","step":835,"tenths":60,"tick":835,"tiles":6.0}
+{"events":[],"frame":418,"held":"enemy","state":"Cooldown","step":837,"tenths":60,"tick":837,"tiles":6.0}
+{"events":[],"frame":419,"held":"enemy","state":"Cooldown","step":839,"tenths":60,"tick":839,"tiles":6.0}
+{"events":[],"frame":420,"held":"enemy","state":"Cooldown","step":841,"tenths":60,"tick":841,"tiles":6.0}
+{"events":[],"frame":421,"held":"enemy","state":"Cooldown","step":843,"tenths":60,"tick":843,"tiles":6.0}
+{"events":[],"frame":422,"held":"enemy","state":"Cooldown","step":845,"tenths":60,"tick":845,"tiles":6.0}
+{"events":[],"frame":423,"held":"enemy","state":"Cooldown","step":847,"tenths":60,"tick":847,"tiles":6.0}
+{"events":[],"frame":424,"held":"enemy","state":"Cooldown","step":849,"tenths":60,"tick":849,"tiles":6.0}
+{"events":[],"frame":425,"held":"enemy","state":"Cooldown","step":851,"tenths":60,"tick":851,"tiles":6.0}
+{"events":[],"frame":426,"held":"enemy","state":"Cooldown","step":853,"tenths":60,"tick":853,"tiles":6.0}
+{"events":[],"frame":427,"held":"enemy","state":"Cooldown","step":855,"tenths":60,"tick":855,"tiles":6.0}
+{"events":[],"frame":428,"held":"enemy","state":"Cooldown","step":857,"tenths":60,"tick":857,"tiles":6.0}
+{"events":[],"frame":429,"held":"enemy","state":"Cooldown","step":859,"tenths":60,"tick":859,"tiles":6.0}
+{"events":[],"frame":430,"held":"enemy","state":"Cooldown","step":861,"tenths":60,"tick":861,"tiles":6.0}
+{"events":[],"frame":431,"held":"enemy","state":"Cooldown","step":863,"tenths":60,"tick":863,"tiles":6.0}
+{"events":[],"frame":432,"held":"enemy","state":"Cooldown","step":865,"tenths":60,"tick":865,"tiles":6.0}
+{"events":[],"frame":433,"held":"enemy","state":"Cooldown","step":867,"tenths":60,"tick":867,"tiles":6.0}
+{"events":[],"frame":434,"held":"enemy","state":"Cooldown","step":869,"tenths":60,"tick":869,"tiles":6.0}
+{"events":[],"frame":435,"held":"enemy","state":"Cooldown","step":871,"tenths":60,"tick":871,"tiles":6.0}
+{"events":[],"frame":436,"held":"enemy","state":"Cooldown","step":873,"tenths":60,"tick":873,"tiles":6.0}
+{"events":[],"frame":437,"held":"enemy","state":"Cooldown","step":875,"tenths":60,"tick":875,"tiles":6.0}
+{"events":[],"frame":438,"held":"enemy","state":"Cooldown","step":877,"tenths":60,"tick":877,"tiles":6.0}
+{"events":[],"frame":439,"held":"enemy","state":"Cooldown","step":879,"tenths":60,"tick":879,"tiles":6.0}
+{"events":[],"frame":440,"held":"enemy","state":"Cooldown","step":881,"tenths":60,"tick":881,"tiles":6.0}
+{"events":[],"frame":441,"held":"enemy","state":"Cooldown","step":883,"tenths":60,"tick":883,"tiles":6.0}
+{"events":[],"frame":442,"held":"enemy","state":"Cooldown","step":885,"tenths":60,"tick":885,"tiles":6.0}
+{"events":[],"frame":443,"held":"enemy","state":"Cooldown","step":887,"tenths":60,"tick":887,"tiles":6.0}
+{"events":[],"frame":444,"held":"enemy","state":"Cooldown","step":889,"tenths":60,"tick":889,"tiles":6.0}
+{"events":[],"frame":445,"held":"enemy","state":"Cooldown","step":891,"tenths":60,"tick":891,"tiles":6.0}
+{"events":[],"frame":446,"held":"enemy","state":"Cooldown","step":893,"tenths":60,"tick":893,"tiles":6.0}
+{"events":[],"frame":447,"held":"enemy","state":"Cooldown","step":895,"tenths":60,"tick":895,"tiles":6.0}
+{"events":[],"frame":448,"held":"enemy","state":"Cooldown","step":897,"tenths":60,"tick":897,"tiles":6.0}
+{"events":[],"frame":449,"held":"enemy","state":"Cooldown","step":899,"tenths":60,"tick":899,"tiles":6.0}
+{"events":[],"frame":450,"held":"enemy","state":"Cooldown","step":901,"tenths":60,"tick":901,"tiles":6.0}
+{"events":[],"frame":451,"held":"enemy","state":"Cooldown","step":903,"tenths":60,"tick":903,"tiles":6.0}
+{"events":[],"frame":452,"held":"enemy","state":"Cooldown","step":905,"tenths":60,"tick":905,"tiles":6.0}
+{"events":[],"frame":453,"held":"enemy","state":"Cooldown","step":907,"tenths":60,"tick":907,"tiles":6.0}
+{"events":[],"frame":454,"held":"enemy","state":"Cooldown","step":909,"tenths":60,"tick":909,"tiles":6.0}
+{"events":[],"frame":455,"held":"enemy","state":"Fire","step":911,"tenths":60,"tick":911,"tiles":6.0}
+{"events":[],"frame":456,"held":"enemy","state":"Cooldown","step":913,"tenths":60,"tick":913,"tiles":6.0}
+{"events":[],"frame":457,"held":"enemy","state":"Cooldown","step":915,"tenths":60,"tick":915,"tiles":6.0}
+{"events":[],"frame":458,"held":"enemy","state":"Cooldown","step":917,"tenths":60,"tick":917,"tiles":6.0}
+{"events":[],"frame":459,"held":"enemy","state":"Cooldown","step":919,"tenths":60,"tick":919,"tiles":6.0}
+{"events":[],"frame":460,"held":"enemy","state":"Cooldown","step":921,"tenths":60,"tick":921,"tiles":6.0}
+{"events":[],"frame":461,"held":"enemy","state":"Cooldown","step":923,"tenths":60,"tick":923,"tiles":6.0}
+{"events":[],"frame":462,"held":"enemy","state":"Cooldown","step":925,"tenths":60,"tick":925,"tiles":6.0}
+{"events":[],"frame":463,"held":"enemy","state":"Cooldown","step":927,"tenths":60,"tick":927,"tiles":6.0}
+{"events":[],"frame":464,"held":"enemy","state":"Cooldown","step":929,"tenths":60,"tick":929,"tiles":6.0}
+{"events":[],"frame":465,"held":"enemy","state":"Cooldown","step":931,"tenths":60,"tick":931,"tiles":6.0}
+{"events":[],"frame":466,"held":"enemy","state":"Cooldown","step":933,"tenths":60,"tick":933,"tiles":6.0}
+{"events":[],"frame":467,"held":"enemy","state":"Cooldown","step":935,"tenths":60,"tick":935,"tiles":6.0}
+{"events":[],"frame":468,"held":"enemy","state":"Cooldown","step":937,"tenths":60,"tick":937,"tiles":6.0}
+{"events":[],"frame":469,"held":"enemy","state":"Cooldown","step":939,"tenths":60,"tick":939,"tiles":6.0}
+{"events":[],"frame":470,"held":"enemy","state":"Cooldown","step":941,"tenths":60,"tick":941,"tiles":6.0}
+{"events":[],"frame":471,"held":"enemy","state":"Cooldown","step":943,"tenths":60,"tick":943,"tiles":6.0}
+{"events":[],"frame":472,"held":"enemy","state":"Cooldown","step":945,"tenths":60,"tick":945,"tiles":6.0}
+{"events":[],"frame":473,"held":"enemy","state":"Cooldown","step":947,"tenths":60,"tick":947,"tiles":6.0}
+{"events":[],"frame":474,"held":"enemy","state":"Cooldown","step":949,"tenths":60,"tick":949,"tiles":6.0}
+{"events":[],"frame":475,"held":"enemy","state":"Cooldown","step":951,"tenths":60,"tick":951,"tiles":6.0}
+{"events":[],"frame":476,"held":"enemy","state":"Cooldown","step":953,"tenths":60,"tick":953,"tiles":6.0}
+{"events":[],"frame":477,"held":"enemy","state":"Cooldown","step":955,"tenths":60,"tick":955,"tiles":6.0}
+{"events":[],"frame":478,"held":"enemy","state":"Cooldown","step":957,"tenths":60,"tick":957,"tiles":6.0}
+{"events":[],"frame":479,"held":"enemy","state":"Cooldown","step":959,"tenths":60,"tick":959,"tiles":6.0}

@@ -1,0 +1,11 @@
+--- teach/starter/features/turrets/turret_brain.gd (starter)
++++ teach/starter/features/turrets/turret_brain.gd (after the fix)
+@@ -25,7 +25,7 @@
+ 
+ ## Exercise X5: true when the turret should give up its target at this distance, in tiles (tutorial, X5).
+ func should_release_target(distance: float) -> bool:
+-	return false
++	return distance > Tuning.TURRET_RELEASE_TILES
+ 
+ ## Exercise X3: the damage of one shot (tutorial, X3).
+ func calculate_damage(has_card_a: bool, has_card_b: bool) -> float:

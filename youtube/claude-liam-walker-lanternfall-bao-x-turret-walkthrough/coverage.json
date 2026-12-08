@@ -1,0 +1,350 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-lanternfall-bao-x",
+  "build_id": "124b454082cfef4ca558441fa6ba7522df0ddf1488260edcb5edfdc6860302ef",
+  "source_revision": "cdcdffbab53e1c04e32e7173131eeb0eb682b4ca",
+  "build_id_method": "sha256 of `git ls-tree -r <revision> -- godot teach` (see CAPTURE.md)"
+ },
+ "scope": "Assignment 9 features only, as the film was asked for: the turret state machine in the real game (Lamp-Head with turret cards, the Engineer from the menu, F5 debug view), and the teaching projects' release scene. The game's earlier features (Assignments 2-8) are not inventoried and not claimed; this is not a complete walkthrough of the game.",
+ "captures": {
+  "turrets": {
+   "path": "capture/clean/take-turrets.mov",
+   "sha256": "d53f8c042a65535904182f23aeffc50366b96a190869765d1df5c985e68dde9d",
+   "build_id": "124b454082cfef4ca558441fa6ba7522df0ddf1488260edcb5edfdc6860302ef",
+   "method": "scripted-input",
+   "input_log": "capture/clean/take-turrets-log.jsonl",
+   "driver": "capture/film_driver.gd",
+   "dry_run_log": "capture/take-turrets-dryrun.jsonl"
+  },
+  "engineer": {
+   "path": "capture/take-engineer.avi",
+   "sha256": "1e952307a47ba7d93a1a6abf393cb039a44970deca3aeba86231385f8ca6db98",
+   "build_id": "124b454082cfef4ca558441fa6ba7522df0ddf1488260edcb5edfdc6860302ef",
+   "method": "scripted-input",
+   "input_log": "capture/clean/take-engineer-log.jsonl",
+   "driver": "capture/film_driver.gd",
+   "dry_run_log": "capture/take-engineer-dryrun.jsonl"
+  },
+  "starter-release": {
+   "path": "capture/take-starter-release.avi",
+   "sha256": "ed09eae54bf18487a2a55d5ee4677e4876e50b961100e4959dc689553242d7bf",
+   "build_id": "124b454082cfef4ca558441fa6ba7522df0ddf1488260edcb5edfdc6860302ef",
+   "method": "scripted-input",
+   "input_log": "capture/clean/take-starter-release-log.jsonl",
+   "driver": "capture/teach_driver.gd",
+   "dry_run_log": "capture/take-starter-release-dryrun.jsonl"
+  },
+  "solution-release": {
+   "path": "capture/take-solution-release.avi",
+   "sha256": "0b6e6a1d1cba3c8c94447c6e6a2433313de08e2cf62dc3b68e7f9ec85ed944e7",
+   "build_id": "124b454082cfef4ca558441fa6ba7522df0ddf1488260edcb5edfdc6860302ef",
+   "method": "scripted-input",
+   "input_log": "capture/clean/take-solution-release-log.jsonl",
+   "driver": "capture/teach_driver.gd",
+   "dry_run_log": "capture/take-solution-release-dryrun.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "debug-view-f5",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B05",
+     "start_s": 0.5,
+     "action_s": 0.667,
+     "end_s": 1.833,
+     "frames": [
+      15,
+      20,
+      55
+     ],
+     "observation": "F5 (frame 20) turns on the debug view: the 6-tile acquire ring and the 8-tile release ring around each turret, and a label with the state and HP.",
+     "riff": "The view only reads the brains; nothing in the decision changes when it is on."
+    }
+   ]
+  },
+  {
+   "id": "turret-deploy-and-cap",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B05",
+     "start_s": 0.667,
+     "action_s": 0.833,
+     "end_s": 14.833,
+     "frames": [
+      20,
+      25,
+      445
+     ],
+     "observation": "T places turret 1 at the courier's feet (frame 25); the HUD counts down the 300-tick deploy cooldown; turret 2 at frame 280, turret 3 at frame 440; the HUD then reads Turrets 3/3 · full.",
+     "riff": "Deploying is a separate rule from the brain: alive, unlocked, cooldown over and under the cap, all at once."
+    }
+   ]
+  },
+  {
+   "id": "fsm-idle-track-fire-cooldown",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B05",
+     "start_s": 14.567,
+     "action_s": 14.9,
+     "end_s": 16.033,
+     "frames": [
+      437,
+      447,
+      481
+     ],
+     "observation": "A moth crosses a 6-tile ring: the turret's label reads Track (frame 447), a tracer at frame 454 (Fire lasts one tick), Cooldown, then Idle at frame 476.",
+     "riff": "Fire for a single tick keeps the shot count exact; the 45-tick Cooldown is the real rate limit."
+    }
+   ]
+  },
+  {
+   "id": "cooldown-keeps-target",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B07",
+     "start_s": 33.433,
+     "action_s": 33.767,
+     "end_s": 34.667,
+     "frames": [
+      1003,
+      1013,
+      1040
+     ],
+     "observation": "Turret 1 in Cooldown still holds target #4 (frame 1013), its line on it and the barrel turning; it fires again at frame 1035.",
+     "riff": "Turning during Cooldown means the next shot can go on the first tick it is allowed."
+    }
+   ]
+  },
+  {
+   "id": "turret-takes-contact-damage",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B07",
+     "start_s": 39.5,
+     "action_s": 40.867,
+     "end_s": 42.0,
+     "frames": [
+      1185,
+      1226,
+      1260
+     ],
+     "observation": "The 9999-HP wraith (fixture, frame 1190) walks through turret 3: HP 6 to 4 (frame 1226) to 2 (frame 1250).",
+     "riff": "Turrets are targets too; the 48-tick hit gap keeps one enemy from destroying one in a frame."
+    }
+   ]
+  },
+  {
+   "id": "levelup-card-text-wraps",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B07",
+     "start_s": 42.3,
+     "action_s": 42.467,
+     "end_s": 43.967,
+     "frames": [
+      1269,
+      1274,
+      1319
+     ],
+     "observation": "The level-up screen (frame 1274) shows card descriptions wrapped inside their cards, the fix from Bao's play check.",
+     "riff": "Found by a person looking at the screen; no check had caught it."
+    }
+   ]
+  },
+  {
+   "id": "hysteresis-held-between-6-and-8",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B09",
+     "start_s": 46.533,
+     "action_s": 47.533,
+     "end_s": 49.0,
+     "frames": [
+      1396,
+      1426,
+      1470
+     ],
+     "observation": "Turret 3 still holds the wraith past 6 tiles (6.03 at frame 1426) and fires at it at 7.99 tiles (frame 1470).",
+     "riff": "Two thresholds instead of one: a target at the edge cannot make the turret flicker between Track and Idle."
+    }
+   ]
+  },
+  {
+   "id": "release-beyond-8",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B09",
+     "start_s": 48.533,
+     "action_s": 49.033,
+     "end_s": 50.033,
+     "frames": [
+      1456,
+      1471,
+      1501
+     ],
+     "observation": "At 8.03 tiles (frame 1471) turret 3 lets the wraith go and, on the same tick, takes a moth at 1.86 tiles.",
+     "riff": "Release and reselection happen in one decide() call, so no tick is wasted idle."
+    }
+   ]
+  },
+  {
+   "id": "acquire-only-within-6",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B09",
+     "start_s": 47.633,
+     "action_s": 48.633,
+     "end_s": 49.633,
+     "frames": [
+      1429,
+      1459,
+      1489
+     ],
+     "observation": "Turrets 1 and 2 never take the wraith: its closest is 6.01 tiles from turret 1 (frame 1459) and 6.01 from turret 2 (frame 1245).",
+     "riff": "Six point zero one is outside six: the boundary is exact, which is what exercise X2's boundary case tests."
+    }
+   ]
+  },
+  {
+   "id": "defeat-and-retry",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "turrets",
+     "beat_id": "B09",
+     "start_s": 68.4,
+     "action_s": 70.4,
+     "end_s": 73.733,
+     "frames": [
+      2052,
+      2112,
+      2212
+     ],
+     "observation": "Far from the turrets, after the wraith was removed (frame 1502), moths hit the courier 10 times; the run is lost at frame 2112; R (frame 2172) starts a new run with no turrets and deploying locked.",
+     "riff": "A retry resets the turrets with the run: they are run state, not saved progress."
+    }
+   ]
+  },
+  {
+   "id": "engineer-on-the-menu",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "engineer",
+     "beat_id": "B11",
+     "start_s": 0.0,
+     "action_s": 1.0,
+     "end_s": 2.5,
+     "frames": [
+      0,
+      30,
+      75
+     ],
+     "observation": "Right on the post office menu (frame 30) shows the Engineer's sprite (no white square), name and specialty: Beam · Deploys turrets from the start (T) · 14 HP.",
+     "riff": "The preview holds its texture now; the white square was a texture freed before it was drawn."
+    }
+   ]
+  },
+  {
+   "id": "engineer-deploys-on-tick-1",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "engineer",
+     "beat_id": "B11",
+     "start_s": 2.167,
+     "action_s": 2.5,
+     "end_s": 3.5,
+     "frames": [
+      65,
+      75,
+      105
+     ],
+     "observation": "Enter and T together (frame 75): the Engineer starts with 14 HP and a turret is placed on the first tick, with no card.",
+     "riff": "The Engineer starts with deploying unlocked and a cap of one; the Lamp-Head needs the Turret Kit card."
+    }
+   ]
+  },
+  {
+   "id": "turret-destroyed-frees-the-cap",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "engineer",
+     "beat_id": "B11",
+     "start_s": 14.667,
+     "action_s": 16.6,
+     "end_s": 28.0,
+     "frames": [
+      440,
+      498,
+      840
+     ],
+     "observation": "A held-still 9999-HP wraith (fixture, frame 450) wears the turret's 6 HP down; it is gone at frame 498; back on the spot, T (frame 820) deploys a new one.",
+     "riff": "The cap counts living turrets, so losing one is what makes room for the next."
+    }
+   ]
+  },
+  {
+   "id": "teach-starter-release-bug",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "starter-release",
+     "beat_id": "B14",
+     "start_s": 6.0,
+     "action_s": 7.0,
+     "end_s": 9.0,
+     "frames": [
+      180,
+      210,
+      270
+     ],
+     "observation": "In teach/starter's release scene the enemy reaches 8.1 tiles (frame 210) and the turret still holds it and fires.",
+     "riff": "The starter's should_release_target() returns false: the stub the learner replaces in exercise X5."
+    }
+   ]
+  },
+  {
+   "id": "teach-solution-release",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "solution-release",
+     "beat_id": "B16",
+     "start_s": 5.833,
+     "action_s": 7.0,
+     "end_s": 14.333,
+     "frames": [
+      175,
+      210,
+      430
+     ],
+     "observation": "In teach/solution's scene: held at 8.0 (frame 175), released at 8.1 (frame 210), idle at 6.1 (frame 375), locked on again at 6.0 (frame 410).",
+     "riff": "Coming back in, the turret stays idle until six: the same hysteresis as the game, in the greybox sandbox."
+    }
+   ]
+  }
+ ]
+}

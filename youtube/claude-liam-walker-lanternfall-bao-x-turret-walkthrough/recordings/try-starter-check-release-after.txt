@@ -1,0 +1,7 @@
+PASS release-tracks-at-5-tiles {"held":"enemy","state":"Fire"}
+PASS release-keeps-tracking-at-7-tiles {"held":"enemy","state":"Cooldown"}
+PASS release-keeps-tracking-at-exactly-8-tiles {"held":"enemy","state":"Cooldown"}
+PASS release-lets-go-beyond-8-tiles-within-one-tick {"held":"","state":"Cooldown"}
+PASS release-no-switching-between-5.9-and-6.1-tiles {"ticks_held":120,"ticks_idle":0}
+check_release: 5 checks, 0 failures
+exit 0
