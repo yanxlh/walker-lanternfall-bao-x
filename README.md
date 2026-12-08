@@ -346,7 +346,8 @@ python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-an
 [teach/TUTORIAL.md](teach/TUTORIAL.md), [teach/DEBUGGING.md](teach/DEBUGGING.md), [teach/REPORT.md](teach/REPORT.md),
 [TEST-REPORT.md](TEST-REPORT.md), [SOURCES.md](SOURCES.md), [ASSET-LOG.md](ASSET-LOG.md), [FRICTIONAL.md](FRICTIONAL.md).
 
-**Film:** not yet made.
+**Film:** “Lanternfall: Teaching the Turret” (godot-waikthrough + walker, source revision `cdcdffb`): [`youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`](youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/README.md). Explain → Show → Try; the gameplay is scripted input on the real game and the teaching projects, with its fixtures disclosed. The rendered file `claude-liam-walker-lanternfall-bao-x-turret-walkthrough.mp4` (3840 × 2160, 7:55, SHA-256 `7b8c0f1e45331380648a323bc42c81cc5a52b0f7f6da8ee95892d237e2cbccf7`) is not in git. Bao watched the film on 8 December 2026 (notes in FRICTIONAL.md). The film was made before the tryout of the same day, so its
+closing still says there was no tryout. Film link: not yet uploaded.
 
 **Known limitations**
 
@@ -363,4 +364,6 @@ python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-an
   of the values they record have changed.
 - "Turret Kit" and "Turret Mount" are working names. There is no turret sound.
 - The X2 exercise check does not test the equal-distance rule; the tutorial's challenge adds that check.
-- Until the tryout with a real person is done, every claim about how well the teaching works is a prediction.
+- One tryout (8 December 2026, reported by Bao): someone who has not taken this course and has not learned Godot did
+  X1, X2, X3 and X5 and passed every check, with no stuck point reported; X4 was not done. One person, outside the
+  learner the brief names: beyond that, every claim about how well the teaching works is a prediction.

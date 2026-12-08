@@ -1186,5 +1186,8 @@ names the line.
 **After the fixes (Bao, FRICTIONAL, 4 December):** "the descriptions I checked wrapped inside their cards, and the
 Engineer preview displayed its sprite." Left incomplete by Bao: the dash's brief effects and the turret's hit flash.
 
-**Tryout:** none so far. Bao: "I have not completed an independent learner tryout, so the predicted mistakes and claims
-about teaching effectiveness remain predictions."
+**Tryout:** none on 4 December (Bao: "I have not completed an independent learner tryout, so the predicted mistakes
+and claims about teaching effectiveness remain predictions."). On 8 December, reported by Bao: someone who has not
+taken this course and has not learned Godot played the game and did X1, X2, X3 and X5 in `teach/starter`; every check
+passed in the end; no stuck point, question or comment reported; X4 not done. Bao: “He could understand it and completed the game normally.” Details and what it does not
+show: `teach/REPORT.md` section 3.

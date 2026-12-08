@@ -12,7 +12,17 @@ Export: `exports/landscape/claude-liam-walker-lanternfall-bao-x-turret-walkthrou
 (475.17 s, 7 min 55 s), AAC 48 kHz stereo. Not in git.
 
 The section above is written by `art final`'s frame gate and is rewritten on every assembly. This section was added
-after the last assembly. Nobody but the agent has watched the film yet; Bao's viewing is still to come.
+after the last assembly.
+
+## Bao's viewing (8 December 2026)
+
+Bao watched the film:
+
+> “The overall structure is clear. I could follow the turret's four states and the difference between ‘acquire within 6 tiles, release only beyond 8’. The easiest part to understand was X5: first the starter's mistake, then the failure hint, the changed condition, and finally the passing result beside it. It connects the rule, the code and what happens in the game.
+>
+> “The part that is easier to lose is the first half, where the numbers come all at once: distances, the turn angle, the cooldown ticks and the damage bonuses are crowded together, and I needed to pause to take them in. When the three turrets appear at the same time, the range rings cross a lot, and I had to use the log on the right to tell which one was being talked about. The limits in the second half are clear: they keep ‘the checks pass’ apart from ‘someone has learned it’, and that should stay.
+>
+> “My assessment: it suits classmates who have done A7 and know a little GDScript; someone meeting a state machine for the first time may need to pause to read the code. As a walkthrough of the project it is well finished; as a follow-along tutorial, the X5 part is the most effective.”
 
 ## Machine checks
 
@@ -59,6 +69,8 @@ roughly ±0.5 s of error. Measured gaps (phrase minus action): within ±0.6 s fo
 
 ## Known, not fixed
 
+- B18 and B20 say there was no tryout. That was true when the film was made; the tryout of 8 December (reported by
+  Bao; `teach/REPORT.md` section 3) came after it.
 - The in-game fixture label in the turrets take is longer than the frame; its end ("removed 1 s after release") is cut
   off. Every gameplay beat's caption line carries the full list.
 - B22 opens on one black frame (the locked outro fades in from opacity 0) and shows faint blocks in the dark

@@ -548,3 +548,17 @@ The main difficulty in A9 was keeping the tutorial aligned with the game. The ea
 The visual walkthrough caught problems that passing logic checks did not reveal. Long upgrade descriptions were cut off, and the Engineer's menu preview appeared as a white square. After the fixes, the descriptions I checked wrapped inside their cards, and the Engineer preview displayed its sprite. The turret's small health bar was visible, but became harder to read among enemies and effects. Dash movement worked, while the brief dash effects and turret hit flashing were not reliably captured, so I am leaving those visual checks incomplete.
 
 The automated checks and agent walkthrough show that the implementation can run and that the tested rules behave as expected. They do not show whether another student can learn from the tutorial without help. I have not completed an independent learner tryout, so the predicted mistakes and claims about teaching effectiveness remain predictions.
+
+## 2026-12-07 (Mon) to 2026-12-08 (Tue) — the Assignment 9 film
+
+- I asked for the film: Explain → Show → Try, at most 15 minutes, 4K landscape, the godot-waikthrough skill with the walker modifier.
+- The film shows source revision `cdcdffb` (the release scene keeps the enemy's distance in tenths of a tile). It is 7 min 55 s; its scripted takes, fixtures and checks are in `youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`.
+- I watched the film on 8 December. My notes:
+
+  “The overall structure is clear. I could follow the turret's four states and the difference between ‘acquire within 6 tiles, release only beyond 8’. The easiest part to understand was X5: first the starter's mistake, then the failure hint, the changed condition, and finally the passing result beside it. It connects the rule, the code and what happens in the game.
+
+  “The part that is easier to lose is the first half, where the numbers come all at once: distances, the turn angle, the cooldown ticks and the damage bonuses are crowded together, and I needed to pause to take them in. When the three turrets appear at the same time, the range rings cross a lot, and I had to use the log on the right to tell which one was being talked about. The limits in the second half are clear: they keep ‘the checks pass’ apart from ‘someone has learned it’, and that should stay.
+
+  “My assessment: it suits classmates who have done A7 and know a little GDScript; someone meeting a state machine for the first time may need to pause to read the code. As a walkthrough of the project it is well finished; as a follow-along tutorial, the X5 part is the most effective.”
+- Tryout, 8 December: someone who has not taken this course and has not learned Godot played the game, then did X1, X2, X3 and X5 in `teach/starter`. Every check passed in the end. No stuck point, question or comment. X4 was not done. “He could understand it and completed the game normally.”
+- Trace: `cdcdffb` the film's source revision · `6e37668` the film's reel.

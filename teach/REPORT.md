@@ -1,9 +1,10 @@
 # Pedagogical report: teaching a turret's state machine
 
 Assignment 9, Lanternfall. Revision: the game code at `0eb739c`, plus the fix of the menu's Engineer preview. This report gives the learner and the objectives, an
-analysis of the implementation, and the predicted learner challenges set beside what has been observed. **The tryout
-with a real person has not happened yet. Until it has, every statement here about how well the teaching works is a
-prediction.**
+analysis of the implementation, and the predicted learner challenges set beside what has been observed. **One tryout
+with a real person has happened (8 December 2026, reported by Bao; section 3). One person, outside the learner this
+report names, does not measure how well the teaching works: beyond what that tryout showed, every statement here about
+it is a prediction.**
 
 Who wrote what: the learner, the objectives, the exercise designs, the predictions and the tutorial's explanations are
 Bao's (CHANGE-BRIEF.md, the sections marked BAO; `teach/TUTORIAL.md`). Claude Code wrote this report from those
@@ -98,16 +99,25 @@ Three turrets in the worst case take about 0.2 ms of a 16.7 ms frame, about 1.2%
 ## 3. Predicted learner challenges, and what has been observed
 
 Bao's four predictions (CHANGE-BRIEF), set beside what the checks do with each mistake and what has been seen so far.
-The tryout column stays empty until a real person has worked an exercise. As of 4 December, none has: "I have not
-completed an independent learner tryout, so the predicted mistakes and claims about teaching effectiveness remain
-predictions." (Bao, FRICTIONAL)
+On 4 December no tryout had happened: "I have not completed an independent learner tryout, so the predicted mistakes
+and claims about teaching effectiveness remain predictions." (Bao, FRICTIONAL)
+
+**The tryout, 8 December 2026 (reported by Bao):**
+- Who: someone who has not taken this course and has not learned Godot, so outside the learner of section 1.
+- What: played the game, then did X1, X2, X3 and X5 in `teach/starter`. X4, the written explanation, was not done.
+- Result: every check passed in the end.
+- Where they got stuck, questions, their words: none reported.
+- Bao: “He could understand it and completed the game normally.”
+- Change made to the tutorial in response: none.
+- Not recorded: the order of the exercises, how long each took, and whether a predicted mistake was made and corrected
+  on the way.
 
 | # | Prediction (Bao) | What the check does with it | Fresh-clone walkthrough (agent, no learner) | Tryout (a real person) | Matches? | Change made |
 |---|---|---|---|---|---|---|
-| 1 | The deploy condition written with `or` | `x1-condition-with-or` fails six of eight cases; the hint for the active-turret case is Bao's ("…misses the existing turret") | not seen: following the tutorial, the condition was written with `and` | — | — | — |
-| 2 | `< 6` for "within 6 tiles" | `x2-boundary-left-out` fails only the exactly-6-tiles case, with Bao's boundary hint | not seen | — | — | — |
-| 3 | The nearest enemy picked first, its life checked after | `x2-nearest-first-then-alive` fails the dead-enemy case | not seen | — | — | — |
-| 4 | The two bonuses multiplied (3.12) | `x3-bonuses-multiplied` fails the both-cards case, with Bao's hint | not seen | — | — | — |
+| 1 | The deploy condition written with `or` | `x1-condition-with-or` fails six of eight cases; the hint for the active-turret case is Bao's ("…misses the existing turret") | not seen: following the tutorial, the condition was written with `and` | no stuck point reported; the X1 check passed in the end | not known | none |
+| 2 | `< 6` for "within 6 tiles" | `x2-boundary-left-out` fails only the exactly-6-tiles case, with Bao's boundary hint | not seen | no stuck point reported; the X2 check passed in the end | not known | none |
+| 3 | The nearest enemy picked first, its life checked after | `x2-nearest-first-then-alive` fails the dead-enemy case | not seen | no stuck point reported; the X2 check passed in the end | not known | none |
+| 4 | The two bonuses multiplied (3.12) | `x3-bonuses-multiplied` fails the both-cards case, with Bao's hint | not seen | no stuck point reported; the X3 check passed in the end | not known | none |
 
 What the walkthrough did turn up, and the tutorial changes made for it (Bao's text, 4 December; `52562a1`):
 - `can_deploy()` takes four parameters while X1 names three conditions; the tutorial now explains all four.
@@ -116,7 +126,9 @@ What the walkthrough did turn up, and the tutorial changes made for it (Bao's te
 - The target scene had no equal-distance pair; the sandbox now has one (key E).
 - The challenge makes the learner's check files differ from the solution's; the tutorial now says that is expected.
 
-**Not yet known, and only a learner can show it:** whether a learner reads the hints as intended; where they get stuck;
-whether X4's answer shows they understand why the conditions are checked together; and whether the order X1–X5 works.
-REPORT will set the tryout's results here: the date, who, which exercise, where they got stuck, what the check told
-them, their words, and the tutorial change made in response.
+"Not known" in the table: the tryout reported no stuck point and a passing check, but not whether the predicted
+mistake was made and then corrected, so it neither confirms nor rules out a prediction.
+
+**Still not known:** whether X4's answer shows that a learner understands why the conditions are checked together (X4
+was not done); how a hint reads to a learner who gets one (no stuck point was reported, so no hint is known to have
+been read); and whether the result holds for the learner this report names, or for more than one person.
