@@ -347,7 +347,8 @@ python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-an
 [TEST-REPORT.md](TEST-REPORT.md), [SOURCES.md](SOURCES.md), [ASSET-LOG.md](ASSET-LOG.md), [FRICTIONAL.md](FRICTIONAL.md).
 
 **Film:** “Lanternfall: Teaching the Turret” (godot-waikthrough + walker, source revision `cdcdffb`): [`youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`](youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/README.md). Explain → Show → Try; the gameplay is scripted input on the real game and the teaching projects, with its fixtures disclosed. The rendered file `claude-liam-walker-lanternfall-bao-x-turret-walkthrough.mp4` (3840 × 2160, 7:55, SHA-256 `7b8c0f1e45331380648a323bc42c81cc5a52b0f7f6da8ee95892d237e2cbccf7`) is not in git. Bao watched the film on 8 December 2026 (notes in FRICTIONAL.md). The film was made before the tryout of the same day, so its
-closing still says there was no tryout. Film link: not yet uploaded.
+closing still says there was no tryout. Film link: https://drive.google.com/file/d/1v9uokzXUVIw_KAPB_6xaAXxljrrNPFyG/view
+(Google Drive; opened without signing in on 8 December 2026, where Drive's player lists 7:55).
 
 **Known limitations**
 
