@@ -37,6 +37,8 @@ var card_a := false
 var card_b := false
 var last_shot := 0.0
 var moved: Dummy
+## The release scenario's enemy distance in tenths of a tile, so the distance shown is the distance used (no drift).
+var moved_tenths := 50
 var tie_left_first := true
 
 func _ready() -> void:
@@ -135,9 +137,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif scenario == "deploy" and event.is_action_pressed("remove_turret") and not turrets.is_empty():
 		turrets.pop_back()
 	elif moved and event.is_action_pressed("ui_right"):
-		moved.position.x += 0.1 * Tuning.TILE_PX
+		moved_tenths += 1
+		moved.position.x = turrets[0].position.x + moved_tenths / 10.0 * Tuning.TILE_PX
 	elif moved and event.is_action_pressed("ui_left"):
-		moved.position.x -= 0.1 * Tuning.TILE_PX
+		moved_tenths -= 1
+		moved.position.x = turrets[0].position.x + moved_tenths / 10.0 * Tuning.TILE_PX
 	elif event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://scenes/index.tscn")
 
