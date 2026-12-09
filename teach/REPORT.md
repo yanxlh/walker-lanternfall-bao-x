@@ -126,6 +126,10 @@ What the walkthrough did turn up, and the tutorial changes made for it (Bao's te
 - The target scene had no equal-distance pair; the sandbox now has one (key E).
 - The challenge makes the learner's check files differ from the solution's; the tutorial now says that is expected.
 
+Bao's own fresh-clone walkthrough (8 December, tag a9 at `2c2a702`): all five exercises and the challenge done, every
+check passing at the end. It found that `run-teach-a9.sh` marks a finished starter WRONG; the tutorial now says the
+script checks the unmodified package (`a0d7a61`).
+
 "Not known" in the table: the tryout reported no stuck point and a passing check, but not whether the predicted
 mistake was made and then corrected, so it neither confirms nor rules out a prediction.
 

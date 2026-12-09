@@ -1,9 +1,9 @@
 # Debugging the turret
 
-Every entry below happened while this turret and its tests were built for Lanternfall (1–2 December 2026). Each
-gives the symptom, the output that showed it, the cause and the fix. Entries from the tryout will be added when it has
-happened. Unless an entry says otherwise, the mistake was the agent's (Claude Code), caught by a check or by reading
-the output.
+Every entry below happened while this turret, its tests and its tutorial were built for Lanternfall (1–8 December
+2026). Each gives the symptom, the output that showed it, the cause and the fix. The tryout of 8 December reported no
+stuck point, so no entry comes from it. Unless an entry says otherwise, the mistake was the agent's (Claude Code),
+caught by a check or by reading the output.
 
 ## In the technique
 
@@ -193,3 +193,21 @@ per turret per tick, turrets-engaged: pooled 34.3 us; per run 138.8, 32.0, 31.7 
 
 **Fix.** None to the code. The whole measurement was run again unchanged, and every process was within the budget
 (`evidence/assignment-9/cost-run2/`). Both runs are kept.
+
+### The combined check called a finished starter WRONG
+
+**Symptom.** After finishing every exercise in a fresh clone, `./scripts/run-teach-a9.sh` reported all four starter
+checks as WRONG, although each had passed. Bao found it in a walkthrough of the tutorial from a fresh clone (8 December).
+
+**What showed it** (the same run on a copy of that clone):
+
+```text
+GODOT_PROJECT=teach/starter ./scripts/run-test.sh check_deploy.gd 60 -> exit 0 (want 1), script errors 0 | check_deploy: 8 checks, 0 failures | WRONG
+```
+
+**Cause.** The script checks the release package: it expects every check to fail on the unfinished starter (`want 1`).
+A finished starter passes, so the script calls it wrong. The script was right about what it checks; the tutorial did
+not say what that was.
+
+**Fix.** None to the script. The tutorial, after the command, and the README now say that it checks the unmodified
+package, and that after the exercises each exercise's own check command is the one to use.

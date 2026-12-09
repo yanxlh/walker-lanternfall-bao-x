@@ -1192,3 +1192,13 @@ taken this course and has not learned Godot played the game and did X1, X2, X3 a
 passed in the end; no stuck point, question or comment reported; X4 not done. Bao: “He could understand it and completed the game normally.” After it Bao added three passages to
 `teach/TUTORIAL.md` for someone using Godot for the first time (sections 2, 6 and 9). Details and what it does not
 show: `teach/REPORT.md` section 3.
+
+**Fresh-clone walkthrough (HUMAN CHECK, Bao, 8 December):** a fresh clone of tag a9 from GitHub at `2c2a702`, before
+the tutorial changes that followed the tryout. Bao: “I went through the tutorial myself.” In that clone both teaching projects were imported in the
+editor, and Bao wrote X1, X2, X3 and X5 in the starter, wrote X4's answer, and added the challenge's two
+equal-distance cases to `check_target.gd`. Run on a copy of that clone: all four checks pass on the finished starter
+(`check_target`: 7 checks, the two challenge cases included), with no script error. Where the tutorial broke: after
+the exercises, `./scripts/run-teach-a9.sh` marks the four passing starter runs WRONG, because it expects an unmodified
+starter to fail (reported by Bao, reproduced on the copy). Change: the tutorial and README now say the script checks
+the unmodified package and that each exercise's own check command is the one to use afterwards (`a0d7a61`;
+`teach/DEBUGGING.md`).
