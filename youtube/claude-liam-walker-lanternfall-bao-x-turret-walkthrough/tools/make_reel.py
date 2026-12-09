@@ -158,6 +158,14 @@ BEATS = [
            "a second, and never moves. Unlike Assignment seven's player state machine, it reads game data, not the "
            "player's keys."),
           32, "The excerpt is the first sentence of Bao's tutorial section 3, verbatim; the card texts restate the same section."),
+    media_beat("B02B", "EXPLAIN",
+               ("State machines are old in games. Pac-Man's ghosts switch between chase, scatter and frightened, per "
+                "Jamey Pittman's Pac-Man Dossier. F.E.A.R.'s soldiers use a state machine of only three states, plus a "
+                "planner, per Jeff Orkin's GDC 2006 talk. Our own reading of why: few states are easy to test and to show."),
+               [("0.0", "two cited examples and one labelled reading"), ("Pac-Man's ghosts", "Pac-Man card: the Dossier, quoted briefly"),
+                ("F.E.A.R.", "F.E.A.R. card: the GDC Vault abstract of Orkin's talk, quoted briefly"),
+                ("Our own reading", "why games use it: labelled as our reading, not a source")], 17,
+               "Real examples with sources: The Pac-Man Dossier (pacman.holenet.info) and the GDC Vault page of Orkin's GDC 2006 talk, each checked on 8 December 2026."),
     board("B03", "EXPLAIN", "Two ranges, not one", "CHANGE-BRIEF.md · the rules",
           any_excerpt(BRIEF, L_TECH, L_TECH).split(". ")[0] + ".",
           f"{BRIEF} line {L_TECH}, first sentence, at {SHORT}",
@@ -324,17 +332,23 @@ BEATS = [
     media_beat("B18", "LIMITS",
                ("What the checks prove, and what they don't. They prove the rules hold through the real loop at three "
                 "frame rates, and that each exercise check fails on the starter for the right reason. They don't prove "
-                "anyone can learn from the tutorial. There was no tryout with a real person, so every claim here about "
-                "teaching is a prediction. Bao's four predicted mistakes, an or in the deploy condition, less than six, "
-                "nearest before alive, and multiplied bonuses, are caught when written by hand, but no learner has made "
-                "them yet. The next step: one real tryout, and a tutorial change from what it shows."),
-               [("0.0", "what the checks prove"), ("They don't prove", "no tryout: predictions"),
-                ("four predicted mistakes", "Bao's predictions and the wrong answers that test them"),
-                ("next step", "one next step")], 36,
-               "teach/REPORT.md section 3 and Bao's closing in FRICTIONAL.md."),
+                "anyone can learn from the tutorial. One real tryout so far: on December eighth, someone who had not taken "
+                "this course or used Godot played the game and did four exercises from the starter; every check passed in "
+                "the end, with no stuck point reported. X4, the written explanation, was not completed. In response, Bao "
+                "decided to add first-run guidance and make clear that passing the four code checks does not replace the "
+                "written explanation. One person, outside the learner the brief names, is not proof, so beyond that, "
+                "claims about teaching are still predictions. Bao's four predicted mistakes are caught when written by "
+                "hand; the tryout neither confirmed nor ruled them out. The next step: a tryout with the learner the "
+                "tutorial was written for, a student past the course's first seven assignments."),
+               [("0.0", "what the checks prove"), ("They don't prove", "what they don't"),
+                ("One real tryout", "the tryout of 8 December, as Bao reported it"), ("In response", "the tutorial change"),
+                ("four predicted mistakes", "Bao's predictions: caught by hand, not shown by the tryout"),
+                ("next step", "one next step")], 52,
+               "teach/REPORT.md section 3 (the tryout, as Bao reported it) and TUTORIAL.md."),
     media_beat("B19", "ROLES",
                ("Who did what. Bao chose the technique, the learner and every rule and number, wrote the objectives, the "
-                "exercise plan, the predictions and the tutorial, picked the art, and did every play check. Claude Code "
+                "exercise plan, the predictions and the tutorial, picked the art, organized and ran the tryout, and made "
+                "the final decisions. Claude Code "
                 "wrote the turret, the Engineer, the tests, the teaching projects, the debugging guide and this film. "
                 "The Engineer and turret sprites are FLUX one schnell, run locally, Apache two point oh. The code you "
                 "saw is revision c d c d f f b."),
@@ -346,8 +360,10 @@ BEATS = [
      "narration_text": ("The verdict. Working: a turret state machine with hysteresis, deploying with its own cooldown and "
                         "cap, the Engineer, and an F5 view of every decision. Checked: rules at three frame rates, thirty-"
                         "eight of thirty-nine mutations, and four exercise checks that fail on the starter and pass on the "
-                        "solution. Not confirmed by eye in Bao's play check: the turret's hit flash and the dash's trail. Untested: whether the tutorial "
-                        "teaches. And the judgments, the art and the play checks, are Bao's own."),
+                        "solution. Not confirmed by eye in Bao's play check: the turret's hit flash and the dash's trail. Tried once: one "
+                        "person outside the target learner passed four exercise checks with no stuck point; whether it teaches "
+                        "the learner it was written for is still untested. And the judgments, the art, the play checks and the "
+                        "tryout are Bao's own."),
      "estimated_duration_s": 26,
      "shot": {"type": "GRAPHIC", "class": "SHOW", "source": "remotion", "motion": "artifact-reveal",
               "show": [{"at": "0.0", "event": "artifact card 'Verdict', heading with the source revision"},
@@ -358,8 +374,8 @@ BEATS = [
                   "brandLabel": HANDLE,
                   "artifactLines": ["Working: 4-state turret, 6/8-tile hysteresis, deploying with cooldown and cap, the Engineer, F5 view.",
                                     "Checked: rules at 30/60/144 fps, 38/39 mutations, 4 exercise checks (starter fail, solution pass).",
-                                    "Not confirmed by eye (Bao's play check): the turret hit flash, the dash trail. Untested: whether the tutorial teaches (no tryout).",
-                                    "Human judgment: Bao's rules, objectives, tutorial, art picks and play checks."]}}}},
+                                    "Not confirmed by eye (Bao's play check): turret hit flash, dash trail. Tried once: 1 person outside the target learner, 4 exercise checks passed, no stuck point; the intended learner is untested.",
+                                    "Human judgment: Bao's rules, objectives, tutorial, art picks, play checks and the tryout."]}}}},
     {"beat_id": "B21", "act": "HANDOFF",
      "role_note": "HANDOFF LAW — Your Turn: one bounded rule change with a failing check first and a prediction. Liam reads the prompt, discusses it and signs off.",
      "narration_text": ("Your turn. Paste this: Please use Walker to change one rule in my Lanternfall turret. In select "
@@ -427,7 +443,7 @@ def main() -> None:
         "greeting": GREETING,
         "greeting_note": "hello lexicon: Ahoj (Czech); earlier Lanternfall films used Merhaba (A2), Hej (A3), Ciao (A5), Bonjour (A6), Hola (A7). Liam never takes Wagwan (IN-FOR-BEAR LAW).",
         "persona": "Liam (in for Bear)", "presenter": "Liam (in for Bear)", "in_for_bear": True,
-        "segments": {"Explain": ["B00", "B01", "B02", "B03", "B04"],
+        "segments": {"Explain": ["B00", "B01", "B02", "B02B", "B03", "B04"],
                      "Show": ["B05", "B06", "B06B", "B07", "B08", "B09", "B10", "B11", "B12"],
                      "Try": ["B13", "B14", "B15", "B16", "B17"],
                      "Close": ["B18", "B19", "B20", "B21", "B22"]},

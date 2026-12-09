@@ -549,7 +549,7 @@ The visual walkthrough caught problems that passing logic checks did not reveal.
 
 The automated checks and agent walkthrough show that the implementation can run and that the tested rules behave as expected. They do not show whether another student can learn from the tutorial without help. I have not completed an independent learner tryout, so the predicted mistakes and claims about teaching effectiveness remain predictions.
 
-## 2026-12-07 (Mon) to 2026-12-08 (Tue) — the Assignment 9 film
+## 2026-12-07 (Mon) to 2026-12-09 (Wed) — the Assignment 9 film
 
 - I asked for the film: Explain → Show → Try, at most 15 minutes, 4K landscape, the godot-waikthrough skill with the walker modifier.
 - The film shows source revision `cdcdffb` (the release scene keeps the enemy's distance in tenths of a tile). It is 7 min 55 s; its scripted takes, fixtures and checks are in `youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`.
@@ -561,4 +561,7 @@ The automated checks and agent walkthrough show that the implementation can run 
 
   “My assessment: it suits classmates who have done A7 and know a little GDScript; someone meeting a state machine for the first time may need to pause to read the code. As a walkthrough of the project it is well finished; as a follow-along tutorial, the X5 part is the most effective.”
 - Tryout, 8 December: someone who has not taken this course and has not learned Godot played the game, then did X1, X2, X3 and X5 in `teach/starter`. Every check passed in the end. No stuck point, question or comment. X4 was not done. “He could understand it and completed the game normally.”
+- After the tryout I added three passages to the tutorial for someone using Godot for the first time: which project to open, that F5 runs the whole project, clicking the game window before the scene keys, and where to run the checks (section 2); saving before a check, that FAIL is expected on the unfinished starter and a SCRIPT ERROR is not (before X1's steps); and that X4's explanation is a separate requirement from passing the code (section 9).
+- After the tryout the film was re-rendered: its Explain gained two cited examples (Pac-Man, F.E.A.R.) and an explicitly labelled reading of why games use state machines, and its closing now says what the tryout showed, with my wording for the response and the roles. The tutorial also notes that `scripts/run-teach-a9.sh` checks the unmodified package, so after the exercises each exercise's own check command is the one to use.
+- I watched the new version (8:45) on 9 December: “B02B: the two game examples, their sources and ‘our own reading’ are clearly kept apart. B18–B20: the tryout result, X4 not being completed and the follow-up plan are in; no text is cut off. B21–B22: the challenge and the outro display normally.”
 - Trace: `cdcdffb` the film's source revision · `6e37668` the film's reel.

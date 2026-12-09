@@ -23,8 +23,16 @@
   "true_peak_dbfs": -4.5,
   "silences_over_1.2s": []
  },
- "B03": {
+ "B02B": {
   "start_s": 52.6,
+  "dur_s": 17.9,
+  "kind": "evidence",
+  "lufs": -18.0,
+  "true_peak_dbfs": -4.5,
+  "silences_over_1.2s": []
+ },
+ "B03": {
+  "start_s": 70.5,
   "dur_s": 27.97,
   "kind": "",
   "lufs": -17.7,
@@ -32,39 +40,39 @@
   "silences_over_1.2s": []
  },
  "B04": {
-  "start_s": 80.57,
+  "start_s": 98.47,
   "dur_s": 22.43,
   "kind": "",
   "lufs": -18.0,
-  "true_peak_dbfs": -4.3,
+  "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
  "B05": {
-  "start_s": 103.0,
+  "start_s": 120.9,
   "dur_s": 27.9,
   "kind": "result",
   "lufs": -17.2,
-  "true_peak_dbfs": -4.5,
+  "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
  "B06": {
-  "start_s": 130.9,
+  "start_s": 148.8,
   "dur_s": 13.9,
   "kind": "code",
-  "lufs": -17.6,
+  "lufs": -17.7,
   "true_peak_dbfs": -4.5,
   "silences_over_1.2s": []
  },
  "B06B": {
-  "start_s": 144.8,
+  "start_s": 162.7,
   "dur_s": 14.83,
   "kind": "code",
-  "lufs": -18.0,
-  "true_peak_dbfs": -4.5,
+  "lufs": -17.9,
+  "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
  "B07": {
-  "start_s": 159.63,
+  "start_s": 177.53,
   "dur_s": 18.43,
   "kind": "result",
   "lufs": -17.8,
@@ -72,7 +80,7 @@
   "silences_over_1.2s": []
  },
  "B08": {
-  "start_s": 178.07,
+  "start_s": 195.97,
   "dur_s": 15.1,
   "kind": "code",
   "lufs": -17.9,
@@ -80,23 +88,23 @@
   "silences_over_1.2s": []
  },
  "B09": {
-  "start_s": 193.17,
+  "start_s": 211.07,
   "dur_s": 29.73,
   "kind": "result",
   "lufs": -17.7,
-  "true_peak_dbfs": -4.4,
+  "true_peak_dbfs": -4.3,
   "silences_over_1.2s": []
  },
  "B10": {
-  "start_s": 222.9,
+  "start_s": 240.8,
   "dur_s": 14.3,
   "kind": "code",
   "lufs": -18.1,
-  "true_peak_dbfs": -4.5,
+  "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
  "B11": {
-  "start_s": 237.2,
+  "start_s": 255.1,
   "dur_s": 17.93,
   "kind": "result",
   "lufs": -18.1,
@@ -104,7 +112,7 @@
   "silences_over_1.2s": []
  },
  "B12": {
-  "start_s": 255.13,
+  "start_s": 273.03,
   "dur_s": 28.4,
   "kind": "result",
   "lufs": -17.5,
@@ -112,7 +120,7 @@
   "silences_over_1.2s": []
  },
  "B13": {
-  "start_s": 283.53,
+  "start_s": 301.43,
   "dur_s": 15.33,
   "kind": "",
   "lufs": -17.9,
@@ -120,15 +128,15 @@
   "silences_over_1.2s": []
  },
  "B14": {
-  "start_s": 298.87,
+  "start_s": 316.77,
   "dur_s": 17.37,
   "kind": "result",
   "lufs": -18.3,
-  "true_peak_dbfs": -4.2,
+  "true_peak_dbfs": -4.1,
   "silences_over_1.2s": []
  },
  "B15": {
-  "start_s": 316.23,
+  "start_s": 334.13,
   "dur_s": 9.6,
   "kind": "code",
   "lufs": -17.3,
@@ -136,47 +144,47 @@
   "silences_over_1.2s": []
  },
  "B16": {
-  "start_s": 325.83,
+  "start_s": 343.73,
   "dur_s": 15.13,
   "kind": "result",
+  "lufs": -17.9,
+  "true_peak_dbfs": -4.3,
+  "silences_over_1.2s": []
+ },
+ "B17": {
+  "start_s": 358.87,
+  "dur_s": 16.2,
+  "kind": "",
   "lufs": -17.9,
   "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
- "B17": {
-  "start_s": 340.97,
-  "dur_s": 16.2,
-  "kind": "",
-  "lufs": -17.9,
-  "true_peak_dbfs": -4.5,
+ "B18": {
+  "start_s": 375.07,
+  "dur_s": 51.3,
+  "kind": "evidence",
+  "lufs": -17.4,
+  "true_peak_dbfs": -4.1,
   "silences_over_1.2s": []
  },
- "B18": {
-  "start_s": 357.17,
-  "dur_s": 30.87,
+ "B19": {
+  "start_s": 426.37,
+  "dur_s": 26.6,
   "kind": "evidence",
+  "lufs": -17.6,
+  "true_peak_dbfs": -4.4,
+  "silences_over_1.2s": []
+ },
+ "B20": {
+  "start_s": 452.97,
+  "dur_s": 33.77,
+  "kind": "",
   "lufs": -17.5,
   "true_peak_dbfs": -4.4,
   "silences_over_1.2s": []
  },
- "B19": {
-  "start_s": 388.03,
-  "dur_s": 21.57,
-  "kind": "evidence",
-  "lufs": -18.0,
-  "true_peak_dbfs": -4.2,
-  "silences_over_1.2s": []
- },
- "B20": {
-  "start_s": 409.6,
-  "dur_s": 27.17,
-  "kind": "",
-  "lufs": -17.4,
-  "true_peak_dbfs": -4.5,
-  "silences_over_1.2s": []
- },
  "B21": {
-  "start_s": 436.77,
+  "start_s": 486.73,
   "dur_s": 28.03,
   "kind": "",
   "lufs": -17.4,
@@ -184,7 +192,7 @@
   "silences_over_1.2s": []
  },
  "B22": {
-  "start_s": 464.8,
+  "start_s": 514.77,
   "dur_s": 10.37,
   "kind": "",
   "lufs": -18.5,

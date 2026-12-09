@@ -18,7 +18,7 @@ TOOLS = REEL / "tools"
 WORK = REEL / "media" / "_work"
 CAP = REEL / "capture"
 sys.path.insert(0, str(TOOLS))
-from compose import FONT_FILES  # noqa: E402
+from compose import FONT_FILES, wrap  # noqa: E402
 
 W, H, FPS = 3840, 2160, 30
 PAD, TITLE_Y, TOP, BOT = 211, 97, 346, 1901
@@ -520,8 +520,10 @@ def card_block(x, y, w, h, head, sub, lines, t_in, mono=False, size=40):
            text(sub, x + 52, y + 150, 38, SOFT, "sans", w=w - 104, t_in=t_in)]
     yy = y + 250
     for ln in lines:
-        out.append(text(ln, x + 52, yy, size, INK, "mono" if mono else "sans", w=w - 104, t_in=t_in, spacing=1.3))
-        yy += int(size * 1.3) * max(1, math.ceil(len(ln) * size * (0.6 if mono else 0.5) / (w - 104)))
+        f = "mono" if mono else "sans"
+        out.append(text(ln, x + 52, yy, size, INK, f, w=w - 104, t_in=t_in, spacing=1.3))
+        rows = len(wrap(ImageDraw.Draw(Image.new("RGBA", (1, 1))), ln, font(f, size), w - 104))   # as compose wraps it
+        yy += int(size * 1.3) * rows + int(size * 0.35)
     return out
 
 
@@ -567,36 +569,64 @@ def b12():
 def b18():
     bid, d = "B18", dur("B18")
     layers = chrome("What the checks prove, and what they don't",
-                    "teach/REPORT.md §2–3 · TEST-REPORT.md · FRICTIONAL.md (Bao's closing, 4 December) · at " + SHA)
+                    "teach/REPORT.md §2–3 (the tryout of 8 December, as Bao reported it) · teach/TUTORIAL.md · TEST-REPORT.md · at " + SHA)
     cw = 1680
-    t1, t2, t3, t4 = 0.3, at(bid, "They don't prove"), at(bid, "four predicted mistakes"), at(bid, "The next step")
-    layers += card_block(PAD, TOP, cw, 700, "They prove",
+    t1, t2, t3, t3b = 0.3, at(bid, "They don't prove"), at(bid, "One real tryout"), at(bid, "In response")
+    t4, t5 = at(bid, "four predicted mistakes"), at(bid, "The next step")
+    layers += card_block(PAD, TOP, cw, 470, "They prove",
                          "rule suites through the real main scene; no test calls decide()",
                          ["The six turret rules hold through the real loop at 30, 60 and 144 fps.",
-                          "Each exercise check fails on the starter, on an assertion, and passes on the solution.",
-                          "The ten made-up wrong answers are each caught, with the expected hint."], t1, size=50)
-    layers += card_block(PAD + cw + 58, TOP, cw, 700, "They don't prove",
-                         "no tryout with a real person has happened",
+                          "Each exercise check fails on the starter, on an assertion, and passes on the solution."], t1, size=44)
+    layers += card_block(PAD + cw + 58, TOP, cw, 470, "They don't prove",
+                         "a passing check is not a learner who understood",
                          ["That anyone can learn from the tutorial.",
-                          "“I have not completed an independent learner tryout, so the predicted mistakes and claims "
-                          "about teaching effectiveness remain predictions.” (Bao, FRICTIONAL.md)"], t2, size=50)
-    rows = [("1", "the deploy condition written with or", "x1-condition-with-or fails 6 of 8 cases"),
-            ("2", "< 6 for “within 6 tiles”", "x2-boundary-left-out fails the exactly-6 case"),
-            ("3", "nearest picked first, alive checked after", "x2-nearest-first-then-alive fails the dead-enemy case"),
-            ("4", "the two bonuses multiplied (3.12)", "x3-bonuses-multiplied fails the both-cards case")]
-    y = TOP + 740
-    layers.append(rect(PAD, y, W - 2 * PAD, 560, t_in=t3))
-    layers.append(text("Bao's predicted mistakes · what the check does with each · seen in a learner?", PAD + 50, y + 34, 52,
-                       INK, "serif", t_in=t3))
-    for k, (n, p, c) in enumerate(rows):
-        yy = y + 130 + k * 100
-        layers.append(text(n, PAD + 60, yy, 44, SPARK, "sans-medium", t_in=t3 + 0.2 * k))
-        layers.append(text(p, PAD + 140, yy, 44, INK, "sans", t_in=t3 + 0.2 * k))
-        layers.append(text(c, PAD + 1440, yy, 40, INK, "mono", t_in=t3 + 0.2 * k))
-        layers.append(text("not yet", PAD + 3120, yy, 44, BAD_RED, "sans-medium", t_in=t3 + 0.2 * k))
-    layers.append(rect(PAD, BOT - 210, W - 2 * PAD, 200, fill=DARK, outline=None, width=0, t_in=t4))
-    layers.append(text("Next step: one real tryout, then a tutorial change from what it shows (REPORT §3 keeps a row for it).",
-                       PAD + 60, BOT - 150, 52, PANEL_TXT, "sans-medium", w=W - 2 * PAD - 120, t_in=t4))
+                          "Beyond the one tryout, claims about teaching are predictions."], t2, size=44)
+    y = TOP + 500
+    layers += card_block(PAD, y, cw, 760, "The tryout, 8 December 2026",
+                         "reported by Bao · one person, outside the learner the brief names",
+                         ["Had not taken this course or used Godot.",
+                          "Played the game, then X1, X2, X3 and X5 from the starter.",
+                          "Every check passed in the end; no stuck point reported.",
+                          "X4, the written explanation, was not completed."], t3, size=42)
+    layers.append(text("In response (TUTORIAL.md §2, §6, §9): first-run guidance, and that passing the four code checks "
+                       "does not replace the written explanation.", PAD + 52, y + 600, 40, SPARK, "sans-medium", w=cw - 104,
+                       t_in=t3b))
+    rows = [("1", "or in the deploy condition"), ("2", "< 6 for \u201cwithin 6 tiles\u201d"),
+            ("3", "nearest first, alive after"), ("4", "bonuses multiplied (3.12)")]
+    x = PAD + cw + 58
+    layers.append(rect(x, y, cw, 760, t_in=t4))
+    layers.append(text("Bao's predicted mistakes", x + 50, y + 40, 80, INK, "serif", t_in=t4))
+    layers.append(text("each caught by its check when written by hand · in the tryout: not shown either way", x + 52, y + 150,
+                       38, SOFT, "sans", w=cw - 104, t_in=t4))
+    for k, (n, p_) in enumerate(rows):
+        yy = y + 290 + k * 105
+        layers.append(text(n, x + 60, yy, 48, SPARK, "sans-medium", t_in=t4 + 0.2 * k))
+        layers.append(text(p_, x + 140, yy, 48, INK, "sans", t_in=t4 + 0.2 * k))
+        layers.append(text("not shown", x + cw - 330, yy, 44, SOFT, "sans-medium", t_in=t4 + 0.2 * k))
+    layers.append(rect(PAD, BOT - 200, W - 2 * PAD, 190, fill=DARK, outline=None, width=0, t_in=t5))
+    layers.append(text("Next step: a tryout with the learner the tutorial was written for, a student past the course's "
+                       "first seven assignments.", PAD + 60, BOT - 150, 52, PANEL_TXT, "sans-medium", w=W - 2 * PAD - 120,
+                       t_in=t5))
+    spec_write(bid, layers, d)
+
+
+def b02b():
+    bid, d = "B02B", dur("B02B")
+    layers = chrome("Explain · why games use state machines",
+                    "Sources, checked 8 December 2026: Jamey Pittman, The Pac-Man Dossier (pacman.holenet.info) · Jeff Orkin, "
+                    "\u201cThree States and a Plan: The AI of F.E.A.R.\u201d, GDC 2006, session abstract (gdcvault.com/play/1013394)")
+    cw = 1110
+    t1, t2, t3 = at(bid, "Pac-Man's ghosts"), at(bid, "F.E.A.R."), at(bid, "Our own reading")
+    layers += card_block(PAD, TOP, cw, 1555, "Pac-Man", "Namco, 1980 · Jamey Pittman, The Pac-Man Dossier",
+                         ["\u201cthree mutually-exclusive modes of behavior \u2026 chase, scatter, and frightened\u201d",
+                          "Chase and scatter alternate at set intervals; an energizer makes the ghosts frightened."],
+                         t1, size=64)
+    layers += card_block(PAD + cw + 44, TOP, cw, 1555, "F.E.A.R.", "Monolith Productions, 2005 · Jeff Orkin, GDC 2006",
+                         ["\u201cthe Finite State Machine has only three states\u201d",
+                          "A* plans the soldiers' actions as well as their paths."], t2, size=64)
+    layers += card_block(PAD + 2 * (cw + 44), TOP, cw, 1555, "Why games use it", "our own reading, not a source",
+                         ["Few states are easy to predict, to test and to show on screen.",
+                          "The turret's F5 view draws all four."], t3, size=64)
     spec_write(bid, layers, d)
 
 
@@ -606,10 +636,10 @@ def b19():
                     "CHANGE-BRIEF.md (sections marked BAO) · teach/REPORT.md · FRICTIONAL.md · godot/assets/art/ATTRIBUTION.md · at " + SHA)
     cw = 1680
     t1, t2, t3, t4 = 0.3, at(bid, "Claude Code wrote"), at(bid, "The Engineer and turret sprites"), at(bid, "The code you saw")
-    layers += card_block(PAD, TOP, cw, 1000, "Bao", "decisions, words and every human check",
+    layers += card_block(PAD, TOP, cw, 1000, "Bao", "decisions, words, the tryout",
                          ["chose the technique and the learner", "set every rule and number (CHANGE-BRIEF)",
                           "wrote the objectives, exercise plan, predictions and tutorial", "picked the art",
-                          "did every play check"], t1, size=58)
+                          "organized and ran the tryout", "made the final decisions"], t1, size=58)
     layers += card_block(PAD + cw + 58, TOP, cw, 1000, "Claude Code", "the code, the checks and this film",
                          ["the turret and the Engineer", "the tests and mutation runs", "the teaching projects",
                           "teach/DEBUGGING.md", "the takes, the narration script and the edit of this film",
@@ -625,7 +655,7 @@ def b19():
     spec_write(bid, layers, d)
 
 
-BUILDERS = {"B05": b05, "B07": b07, "B09": b09, "B11": b11, "B12": b12, "B14": b14, "B16": b16, "B18": b18, "B19": b19}
+BUILDERS = {"B02B": b02b, "B05": b05, "B07": b07, "B09": b09, "B11": b11, "B12": b12, "B14": b14, "B16": b16, "B18": b18, "B19": b19}
 
 
 def main() -> None:

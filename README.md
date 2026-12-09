@@ -334,7 +334,7 @@ of [TEST-REPORT.md](TEST-REPORT.md))
 
 ```bash
 ./scripts/run-all-a9.sh      # all 33 game runs: the 23 earlier ones and the turret, deploy, Engineer and sync suites
-./scripts/run-teach-a9.sh    # the four exercise checks: pass on teach/solution, fail on teach/starter on assertions
+./scripts/run-teach-a9.sh    # the four exercise checks on the unmodified package: pass on teach/solution, fail on teach/starter on assertions
 ./scripts/cost-turrets.sh    # the turrets' CPU cost, Assignment 6's method
 python3 -I scripts/mutation-a9.py evidence/assignment-9/mutations/mutations.json
 python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-answers.json
@@ -346,9 +346,9 @@ python3 -I scripts/exercise-mutations-a9.py evidence/assignment-9/teach/wrong-an
 [teach/TUTORIAL.md](teach/TUTORIAL.md), [teach/DEBUGGING.md](teach/DEBUGGING.md), [teach/REPORT.md](teach/REPORT.md),
 [TEST-REPORT.md](TEST-REPORT.md), [SOURCES.md](SOURCES.md), [ASSET-LOG.md](ASSET-LOG.md), [FRICTIONAL.md](FRICTIONAL.md).
 
-**Film:** “Lanternfall: Teaching the Turret” (godot-waikthrough + walker, source revision `cdcdffb`): [`youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`](youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/README.md). Explain → Show → Try; the gameplay is scripted input on the real game and the teaching projects, with its fixtures disclosed. The rendered file `claude-liam-walker-lanternfall-bao-x-turret-walkthrough.mp4` (3840 × 2160, 7:55, SHA-256 `7b8c0f1e45331380648a323bc42c81cc5a52b0f7f6da8ee95892d237e2cbccf7`) is not in git. Bao watched the film on 8 December 2026 (notes in FRICTIONAL.md). The film was made before the tryout of the same day, so its
-closing still says there was no tryout. Film link: https://drive.google.com/file/d/1v9uokzXUVIw_KAPB_6xaAXxljrrNPFyG/view
-(Google Drive; opened without signing in on 8 December 2026, where Drive's player lists 7:55).
+**Film:** “Lanternfall: Teaching the Turret” (godot-waikthrough + walker, source revision `cdcdffb`): [`youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/`](youtube/claude-liam-walker-lanternfall-bao-x-turret-walkthrough/README.md). Explain → Show → Try; the gameplay is scripted input on the real game and the teaching projects, with its fixtures disclosed. The rendered file `claude-liam-walker-lanternfall-bao-x-turret-walkthrough.mp4` (3840 × 2160, 8:45, SHA-256 `2e4db4a08a6b4258e20b903e04572f6590207df79baa8f91806826519862e627`) is not in git. It replaces the first export (7:55, SHA-256 `7b8c0f1e45331380648a323bc42c81cc5a52b0f7f6da8ee95892d237e2cbccf7`), which Bao watched on 8 December 2026; this version adds two cited game examples to Explain and says what the tryout showed. Bao watched it on 9 December 2026
+(notes in FRICTIONAL.md).
+Film link: https://drive.google.com/file/d/1v9uokzXUVIw_KAPB_6xaAXxljrrNPFyG/view (Google Drive).
 
 **Known limitations**
 
@@ -366,5 +366,6 @@ closing still says there was no tryout. Film link: https://drive.google.com/file
 - "Turret Kit" and "Turret Mount" are working names. There is no turret sound.
 - The X2 exercise check does not test the equal-distance rule; the tutorial's challenge adds that check.
 - One tryout (8 December 2026, reported by Bao): someone who has not taken this course and has not learned Godot did
-  X1, X2, X3 and X5 and passed every check, with no stuck point reported; X4 was not done. One person, outside the
-  learner the brief names: beyond that, every claim about how well the teaching works is a prediction.
+  X1, X2, X3 and X5 and passed every check, with no stuck point reported; X4 was not done. Bao then added three
+  passages to the tutorial for someone using Godot for the first time. One person, outside the learner the brief
+  names: beyond that, every claim about how well the teaching works is a prediction.

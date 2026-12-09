@@ -33,6 +33,10 @@ below do the same from a terminal, on macOS:
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path teach/solution --import --quit
 ```
 
+If this is your first time using Godot, check that the project you open is `teach/starter/project.godot`. F5 runs the
+whole project; when the game appears, click the game window first, then use the scene keys. The check commands must be
+run in a terminal from the repository's root folder, the folder where you can see `teach` and `scripts`.
+
 Open `teach/starter/project.godot` in the Godot 4.7 editor and press F5.
 
 When the starter opens, it shows a menu. Press 1–4 to enter the four exercise scenes, and Esc to return to the menu.
@@ -153,6 +157,10 @@ the number of turrets already on the field, and `cap` the maximum number. `coold
 the teaching scenes deploying is unlocked and the cap is 1, so the exercise checks the three conditions that can
 change.
 
+Save your change before you run a check. On the unfinished starter, FAIL is the expected result: read the failing
+case and its hint first, then change the function the exercise names. If you see SCRIPT ERROR, fix the script error
+first; it is not the failure the exercise expects.
+
 File: `teach/starter/features/turrets/turret_deployer.gd`. Steps:
 
 1. Open `can_deploy()`.
@@ -221,6 +229,10 @@ wrongly accumulate damage.
 
 ## 9. X4: explaining the deploy condition
 
+After the four code checks pass, X4's explanation still has to be done. Say whether a turret can be deployed when the
+cooldown is over but the old turret is still on the field, and why. Passing the code and explaining the reason are two
+separate requirements for finishing.
+
 Question:
 
 > The Engineer's deploy cooldown is over, but the old turret is still on the field. Can a new turret be deployed now?
@@ -273,6 +285,10 @@ GODOT_PROJECT=teach/solution ./scripts/run-test.sh check_release.gd 60
 ```bash
 ./scripts/run-teach-a9.sh
 ```
+
+This script checks the unmodified release package: it expects every check to fail on the unfinished starter, so after
+you finish the exercises it marks your passing starter checks WRONG. Once the exercises are done, use each exercise's
+own check command.
 
 ## 11. Extension challenge: add the equal-distance check
 

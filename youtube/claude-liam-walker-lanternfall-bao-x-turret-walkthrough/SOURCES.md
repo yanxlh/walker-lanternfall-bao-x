@@ -16,6 +16,13 @@ Four takes of revision cdcdffb, recorded by Movie Maker at 3840 × 2160 and 30 f
 
 The log panel beside each take is drawn from that take's own per-frame log, row for row.
 
+## Outside sources (B02B, quoted briefly)
+
+| Source | Used for |
+|---|---|
+| Jamey Pittman, *The Pac-Man Dossier*, https://pacman.holenet.info (read 8 December 2026) | Pac-Man's ghost modes: chase, scatter, frightened |
+| Jeff Orkin, "Three States and a Plan: The AI of F.E.A.R.", GDC 2006, session abstract at https://gdcvault.com/play/1013394 (read 8 December 2026) | F.E.A.R.'s three-state machine and planner |
+
 ## Repository files shown (at cdcdffb unless noted)
 
 | Beat | File |
@@ -27,7 +34,7 @@ The log panel beside each take is drawn from that take's own per-frame log, row 
 | B13 | `teach/starter` (the four stubs) |
 | B15 | `teach/solution/features/turrets/turret_brain.gd` lines 36–38; `recordings/try-fix.diff` |
 | B17 | `teach/TUTORIAL.md` section 11 (Bao's challenge), verbatim |
-| B18 | `teach/REPORT.md` §2–3; Bao's closing in `FRICTIONAL.md`, quoted |
+| B18 | `teach/REPORT.md` §2–3 (the tryout, as Bao reported it); `teach/TUTORIAL.md` |
 | B19 | `CHANGE-BRIEF.md`, `teach/REPORT.md`, `FRICTIONAL.md`, `godot/assets/art/ATTRIBUTION.md` |
 
 ## Recorded tool output
@@ -41,7 +48,7 @@ Shown as written, colour only.
 | Tool | Use |
 |---|---|
 | brutalist.art `runtime/scripts/remotion_scenes.py` (Remotion) | B00–B04, B06, B06B, B08, B10, B13, B15, B17, B20–B22: Claude bookends, design boards, the Godot editor reconstructions of the code |
-| `tools/compose.py` | the evidence beats: takes, held frames, the log panel, recorded output, repository images |
+| `tools/compose.py` | the evidence beats: takes, held frames, the log panel, recorded output, repository images, the B02B source cards |
 | Kokoro-82M v1.0, voice `am_onyx`, local (`runtime/scripts/generate_audio_kokoro.py`) | Liam's narration; no paid service |
 | brutalist.art stock jingle `bear-brown-6.mp3` (slug-seeded) | B22, the regular outro; nothing else plays there |
 | `art final` | assembly at 3840 × 2160, 30 fps |

@@ -108,7 +108,7 @@ and claims about teaching effectiveness remain predictions." (Bao, FRICTIONAL)
 - Result: every check passed in the end.
 - Where they got stuck, questions, their words: none reported.
 - Bao: “He could understand it and completed the game normally.”
-- Change made to the tutorial in response: none.
+- Change made to the tutorial after the tryout (Bao's text, 8 December): three passages for someone using Godot for the first time: in section 2, which project to open, that F5 runs the whole project, to click the game window before using the scene keys, and where to run the check commands; before X1's steps, to save before running a check, that FAIL is the expected result on the unfinished starter and that a SCRIPT ERROR is not; and at the start of X4, that its explanation is a separate requirement from passing the code.
 - Not recorded: the order of the exercises, how long each took, and whether a predicted mistake was made and corrected
   on the way.
 

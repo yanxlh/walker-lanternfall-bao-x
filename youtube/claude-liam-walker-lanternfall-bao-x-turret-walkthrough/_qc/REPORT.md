@@ -1,22 +1,28 @@
 # Gate V — visual QC report
 
-Frames sampled: 48  ·  BLOCKER: 0  ·  MAJOR: 0
+Frames sampled: 50  ·  BLOCKER: 0  ·  MAJOR: 0
 
 Clean — no BLOCKER/MAJOR defects. ✓
+
 ---
 
 # Manual and measured QC of the final export
 
 Export: `exports/landscape/claude-liam-walker-lanternfall-bao-x-turret-walkthrough.mp4`, SHA-256
-`7b8c0f1e45331380648a323bc42c81cc5a52b0f7f6da8ee95892d237e2cbccf7`, H.264 3840 × 2160, 30 fps, 14,255 frames
-(475.17 s, 7 min 55 s), AAC 48 kHz stereo. Not in git.
+`2e4db4a08a6b4258e20b903e04572f6590207df79baa8f91806826519862e627`, H.264 3840 × 2160, 30 fps, 15,753 frames
+(525.13 s, 8 min 45 s), AAC 48 kHz stereo. Not in git. It replaces the first export (SHA-256 `7b8c0f1e…2cbccf7`,
+7:55), which Bao watched on 8 December: this one adds B02B and rewrites B18, B19 and B20 after the tryout.
 
 The section above is written by `art final`'s frame gate and is rewritten on every assembly. This section was added
 after the last assembly.
 
-## Bao's viewing (8 December 2026)
+## Bao's viewing of this export (9 December 2026)
 
-Bao watched the film:
+> “B02B: the two game examples, their sources and ‘our own reading’ are clearly kept apart. B18–B20: the tryout result, X4 not being completed and the follow-up plan are in; no text is cut off. B21–B22: the challenge and the outro display normally.”
+
+## Bao's viewing of the first export (8 December 2026)
+
+Bao watched the first export (7:55):
 
 > “The overall structure is clear. I could follow the turret's four states and the difference between ‘acquire within 6 tiles, release only beyond 8’. The easiest part to understand was X5: first the starter's mistake, then the failure hint, the changed condition, and finally the passing result beside it. It connects the rule, the code and what happens in the game.
 >
@@ -29,12 +35,13 @@ Bao watched the film:
 | Check | Result |
 |---|---|
 | `art godot-waikthrough --check` | PASS: 15 implemented features, 15 evidence intervals, 4 captures at 3840 × 2160 |
+| Frame gate (`art final`) | 50 frames sampled, 0 BLOCKER, 0 MAJOR |
 | Takes: cleaned log = dry run | identical for all four (CAPTURE.md) |
 | Takes: frozen frames (`tools/check_take_frames.py`) | none |
-| Beat media = slot length | all 24 beats exactly `ceil(narration × 30)` frames; `art final` logged no retime, slow-down or centre cut |
+| Beat media = slot length | all 25 beats exactly `ceil(narration × 30)` frames; `art final` logged no retime, slow-down or centre cut. The export has one frame fewer than the slots (15,753 against 15,754): `art final` trims to `-t 525.133` s, which drops the outro's last frame; no beat is shifted |
 | Beat media vs takes | every video segment and every labelled hold shows the take frame it names (pixel difference smallest at offset 0 for each) |
-| Export vs beat media | offset 0 for B05, B07, B09, B11, B14, B16 |
-| Loudness (`tools/master_qc.py`) | narration beats −17.2 to −18.5 LUFS, true peak ≤ −4.2 dBTP; outro jingle −18.5 LUFS, −3.5 dBTP; no silence over 1.2 s inside a narration beat |
+| Export vs beat media | offset 0 for B02B, B05, B07, B09, B11, B14, B16, B18, B22 |
+| Loudness (`tools/master_qc.py`) | narration beats −17.2 to −18.3 LUFS, true peak ≤ −4.1 dBTP; outro jingle −18.5 LUFS, −3.5 dBTP; no silence over 1.2 s inside a narration beat |
 
 ## What was looked at
 
@@ -58,6 +65,10 @@ roughly ±0.5 s of error. Measured gaps (phrase minus action): within ±0.6 s fo
 
 ## Defects found and fixed before this export
 
+- After the tryout: B02B added (Explain had no real game example with a source); B18, B19 and B20 rewritten to say
+  what the tryout showed, with Bao's wording for the response and the roles.
+- Evidence cards measured their wrapped lines by estimate and left blank lines; they now wrap as the compositor does.
+
 - Two of the first four takes froze while their logs stayed right (macOS occlusion); re-recorded with a window hold
   and a frozen-frame check.
 - The first turrets route left every turret off screen at the release and let the wraith fixture land the last hits;
@@ -69,8 +80,6 @@ roughly ±0.5 s of error. Measured gaps (phrase minus action): within ±0.6 s fo
 
 ## Known, not fixed
 
-- B18 and B20 say there was no tryout. That was true when the film was made; the tryout of 8 December (reported by
-  Bao; `teach/REPORT.md` section 3) came after it.
 - The in-game fixture label in the turrets take is longer than the frame; its end ("removed 1 s after release") is cut
   off. Every gameplay beat's caption line carries the full list.
 - B22 opens on one black frame (the locked outro fades in from opacity 0) and shows faint blocks in the dark

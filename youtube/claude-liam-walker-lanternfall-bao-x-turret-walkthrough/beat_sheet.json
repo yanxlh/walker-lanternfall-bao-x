@@ -32,6 +32,7 @@
         "B00",
         "B01",
         "B02",
+        "B02B",
         "B03",
         "B04"
       ],
@@ -84,10 +85,10 @@
       "Kokoro"
     ],
     "build": {
-      "at": "2026-12-08T15:07:07",
+      "at": "2026-12-08T17:05:58",
       "cut": "master",
-      "filled": 24,
-      "of": 24,
+      "filled": 25,
+      "of": 25,
       "slates": [],
       "skin_warnings": []
     }
@@ -147,18 +148,18 @@
       },
       "actual_duration_s": 18.39,
       "audio_file": "mp3/beat-B00.wav",
+      "render_duration_s": 18.4,
       "audio_levelled": {
         "from": "mp3/beat-B00.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 18.4,
       "build": {
         "status": "VIDEO",
         "src": "media/B00.mp4",
         "filled_by": "remotion:ClaudeComposerAsk",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -213,18 +214,18 @@
       },
       "actual_duration_s": 11.93,
       "audio_file": "mp3/beat-B01.wav",
+      "render_duration_s": 11.933333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B01.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 11.933333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B01.mp4",
         "filled_by": "remotion:BrutalistHesitantWriter",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -316,18 +317,66 @@
       },
       "actual_duration_s": 22.25,
       "audio_file": "mp3/beat-B02.wav",
+      "render_duration_s": 22.266666666666666,
       "audio_levelled": {
         "from": "mp3/beat-B02.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 22.266666666666666,
       "build": {
         "status": "VIDEO",
         "src": "media/B02.mp4",
         "filled_by": "remotion:GodotDesignBoard",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
+      }
+    },
+    {
+      "beat_id": "B02B",
+      "act": "EXPLAIN",
+      "kind": "evidence",
+      "role_note": "Real examples with sources: The Pac-Man Dossier (pacman.holenet.info) and the GDC Vault page of Orkin's GDC 2006 talk, each checked on 8 December 2026.",
+      "narration_text": "State machines are old in games. Pac-Man's ghosts switch between chase, scatter and frightened, per Jamey Pittman's Pac-Man Dossier. F.E.A.R.'s soldiers use a state machine of only three states, plus a planner, per Jeff Orkin's GDC 2006 talk. Our own reading of why: few states are easy to test and to show.",
+      "estimated_duration_s": 17,
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own",
+        "motion": "real-footage",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "two cited examples and one labelled reading"
+          },
+          {
+            "at": "Pac-Man's ghosts",
+            "event": "Pac-Man card: the Dossier, quoted briefly"
+          },
+          {
+            "at": "F.E.A.R.",
+            "event": "F.E.A.R. card: the GDC Vault abstract of Orkin's talk, quoted briefly"
+          },
+          {
+            "at": "Our own reading",
+            "event": "why games use it: labelled as our reading, not a source"
+          }
+        ],
+        "treatment": "none"
+      },
+      "actual_duration_s": 17.9,
+      "audio_file": "mp3/beat-B02B.wav",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_levelled": {
+        "from": "mp3/beat-B02B.mp3",
+        "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
+      },
+      "render_duration_s": 17.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02B.mp4",
+        "filled_by": "media",
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -419,18 +468,18 @@
       },
       "actual_duration_s": 27.96,
       "audio_file": "mp3/beat-B03.wav",
+      "render_duration_s": 27.966666666666665,
       "audio_levelled": {
         "from": "mp3/beat-B03.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 27.966666666666665,
       "build": {
         "status": "VIDEO",
         "src": "media/B03.mp4",
         "filled_by": "remotion:GodotDesignBoard",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -522,18 +571,18 @@
       },
       "actual_duration_s": 22.42,
       "audio_file": "mp3/beat-B04.wav",
+      "render_duration_s": 22.433333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B04.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 22.433333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B04.mp4",
         "filled_by": "remotion:GodotDesignBoard",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -580,18 +629,18 @@
       "observation": "In the turrets take (scripted input; fixtures: seed 7270 after Enter, the Turret Kit and two Turret Mount cards applied at the start), F5 turns on the debug view and T places turret 1 at the courier's feet; turret 2 follows after the 300-tick deploy cooldown and turret 3 after another; the 6-tile and 8-tile rings show; a moth comes within 6 tiles and turret 2's label reads Track, a tracer and Cooldown follow within a second, and again 4 s later.",
       "actual_duration_s": 27.9,
       "audio_file": "mp3/beat-B05.wav",
+      "render_duration_s": 27.9,
       "audio_levelled": {
         "from": "mp3/beat-B05.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 27.9,
       "build": {
         "status": "VIDEO",
         "src": "media/B05.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -707,18 +756,18 @@
       },
       "actual_duration_s": 13.89,
       "audio_file": "mp3/beat-B06.wav",
+      "render_duration_s": 13.9,
       "audio_levelled": {
         "from": "mp3/beat-B06.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 13.9,
       "build": {
         "status": "VIDEO",
         "src": "media/B06.mp4",
         "filled_by": "remotion:GodotDevWorkbench",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -825,18 +874,18 @@
       },
       "actual_duration_s": 14.81,
       "audio_file": "mp3/beat-B06B.wav",
+      "render_duration_s": 14.833333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B06B.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 14.833333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B06B.mp4",
         "filled_by": "remotion:GodotDevWorkbench",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -883,18 +932,18 @@
       "observation": "In the same take, the three turrets decide independently; turret 1 keeps its target through Cooldown and fires again; after a labelled cut, the 9999-HP wraith (fixture) is placed and turret 3 fires at it at 2.48 tiles; the wraith walks through turret 3, whose HP goes from 6 to 4 to 2; a level-up screen shows wrapped card descriptions, its last frame held.",
       "actual_duration_s": 18.43,
       "audio_file": "mp3/beat-B07.wav",
+      "render_duration_s": 18.433333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B07.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 18.433333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B07.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -992,18 +1041,18 @@
       },
       "actual_duration_s": 15.08,
       "audio_file": "mp3/beat-B08.wav",
+      "render_duration_s": 15.1,
       "audio_levelled": {
         "from": "mp3/beat-B08.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 15.1,
       "build": {
         "status": "VIDEO",
         "src": "media/B08.mp4",
         "filled_by": "remotion:GodotDevWorkbench",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1058,18 +1107,18 @@
       "observation": "In the same take, the courier stops about 11 tiles from turret 3 with all three turrets in view; the wraith follows it; turret 3 holds it past 6 tiles (6.03, frame 1426), fires at 7.99 (frame 1470) and releases it at 8.03 (frame 1471), taking a moth at 1.86 tiles on the same tick; turrets 1 and 2 never acquired it (closest 6.01 tiles each); the wraith is removed 60 ticks later (fixture); after a labelled cut, far from the turrets, moths wear the courier down and the run is lost with no fixture involved, and R restarts with no turrets and deploying locked.",
       "actual_duration_s": 29.71,
       "audio_file": "mp3/beat-B09.wav",
+      "render_duration_s": 29.733333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B09.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 29.733333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B09.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1167,18 +1216,18 @@
       },
       "actual_duration_s": 14.29,
       "audio_file": "mp3/beat-B10.wav",
+      "render_duration_s": 14.3,
       "audio_levelled": {
         "from": "mp3/beat-B10.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 14.3,
       "build": {
         "status": "VIDEO",
         "src": "media/B10.mp4",
         "filled_by": "remotion:GodotDevWorkbench",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1225,18 +1274,18 @@
       "observation": "In the engineer take, Right on the menu shows the Engineer's sprite, name and specialty; Enter starts it with 14 HP and T deploys on the first tick; after a labelled cut, a 9999-HP wraith held still on the turret (fixture) wears its 6 HP to 0 and the turret is destroyed; after another cut, back on the spot, T deploys a new turret.",
       "actual_duration_s": 17.92,
       "audio_file": "mp3/beat-B11.wav",
+      "render_duration_s": 17.933333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B11.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 17.933333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B11.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1275,18 +1324,18 @@
       "observation": "Recorded results at the film revision: 33 game runs exit 0 with the 23 earlier at baseline counts; 38 of 39 mutations caught on assertions (one equivalent); cost 68.3 / 69.3 us per turret per tick (budget 100); the two play-check findings and their fixes.",
       "actual_duration_s": 28.37,
       "audio_file": "mp3/beat-B12.wav",
+      "render_duration_s": 28.4,
       "audio_levelled": {
         "from": "mp3/beat-B12.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 28.4,
       "build": {
         "status": "VIDEO",
         "src": "media/B12.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1378,18 +1427,18 @@
       },
       "actual_duration_s": 15.32,
       "audio_file": "mp3/beat-B13.wav",
+      "render_duration_s": 15.333333333333334,
       "audio_levelled": {
         "from": "mp3/beat-B13.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 15.333333333333334,
       "build": {
         "status": "VIDEO",
         "src": "media/B13.mp4",
         "filled_by": "remotion:GodotDesignBoard",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1424,18 +1473,18 @@
       "observation": "In the starter's release scene (teach/starter, arrow keys only), the enemy reaches 8.1 tiles and the turret still holds it; the recorded check output shows 4 passes, 1 fail and Bao's hint.",
       "actual_duration_s": 17.34,
       "audio_file": "mp3/beat-B14.wav",
+      "render_duration_s": 17.366666666666667,
       "audio_levelled": {
         "from": "mp3/beat-B14.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 17.366666666666667,
       "build": {
         "status": "VIDEO",
         "src": "media/B14.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1519,18 +1568,18 @@
       },
       "actual_duration_s": 9.58,
       "audio_file": "mp3/beat-B15.wav",
+      "render_duration_s": 9.6,
       "audio_levelled": {
         "from": "mp3/beat-B15.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 9.6,
       "build": {
         "status": "VIDEO",
         "src": "media/B15.mp4",
         "filled_by": "remotion:GodotDevWorkbench",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1581,18 +1630,18 @@
       "observation": "The recorded check output after the one-line fix shows 5 of 5; in the solution's release scene (same keys), the turret holds at 8.0 tiles, releases at 8.1 and goes idle after its cooldown, stays idle at 7.0 and 6.1, and locks on again at 6.0.",
       "actual_duration_s": 15.13,
       "audio_file": "mp3/beat-B16.wav",
+      "render_duration_s": 15.133333333333333,
       "audio_levelled": {
         "from": "mp3/beat-B16.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 15.133333333333333,
       "build": {
         "status": "VIDEO",
         "src": "media/B16.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1684,27 +1733,27 @@
       },
       "actual_duration_s": 16.17,
       "audio_file": "mp3/beat-B17.wav",
+      "render_duration_s": 16.2,
       "audio_levelled": {
         "from": "mp3/beat-B17.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 16.2,
       "build": {
         "status": "VIDEO",
         "src": "media/B17.mp4",
         "filled_by": "remotion:GodotDesignBoard",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
       "beat_id": "B18",
       "act": "LIMITS",
       "kind": "evidence",
-      "role_note": "teach/REPORT.md section 3 and Bao's closing in FRICTIONAL.md.",
-      "narration_text": "What the checks prove, and what they don't. They prove the rules hold through the real loop at three frame rates, and that each exercise check fails on the starter for the right reason. They don't prove anyone can learn from the tutorial. There was no tryout with a real person, so every claim here about teaching is a prediction. Bao's four predicted mistakes, an or in the deploy condition, less than six, nearest before alive, and multiplied bonuses, are caught when written by hand, but no learner has made them yet. The next step: one real tryout, and a tutorial change from what it shows.",
-      "estimated_duration_s": 36,
+      "role_note": "teach/REPORT.md section 3 (the tryout, as Bao reported it) and TUTORIAL.md.",
+      "narration_text": "What the checks prove, and what they don't. They prove the rules hold through the real loop at three frame rates, and that each exercise check fails on the starter for the right reason. They don't prove anyone can learn from the tutorial. One real tryout so far: on December eighth, someone who had not taken this course or used Godot played the game and did four exercises from the starter; every check passed in the end, with no stuck point reported. X4, the written explanation, was not completed. In response, Bao decided to add first-run guidance and make clear that passing the four code checks does not replace the written explanation. One person, outside the learner the brief names, is not proof, so beyond that, claims about teaching are still predictions. Bao's four predicted mistakes are caught when written by hand; the tryout neither confirmed nor ruled them out. The next step: a tryout with the learner the tutorial was written for, a student past the course's first seven assignments.",
+      "estimated_duration_s": 52,
       "shot": {
         "type": "VIDEO",
         "class": "SHOW",
@@ -1717,11 +1766,19 @@
           },
           {
             "at": "They don't prove",
-            "event": "no tryout: predictions"
+            "event": "what they don't"
+          },
+          {
+            "at": "One real tryout",
+            "event": "the tryout of 8 December, as Bao reported it"
+          },
+          {
+            "at": "In response",
+            "event": "the tutorial change"
           },
           {
             "at": "four predicted mistakes",
-            "event": "Bao's predictions and the wrong answers that test them"
+            "event": "Bao's predictions: caught by hand, not shown by the tryout"
           },
           {
             "at": "next step",
@@ -1730,20 +1787,20 @@
         ],
         "treatment": "none"
       },
-      "actual_duration_s": 30.86,
+      "actual_duration_s": 51.29,
       "audio_file": "mp3/beat-B18.wav",
+      "voice": "am_onyx",
+      "engine": "kokoro",
       "audio_levelled": {
         "from": "mp3/beat-B18.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
-      "voice": "am_onyx",
-      "engine": "kokoro",
-      "render_duration_s": 30.866666666666667,
+      "render_duration_s": 51.3,
       "build": {
         "status": "VIDEO",
         "src": "media/B18.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1751,7 +1808,7 @@
       "act": "ROLES",
       "kind": "evidence",
       "role_note": "Roles from SOURCES.md, CHANGE-BRIEF.md and FRICTIONAL.md; art credits from ATTRIBUTION.md.",
-      "narration_text": "Who did what. Bao chose the technique, the learner and every rule and number, wrote the objectives, the exercise plan, the predictions and the tutorial, picked the art, and did every play check. Claude Code wrote the turret, the Engineer, the tests, the teaching projects, the debugging guide and this film. The Engineer and turret sprites are FLUX one schnell, run locally, Apache two point oh. The code you saw is revision c d c d f f b.",
+      "narration_text": "Who did what. Bao chose the technique, the learner and every rule and number, wrote the objectives, the exercise plan, the predictions and the tutorial, picked the art, organized and ran the tryout, and made the final decisions. Claude Code wrote the turret, the Engineer, the tests, the teaching projects, the debugging guide and this film. The Engineer and turret sprites are FLUX one schnell, run locally, Apache two point oh. The code you saw is revision c d c d f f b.",
       "estimated_duration_s": 28,
       "shot": {
         "type": "VIDEO",
@@ -1778,27 +1835,27 @@
         ],
         "treatment": "none"
       },
-      "actual_duration_s": 21.55,
+      "actual_duration_s": 26.58,
       "audio_file": "mp3/beat-B19.wav",
+      "voice": "am_onyx",
+      "engine": "kokoro",
       "audio_levelled": {
         "from": "mp3/beat-B19.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
-      "voice": "am_onyx",
-      "engine": "kokoro",
-      "render_duration_s": 21.566666666666666,
+      "render_duration_s": 26.6,
       "build": {
         "status": "VIDEO",
         "src": "media/B19.mp4",
         "filled_by": "media",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
       "beat_id": "B20",
       "act": "VERDICT",
       "role_note": "ClaudeVerdictArtifact — observed working features, defects, untested claims, human judgment; shows the source revision.",
-      "narration_text": "The verdict. Working: a turret state machine with hysteresis, deploying with its own cooldown and cap, the Engineer, and an F5 view of every decision. Checked: rules at three frame rates, thirty-eight of thirty-nine mutations, and four exercise checks that fail on the starter and pass on the solution. Not confirmed by eye in Bao's play check: the turret's hit flash and the dash's trail. Untested: whether the tutorial teaches. And the judgments, the art and the play checks, are Bao's own.",
+      "narration_text": "The verdict. Working: a turret state machine with hysteresis, deploying with its own cooldown and cap, the Engineer, and an F5 view of every decision. Checked: rules at three frame rates, thirty-eight of thirty-nine mutations, and four exercise checks that fail on the starter and pass on the solution. Not confirmed by eye in Bao's play check: the turret's hit flash and the dash's trail. Tried once: one person outside the target learner passed four exercise checks with no stuck point; whether it teaches the learner it was written for is still untested. And the judgments, the art, the play checks and the tryout are Bao's own.",
       "estimated_duration_s": 26,
       "shot": {
         "type": "GRAPHIC",
@@ -1836,30 +1893,30 @@
             "artifactLines": [
               "Working: 4-state turret, 6/8-tile hysteresis, deploying with cooldown and cap, the Engineer, F5 view.",
               "Checked: rules at 30/60/144 fps, 38/39 mutations, 4 exercise checks (starter fail, solution pass).",
-              "Not confirmed by eye (Bao's play check): the turret hit flash, the dash trail. Untested: whether the tutorial teaches (no tryout).",
-              "Human judgment: Bao's rules, objectives, tutorial, art picks and play checks."
+              "Not confirmed by eye (Bao's play check): turret hit flash, dash trail. Tried once: 1 person outside the target learner, 4 exercise checks passed, no stuck point; the intended learner is untested.",
+              "Human judgment: Bao's rules, objectives, tutorial, art picks, play checks and the tryout."
             ]
           },
           "rendered": {
             "out": "media/B20.mp4",
-            "at": "2026-12-08T19:09:20.650445+00:00"
+            "at": "2026-12-08T21:56:43.165301+00:00"
           }
         }
       },
-      "actual_duration_s": 27.15,
+      "actual_duration_s": 33.74,
       "audio_file": "mp3/beat-B20.wav",
+      "voice": "am_onyx",
+      "engine": "kokoro",
       "audio_levelled": {
         "from": "mp3/beat-B20.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
-      "voice": "am_onyx",
-      "engine": "kokoro",
-      "render_duration_s": 27.166666666666668,
+      "render_duration_s": 33.766666666666666,
       "build": {
         "status": "VIDEO",
         "src": "media/B20.mp4",
         "filled_by": "remotion:ClaudeVerdictArtifact",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1913,18 +1970,18 @@
       },
       "actual_duration_s": 28.03,
       "audio_file": "mp3/beat-B21.wav",
+      "render_duration_s": 28.033333333333335,
       "audio_levelled": {
         "from": "mp3/beat-B21.mp3",
         "filter": "loudnorm=I=-16:TP=-1.5:LRA=11"
       },
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 28.033333333333335,
       "build": {
         "status": "VIDEO",
         "src": "media/B21.mp4",
         "filled_by": "remotion:ClaudeComposerAsk",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     },
     {
@@ -1968,14 +2025,14 @@
           }
         }
       },
+      "render_duration_s": 10.366666666666667,
       "voice": "am_onyx",
       "engine": "kokoro",
-      "render_duration_s": 10.366666666666667,
       "build": {
         "status": "VIDEO",
         "src": "media/B22.mp4",
         "filled_by": "remotion:ClaudeTitleOutro",
-        "at": "2026-12-08T15:07:07"
+        "at": "2026-12-08T17:05:58"
       }
     }
   ]

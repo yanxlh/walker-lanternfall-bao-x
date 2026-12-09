@@ -12,6 +12,9 @@ Source revision: **cdcdffb**. Code was read with `git show cdcdffb:<path>`; take
 | B00 | the ask on screen is rebuilt from the brief, as an illustration | PROMPTS.md (a reconstruction, not a session transcript) |
 | B01 | four states, two ranges, a cooldown | `turret_brain.gd` L8–9; Tuning L84–89 |
 | B02 | definition of a state machine; the four states; once per physics step, 60 a second; never moves; reads game data, not keys | `teach/TUTORIAL.md` (Bao's prose, `31a04da`); `turret_brain.gd` L1–4; `session.gd` `_step_turrets()` |
+| B02B | Pac-Man's ghosts switch between chase, scatter and frightened | Jamey Pittman, *The Pac-Man Dossier* (https://pacman.holenet.info), read 8 December 2026: "three mutually-exclusive modes of behavior", chase and scatter alternating "at predetermined intervals", frightened after an energizer |
+| B02B | F.E.A.R.'s soldiers use a state machine of only three states, plus a planner | GDC Vault abstract of Jeff Orkin, "Three States and a Plan: The AI of F.E.A.R.", GDC 2006 (https://gdcvault.com/play/1013394), read 8 December 2026: the finite state machine "has only three states", and A* plans actions as well as paths |
+| B02B | why games use state machines | labelled on screen and in the narration as our own reading, not a source |
 | B03 | 1 tile = 24 px; acquire within 6 (boundary included); release beyond 8; 4°/tick; fire within 6°; 45-tick cooldown; damage 2, +20% and +30% added | Tuning L83–92; `turret_brain.gd` L22–45 |
 | B04 | the learner and five objectives, in Bao's words; four have a check, the explanation needs a person | Report §1 table; Brief |
 
@@ -66,14 +69,20 @@ starter keeps its stub.
 | Beat | Claim | Source |
 |---|---|---|
 | B18 | the rules hold through the real loop at three frame rates; each exercise check fails on the starter for the right reason | TEST-REPORT.md (A9); Report §2 |
-| B18 | no tryout with a real person; teaching claims are predictions | Report §3; Bao's closing in FRICTIONAL.md (quoted on screen) |
-| B18 | Bao's four predicted mistakes are caught when written by hand; no learner has made them | Report §2–3 (the ten wrong answers were made up, not observed) |
-| B19 | who did what | Brief (BAO sections), Report ("Who wrote what"), FRICTIONAL.md |
+| B18 | one tryout, 8 December: someone who had not taken the course or used Godot did X1, X2, X3 and X5; every check passed in the end; no stuck point; X4 not completed | as reported by Bao, recorded in Report §3, TEST-REPORT and FRICTIONAL |
+| B18 | in response, first-run guidance and the X4 note | Bao's sentence, verbatim; TUTORIAL.md sections 2, 6 and 9 |
+| B18 | beyond that tryout, teaching claims are predictions; the tryout neither confirmed nor ruled out a predicted mistake | Report §3 ("not known" in the table) |
+| B18 | Bao's four predicted mistakes are caught when written by hand | Report §2–3 (the ten wrong answers were made up, not observed) |
+| B19 | who did what; Bao organized and ran the tryout and made the final decisions | Brief (BAO sections), Report ("Who wrote what"), FRICTIONAL.md; the B19 wording is Bao's |
 | B19 | the Engineer and turret sprites: FLUX.1-schnell, run locally, Apache-2.0 | `godot/assets/art/ATTRIBUTION.md` |
+| B20 | "Tried once": one person outside the target learner, four exercise checks passed, no stuck point | Report §3 |
 | B20 | verdict lines | the beats above; "not confirmed by eye" is Bao's play-check note that the hit flash and the dash's brief effects "were not reliably captured" (FRICTIONAL.md, GAME.md) |
 | B21 | the Your Turn prompt; check_target has five cases | `teach/solution/tests/check_target.gd`; Report §1. The prompt was not run for this film; it has no answer key |
 
 ## Corrections made before the final render
+
+- After the tryout of 8 December, B18, B19 and B20 were rewritten to say what it showed, and B02B (two real examples
+  with sources) was added to Explain, which had none.
 
 - The evidence builder seeked each take at frame / 30 s written with four decimals, which for every frame number
   f with f mod 3 = 2 lands just after the frame, so those segments started one frame late (found by comparing the

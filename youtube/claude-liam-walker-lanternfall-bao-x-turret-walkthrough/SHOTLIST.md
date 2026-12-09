@@ -1,6 +1,6 @@
 # SHOTLIST
 
-`claude-liam-walker-lanternfall-bao-x-turret-walkthrough` · 24 beats · 475.0 s (7.9 min) · source revision cdcdffb
+`claude-liam-walker-lanternfall-bao-x-turret-walkthrough` · 25 beats · 524.9 s (8.7 min) · source revision cdcdffb
 
 Durations are the measured narration (Kokoro am_onyx), in whole frames; the outro is the stock jingle. Frame numbers are 30 fps frames of the takes in `capture/` (see CAPTURE.md).
 
@@ -9,6 +9,7 @@ Durations are the measured narration (Kokoro am_onyx), in whole frames; the outr
 | B00 | ASK | ask | 18.39 | Remotion `ClaudeComposerAsk` |
 | B01 | BLUF | bluf | 11.93 | Remotion `BrutalistHesitantWriter` |
 | B02 | EXPLAIN | explain | 22.25 | Remotion `GodotDesignBoard` |
+| B02B | EXPLAIN | explain | 17.90 | composed (tools/compose.py) |
 | B03 | EXPLAIN | explain | 27.96 | Remotion `GodotDesignBoard` |
 | B04 | EXPLAIN | explain | 22.42 | Remotion `GodotDesignBoard` |
 | B05 | SHOW | show | 27.90 | composed (tools/compose.py): `take-turrets.mov` frames 0–669 · held frames (labelled): turrets-0 |
@@ -25,8 +26,8 @@ Durations are the measured narration (Kokoro am_onyx), in whole frames; the outr
 | B15 | TRY | code | 9.58 | Remotion `GodotDevWorkbench` · `teach/solution/features/turrets/turret_brain.gd` lines 36–38 |
 | B16 | TRY | try | 15.13 | composed (tools/compose.py): `take-solution-release.avi` frames 105–478 · held frames (labelled): solution-release-479 |
 | B17 | TRY | try | 16.17 | Remotion `GodotDesignBoard` |
-| B18 | LIMITS | limits | 30.87 | composed (tools/compose.py) |
-| B19 | ROLES | roles | 21.57 | composed (tools/compose.py) |
-| B20 | VERDICT | verdict | 27.15 | Remotion `ClaudeVerdictArtifact` |
+| B18 | LIMITS | limits | 51.30 | composed (tools/compose.py) |
+| B19 | ROLES | roles | 26.60 | composed (tools/compose.py) |
+| B20 | VERDICT | verdict | 33.74 | Remotion `ClaudeVerdictArtifact` |
 | B21 | HANDOFF | handoff | 28.03 | Remotion `ClaudeComposerAsk` |
 | B22 | OUTRO | outro | 10.36 | Remotion `ClaudeTitleOutro` |
